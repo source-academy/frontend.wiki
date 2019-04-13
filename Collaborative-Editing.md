@@ -30,6 +30,7 @@ Operational Transformation (OT) is the underlying technique used in this project
 Frontend is developed using `React.js`.
 ## Backend
 Backend is developed using `Koa.js`, deployed on AWS.\
+Server is rebooted weekly on Sunday morning at 4am, so as to prevent memory overflow while minimising impacts on daily uses.\
 Refer to `https://github.com/jiayushe/sharedb-ace-backend` for more details.
 
 # Future Improvement
