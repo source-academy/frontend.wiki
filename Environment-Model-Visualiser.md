@@ -6,4 +6,4 @@ To generate the model, select a breakpoint in the gutter on the left, then run t
 
 # Technical Details
 
-The visualiser depends closely on the Inspector module to function. Whenever the interpreter meets a breakpoint, the current program context is sent to both the debugger and the visualiser.
+The visualiser depends closely on the Inspector module to function. Whenever the interpreter meets a breakpoint, the current program context is sent to both the debugger and the visualiser. <editing in progress>
