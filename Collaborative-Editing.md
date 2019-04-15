@@ -31,7 +31,7 @@ Frontend is developed using `React.js`.
 ## Backend
 Backend is developed using `Koa.js`, deployed on AWS.\
 Server is rebooted weekly on Sunday morning at 4am, so as to prevent memory overflow while minimising impacts on daily uses.\
-Refer to `https://github.com/jiayushe/sharedb-ace-backend` for more details.
+Refer to `https://github.com/source-academy/sharedb-ace-backend` for more details.
 
 # Future Improvement
 While this project has achieved a robust product to support collaborative editing in Source Academy, there are many more improvements that can be made to it.
