@@ -8,7 +8,7 @@ To generate the model, select a breakpoint in the gutter on the left, then run t
 
 The visualiser depends closely on the Inspector module to function. Whenever the interpreter meets a breakpoint, the current program context is sent to both the debugger and the visualiser. The model drawn therefore closely mirrors the breakdown of the program as shown in the inspector panel. View the [Inspector page of the js-slang repo](https://github.com/source-academy/js-slang/wiki/Inspector) for more information on how the context is obtained.
 
-The visualiser runs on HTML's Canvas API and the [ConcreteJS helper framework](http://www.concretejs.com/). The core logic is in a single JS file, at [`externalLibs/env_visualizer/visualizer.js`](https://github.com/source-academy/cadet-frontend/tree/master/public/externalLibs/visualizer).
+The visualiser runs on HTML's Canvas API and the [ConcreteJS helper framework](http://www.concretejs.com/). The core logic is in a single JS file, at externalLibs/env_visualizer/visualizer.js.
 
 ## Limitations
 
