@@ -30,5 +30,5 @@
 
 
 ## Others
-### Integrate new XML format in backend
-### Refactoring Autograder
+### [Integrate new XML format in backend](https://github.com/source-academy/cadet/wiki/Grading)
+### [Refactoring Autograder](https://github.com/source-academy/grader/wiki/Grading)
