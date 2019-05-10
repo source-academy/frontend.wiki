@@ -61,4 +61,6 @@ The following are known issues with the current implementation of Sound 1920 as 
 
 -Further improvement of discretize function by using workers or multi-threading.
 
+-Prompt user to run init_record if it has not been called yet.
+
 -Stereo sounds (WebAudio multiple channels? For side quest?)
