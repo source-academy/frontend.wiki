@@ -1,6 +1,5 @@
-=====================================
+
 __**Documentation For Sound 1920**__
-=====================================
 
 **Removal of Sourcesound & Sound Distinction**
 
