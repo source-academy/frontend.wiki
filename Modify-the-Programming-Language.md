@@ -8,4 +8,4 @@ You can change the programming language implementation that is used by the Cadet
 * Copy over folder `js-slang/dist to `cadet-frontend/node_modules/js-slang/dist`
 * Start frontend using `npm start`
 
-To change the language implementation in the production system, fork `js-slang` and use `package.json` in `cadet-frontend` to point to your fork.
+To change the language implementation in your own production frontend, fork `js-slang` and use `package.json` in `cadet-frontend` to point to your fork.
