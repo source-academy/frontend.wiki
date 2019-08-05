@@ -7,7 +7,7 @@ The list of projects are shown below.
 ## [[Grading|Grading]]
 ## [[Inspector|Inspector]]
 ## [[Sound|Sound]]
-## [[Modify the Programming Language|Modify the Programming Language]
+## [[Modify the Programming Language|Modify the Programming Language]]
 
 # Policy on Issues and PRs
 
