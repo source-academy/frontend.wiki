@@ -1,7 +1,8 @@
-****= Storyline and authoring =****
-There are 3 types of stories, one is where a story is a place you can explore (using the <MAP> element), and another contains a quest which is made up of sequence of events which trigger once everything from dialogue to effects and starting of missions.
-The last type is a combination of both. In this case, MAP and QUEST are siblings and 
+**= Storyline and authoring =**
 
+There are 3 types of stories, one is where a story is a place you can explore (using the <MAP> element), and another contains a quest which is made up of sequence of events which trigger once everything from dialogue to effects and starting of missions.
+
+The last type is a combination of both. In this case, MAP and QUEST are siblings and 
 A <STORY> consists of a <MAP> and/or <QUESTS>.
 A <MAP> dictates the areas the user may freely explore by default.
 A <QUEST> specifies a sequence of events that will take place. If a <QUEST> is present, the first one will typically be automatically loaded.
@@ -18,7 +19,8 @@ index.css
 
 story-xml-player.js
 Contains init function for rendering, calls PIXI.autoDetectRenderer(), which preferably calls WebGL for rendering.
-// renderer that appears in all other files refers to the following in story-xml-player.js:
+
+renderer that appears in all other files refers to the following in story-xml-player.js:
 renderer = PIXI.autoDetectRenderer(
  Constants.screenWidth,
  Constants.screenHeight,
@@ -36,11 +38,13 @@ To load story files from local storage, go to create-initializer.js, change the 
 **= Managers = **
 location-manager.js
 Fetch current location of player (not sure how it’s done currently)
+
 Loads objects in a particular map
 Manages transition from one location to another
 
 dialog-manager.js
 // Not a good idea to change anything here
+
 Render player avatar (if any)
 Technically a dialogue manager
 
