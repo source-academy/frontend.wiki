@@ -1,4 +1,4 @@
-= Storyline and authoring =
+****= Storyline and authoring =****
 There are 3 types of stories, one is where a story is a place you can explore (using the <MAP> element), and another contains a quest which is made up of sequence of events which trigger once everything from dialogue to effects and starting of missions.
 The last type is a combination of both. In this case, MAP and QUEST are siblings and 
 
@@ -6,7 +6,7 @@ A <STORY> consists of a <MAP> and/or <QUESTS>.
 A <MAP> dictates the areas the user may freely explore by default.
 A <QUEST> specifies a sequence of events that will take place. If a <QUEST> is present, the first one will typically be automatically loaded.
 
-= Core Game System =
+**= Core Game System =**
 game.js
 Contains the ASSETS_HOST, which points to the folder for all game assets, including all story (XML) files. can change the link to load stories from local server
 
@@ -33,7 +33,7 @@ Contains constants used throughout the game component, stored as a dictionary. A
 create-initializer.js
 To load story files from local storage, go to create-initializer.js, change the story id in the initialize function to the one you would like to test. Note that a story file has the format storyid.story.xml, the storyid will be the story id to pass in.
 
-= Managers = 
+**= Managers = **
 location-manager.js
 Fetch current location of player (not sure how it’s done currently)
 Loads objects in a particular map
@@ -68,7 +68,7 @@ save renderer saves the initial renderer in init in story-manager-xml.js
 get renderer is used in filter effects as well as in dialog manager (to show characters and text
 story ancestor finds the story element that the current element (i.e. argument = node) is in
 
-= Effects =
+**= Effects =**
 Please visit 
 https://pixijs.io/pixi-filters/tools/demo/
 https://pixijs.io/examples/#/masks/filter.js
@@ -88,7 +88,7 @@ Clearly there is some kind of wrist device here but it is not included in the ga
 
 
 
-File structure:
+****File structure:****
 
 |   create-initializer.js
 |   game.js
