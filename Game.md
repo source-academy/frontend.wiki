@@ -1,0 +1,143 @@
+= Storyline and authoring =
+There are 3 types of stories, one is where a story is a place you can explore (using the <MAP> element), and another contains a quest which is made up of sequence of events which trigger once everything from dialogue to effects and starting of missions.
+The last type is a combination of both. In this case, MAP and QUEST are siblings and 
+
+A <STORY> consists of a <MAP> and/or <QUESTS>.
+A <MAP> dictates the areas the user may freely explore by default.
+A <QUEST> specifies a sequence of events that will take place. If a <QUEST> is present, the first one will typically be automatically loaded.
+
+= Core Game System =
+game.js
+Contains the ASSETS_HOST, which points to the folder for all game assets, including all story (XML) files. can change the link to load stories from local server
+
+index.tsx
+Contains the actual React component housing the game.
+
+index.css
+#614 game-display contains the stylesheets for the game engine.
+
+story-xml-player.js
+Contains init function for rendering, calls PIXI.autoDetectRenderer(), which preferably calls WebGL for rendering.
+// renderer that appears in all other files refers to the following in story-xml-player.js:
+renderer = PIXI.autoDetectRenderer(
+ Constants.screenWidth,
+ Constants.screenHeight,
+ { backgroundColor: 0x000000, view: canvas }
+);
+stage is the root of the scene graph, all effects and objects are rendered on top of stage.
+if you would like to use the renderer, call Utils.getRenderer().
+
+constants.js
+Contains constants used throughout the game component, stored as a dictionary. Access the constants with Constants.key where key is the dictionary key. 
+
+create-initializer.js
+To load story files from local storage, go to create-initializer.js, change the story id in the initialize function to the one you would like to test. Note that a story file has the format storyid.story.xml, the storyid will be the story id to pass in.
+
+= Managers = 
+location-manager.js
+Fetch current location of player (not sure how it’s done currently)
+Loads objects in a particular map
+Manages transition from one location to another
+
+dialog-manager.js
+// Not a good idea to change anything here
+Render player avatar (if any)
+Technically a dialogue manager
+
+save-manager.js
+Communicates with backend to store player data
+
+object-manager.js
+Manages interactivity of object
+Renders glow effect on objects (inside function parseInteractivity)
+
+quest-manager.js
+Load, play and unload quests
+
+//TODO
+
+sound-manager.js
+Plays sounds from assets. The story XML dictates which sounds are to be loaded. The sounds are then loaded from the assets host and played asynchronously.
+
+external-manager.js
+Loads 
+
+utils.js
+Get renderer and save renderer stores the renderer to be used in different files 
+save renderer saves the initial renderer in init in story-manager-xml.js
+get renderer is used in filter effects as well as in dialog manager (to show characters and text
+story ancestor finds the story element that the current element (i.e. argument = node) is in
+
+= Effects =
+Please visit 
+https://pixijs.io/pixi-filters/tools/demo/
+https://pixijs.io/examples/#/masks/filter.js
+for a full list of effects supported by PixiJS
+
+filter-effects.js
+Glow effect
+Dark filter
+Telescope filter
+
+black-overlay.js
+Controls a black rectangle spanning the entire screen. This rectangle fades in and out to create the illusion of fading to black and back.
+
+Map-overlay.js
+Clearly there is some kind of wrist device here but it is not included in the game yet.
+
+
+
+
+File structure:
+
+|   create-initializer.js
+|   game.js
+|   index.tsx
+|   story-xml-player.js
+|   
++---black-overlay
+|       black-overlay.js
+|       
++---constants
+|       constants.js
+|       
++---dialog-manager
+|   |   dialog-manager.js
+|   |   Text.js
+|   |   
+|   \---avatar
+|           avatar.js
+|           
++---external-manager
+|       external-manager.js
+|       
++---filter-effects
+|       filter-effects.js
+|       
++---location-manager
+|       location-manager.js
+|       
++---map-manager
+|       map-manager.js
+|       
++---map-overlay
+|       map-overlay.js
+|       
++---object-manager
+|       object-manager.js
+|       
++---quest-manager
+|       quest-manager.js
+|       
++---save-manager
+|       save-manager.js
+|       
++---sound-manager
+|       sound-manager.js
+|       
++---story-manager
+|       story-manager.js
+|       
+\---utils
+        utils.js
+
