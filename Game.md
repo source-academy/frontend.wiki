@@ -1,3 +1,7 @@
+## **= Game-dev page =**
+
+The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. If you would like to test new stories or edit existing ones, upload the relevant stories into the folder in the Game-dev page.
+
 ## **= Storyline and authoring =**
 
 There are 3 types of stories, one is where a story is a place you can explore (using the <MAP> element), and another contains a quest which is made up of sequence of events which trigger once everything from dialogue to effects and starting of missions.
