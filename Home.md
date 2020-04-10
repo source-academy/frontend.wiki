@@ -8,7 +8,7 @@ The list of projects are shown below.
 ## [[Inspector|Inspector]]
 ## [[Sound|Sound]]
 ## [[Modify the Programming Language|Modify the Programming Language]]
-## [[Game-dev|Game]]
+## [[Game|Game]]
 ## [[Source Mode|Source Mode]]
 
 # Policy on Issues and PRs
