@@ -1,6 +1,18 @@
+# AY1920 Semester 2 CP3108: Team Game Development (cadet-frontend)
+
+This project improved the development workflow for content creators of the Source Academy's game component.
+
+Improvements include:
+1. A new story testing environment for content creators to test out story scripts they have written or game assets they have created. The environment accepts story scripts from local devices instead of relying on files from the cloud. 
+2. Drag and drop of scripts to load them has been made available so that content creators can directly see the changes they have made.
+3. New snapshot tests for story scripts uploading and material uploading.
+4. Refactor game managers to clean things up.
+
 ## **= Game-dev page =**
 
-The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. If you would like to test new stories or edit existing ones, upload the relevant stories into the folder in the Game-dev page.
+The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. If you would like to test new stories or edit existing ones, drag and drop the relevant stories into the folder in the Game-dev page, the game will load the newly uploaded stories and run based on these stories.
+If no files have been uploaded, the game will automatically download story scripts from AWS.
+If you would like to test a particular story, make changes in the master XML file and upload. Refresh the page to test that particular story. 
 
 ## **= Storyline and authoring =**
 
