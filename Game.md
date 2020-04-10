@@ -122,9 +122,11 @@ https://pixijs.io/examples/#/masks/filter.js
 for a full list of effects supported by PixiJS
 
 ### filter-effects.js
-Glow effect
-Dark filter
-Telescope filter
+Glow effect - objects glow when the cursor hovers over.
+
+Dark filter - transition from one location to another.
+
+Telescope filter - only the part of the canvas within the circle can be seen, the rest are black.
 
 ### black-overlay.js
 Controls a black rectangle spanning the entire screen. This rectangle fades in and out to create the illusion of fading to black and back.
