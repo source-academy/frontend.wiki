@@ -14,9 +14,9 @@ Improvements include:
 
 Issues and pull requests:
 * Issue #3: Use the backend to differentiate staff and student users.
-* * Solved with PR #14: Retrieve data from backend.
+  * Solved with PR #14: Retrieve data from backend.
 * Issue #4: Augment the game page for staff with tools to control the test story.
-* * Solved with PR #13: Add game dev page and tests.
+  * Solved with PR #13: Add game dev page and tests.
 
 * PR #16: Set up a system to pull test story from the Materials backend (issue #5).
 * PR #9: Set up game state fetcher. Solved issue #7: Implement a system to manage which stories are active at any given point in time.
