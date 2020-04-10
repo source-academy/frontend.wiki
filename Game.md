@@ -6,9 +6,10 @@ Improvements include:
 1. A new story testing environment for content creators to test out story scripts they have written or game assets they have created. The environment accepts story scripts from local devices instead of relying on files from the cloud. 
 2. Drag and drop of scripts to load them has been made available so that content creators can directly see the changes they have made.
 3. Global mission pointer to allow content creators to test a particular mission by simply changing the mission number in the master XML file. The environment will automatically fetch mission information from master XML and load the correct mission.
-3. New snapshot tests for story scripts uploading and material uploading.
-4. Refactor game managers to imporve readability and maintainability of code.
-5. New telescope/night vision filter.
+4. Ability to override game state through JSON.
+5. New snapshot tests for story scripts uploading and material uploading.
+6. Refactor game managers to imporve readability and maintainability of code.
+7. New telescope/night vision filter.
 
 ## **= Game-dev page =**
 
@@ -51,6 +52,9 @@ A <STORY> consists of a <MAP> and/or <QUESTS>.
 A <MAP> dictates the areas the user may freely explore by default.
 A <QUEST> specifies a sequence of events that will take place. If a <QUEST> is present, the first one will typically be automatically loaded.
 
+For a guide on the XML document style, please visit story xml.pdf at:
+https://bitbucket.org/cs1101s/cs1101s_story_1920_sem1/src/master/
+
 ## **= Core Game System =**
 
 Motivation: The game managers were not well-documented, there were also unnecessary or duplicated code in the system.
@@ -85,23 +89,23 @@ To load story files from local storage, go to create-initializer.js, change the 
 ## = Managers =
 
 ### location-manager.js
-Fetch current location of player (not sure how it’s done currently)
-Loads objects in a particular map
-Manages transition from one location to another
+Fetch current location of player.
+Loads objects in a particular map.
+Manages transition from one location to another.
 
 ### dialog-manager.js
-Render player avatar (if any)
-Technically a dialogue manager
+Render player avatar (if any).
+Technically a dialogue manager.
 
 ### save-manager.js
-Communicates with backend to store player data
+Communicates with backend to store player data.
 
 ### object-manager.js
-Manages interactivity of object
-Renders glow effect on objects (inside function parseInteractivity)
+Manages interactivity of object.
+Renders glow effect on objects (inside function parseInteractivity).
 
 ### quest-manager.js
-Load, play and unload quests
+Load, play and unload quests.
 
 ### sound-manager.js
 Plays sounds from assets. The story XML dictates which sounds are to be loaded. The sounds are then loaded from the assets host and played asynchronously.
@@ -110,16 +114,16 @@ Plays sounds from assets. The story XML dictates which sounds are to be loaded. 
 Loads 
 
 ### utils.js
-Get renderer and save renderer stores the renderer to be used in different files 
-save renderer saves the initial renderer in init in story-manager-xml.js
-get renderer is used in filter effects as well as in dialog manager (to show characters and text
-story ancestor finds the story element that the current element (i.e. argument = node) is in
+Get renderer and save renderer stores the renderer to be used in different files.
+save renderer saves the initial renderer in init in story-manager-xml.js.
+get renderer is used in filter effects as well as in dialog manager (to show characters and text.
+story ancestor finds the story element that the current element (i.e. argument = node) is in.
 
 ## = Effects =
 Please visit 
 https://pixijs.io/pixi-filters/tools/demo/
 https://pixijs.io/examples/#/masks/filter.js
-for a full list of effects supported by PixiJS
+for a full list of effects supported by PixiJS.
 
 ### filter-effects.js
 Glow effect - objects glow when the cursor hovers over.
@@ -133,9 +137,6 @@ Controls a black rectangle spanning the entire screen. This rectangle fades in a
 
 ### Map-overlay.js
 Clearly there is some kind of wrist device here but it is not included in the game yet.
-
-
-
 
 ## File structure:
 
