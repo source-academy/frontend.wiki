@@ -17,11 +17,20 @@ Issues and pull requests:
   * Solved with PR #14: Retrieve data from backend.
 * Issue #4: Augment the game page for staff with tools to control the test story.
   * Solved with PR #13: Add game dev page and tests.
+* Issue #5: Set up a system to pull test story data from the Materials backend.
+  * Solved with PR $16: Updated test page to automatically switch to test-stories folder.
+* Issue #6: Save the student's game state on the backend rather than locally.
+  * In progress.
+* Issue #7: Implement a system to manage which stories are active at any given point in time.
+  * Solved with PR #9: Set up game state fetcher.
+* Issue #10: Add ability to override the game state.
+  * Solved with PR #12: Add ability to override the game state.
+* Issue #19: Override game state through JSON.
+  * In progress.
 
-* PR #16: Set up a system to pull test story from the Materials backend (issue #5).
-* PR #9: Set up game state fetcher. Solved issue #7: Implement a system to manage which stories are active at any given point in time.
-Component location: cadet-frontend/src/components/game-dev
-The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. If you would like to test new stories or edit existing ones, drag and drop the relevant stories into the folder in the Game-dev page, the game will load the newly uploaded stories and run based on these stories.
+Page components location: cadet-frontend/src/components/game-dev
+The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. 
+If you would like to test new stories or edit existing ones, drag and drop the relevant stories into the folder in the Game-dev page, the game will load the newly uploaded stories and run based on these stories.
 If no files have been uploaded, the game will automatically download story scripts from AWS.
 If you would like to test a particular story, make changes in the master XML file and upload. Refresh the page to test that particular story. 
 
