@@ -17,24 +17,24 @@ Motivation: The previous version of cadet-frontend had no story testing environm
 
 Issues and pull requests:
 
-Issue #3: Use the backend to differentiate staff and student users. 
+### Issue #3: Use the backend to differentiate staff and student users. 
 
 Staff roles focus more on the deveopment and authoring of the game system, whereas students only need to concern themselves with the gameplay experience. It is hence necessary to differentiate these two groups so that cadet-frontend displays different functionalities.
 
 * Solved with PR #14: Retrieve data from backend.
 
-Issue #4: Augment the game page for staff with tools to control the test story. The objective is to set up and style the relevant React components that will best streamline the staff authoring experience. 
+### Issue #4: Augment the game page for staff with tools to control the test story. The objective is to set up and style the relevant React components that will best streamline the staff authoring experience. 
 
 * Solved with PR #13: Add game dev page and tests.
 * Follow-up: This page should connect to the relevant backend funcitonalities. This was reference in issue #10.
 
-Issue #5: Set up a system to pull test story data from the Materials backend. 
+### Issue #5: Set up a system to pull test story data from the Materials backend. 
 
 Currently, stories and assets for the live system are being retrieved from an AWS S3 bucket. However, there is no counterpart in place for a test environment. The backend allows staff to upload course materials. We want to extend this system such that story assets can also be uploaded by staff and retrieved by the game.
 
 * Solved with PR $16: Updated test page to automatically switch to test-stories folder.
 
-Issue #6: Save the student's game state on the backend rather than locally. 
+### Issue #6: Save the student's game state on the backend rather than locally. 
 
 Currently, at any given point in time all students will be on a single "master" story. When this "master" story is updated, all students are moved to the new story, regardless of whether they have completed the old story's events. This creates continuity errors for a large number of students, which is undesirable.
 
@@ -42,13 +42,13 @@ The proposed solution is to have all stories uploaded to the cloud, but a master
 
 * In progress.
 
-Issue #7: Implement a system to manage which stories are active at any given point in time.
+### Issue #7: Implement a system to manage which stories are active at any given point in time.
 * Solved with PR #9: Set up game state fetcher.
 
-Issue #10: Add ability to override the game state.
+### Issue #10: Add ability to override the game state.
 * Solved with PR #12: Add ability to override the game state.
 
-Issue #19: Override game state through JSON. In the testing environment, the story writers should be able to drop a custom JSON file representing the student's current game state. The game engine will then load the game based on that data.
+### Issue #19: Override game state through JSON. In the testing environment, the story writers should be able to drop a custom JSON file representing the student's current game state. The game engine will then load the game based on that data.
 * In progress.
 
 Page components location: cadet-frontend/src/components/game-dev
