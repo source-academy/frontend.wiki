@@ -12,19 +12,27 @@ Improvements include:
 
 ## **= Game-dev page =**
 
+Motivation: The previous version of cadet-frontend had no story testing environment. To test a story script, it must be uploaded to AWS. Also, staff were unable to replicate the student's perspective on the live system. Therefore, this new Game-dev page aims to improve the workflow for story writers to test new or edited stories. 
+
 Issues and pull requests:
 * Issue #3: Use the backend to differentiate staff and student users.
   * Solved with PR #14: Retrieve data from backend.
+
 * Issue #4: Augment the game page for staff with tools to control the test story.
   * Solved with PR #13: Add game dev page and tests.
+
 * Issue #5: Set up a system to pull test story data from the Materials backend.
   * Solved with PR $16: Updated test page to automatically switch to test-stories folder.
+
 * Issue #6: Save the student's game state on the backend rather than locally.
   * In progress.
+
 * Issue #7: Implement a system to manage which stories are active at any given point in time.
   * Solved with PR #9: Set up game state fetcher.
+
 * Issue #10: Add ability to override the game state.
   * Solved with PR #12: Add ability to override the game state.
+
 * Issue #19: Override game state through JSON.
   * In progress.
 
@@ -44,6 +52,8 @@ A <MAP> dictates the areas the user may freely explore by default.
 A <QUEST> specifies a sequence of events that will take place. If a <QUEST> is present, the first one will typically be automatically loaded.
 
 ## **= Core Game System =**
+
+Motivation: The game managers were not well-documented, there were also unnecessary or duplicated code in the system.
 
 ### game.js
 Contains the ASSETS_HOST, which points to the folder for all game assets, including all story (XML) files. can change the link to load stories from local server
@@ -80,7 +90,6 @@ Loads objects in a particular map
 Manages transition from one location to another
 
 ### dialog-manager.js
-// Not a good idea to change anything here
 Render player avatar (if any)
 Technically a dialogue manager
 
