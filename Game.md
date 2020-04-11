@@ -141,7 +141,7 @@ Load, play and unload quests.
 Plays sounds from assets. The story XML dictates which sounds are to be loaded. The sounds are then loaded from the assets host and played asynchronously.
 
 ### external-manager.js
-Loads 
+Loads story XML files from server.
 
 ### utils.js
 Get renderer and save renderer stores the renderer to be used in different files.
