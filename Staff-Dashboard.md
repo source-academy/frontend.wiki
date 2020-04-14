@@ -1,4 +1,4 @@
-# AY1920 Semester 2 CP3108: Staff Dashboard (cadet frontend)
+# AY1920 Semester 2 CP3108: Staff Dashboard (cadet-frontend)
 The aim of the Staff Dashboard project is to make the administrative workflow easier for the staff over the course of a semester.
 
 The three main components of the Staff Dashboard Project are:
@@ -11,7 +11,7 @@ The Source Academy does not have way for staff to keep track of each avenger's g
 
 ### Pull Requests
 + Frontend: [PR 1069](https://github.com/source-academy/cadet-frontend/pull/1069)
-+ Backend: To Be Added
++ Backend: [Refer to the backend repository](https://github.com/source-academy/cadet/wiki/Staff-Dashboard)
 
 ### Changelog
 + Added a new tab `Dashboard` which contains a table displaying the number of ungraded/submitted Missions/Quests
