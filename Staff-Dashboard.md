@@ -14,7 +14,7 @@ for each Avenger.
 
 ### Pull Requests
 + Frontend: [PR 1069](https://github.com/source-academy/cadet-frontend/pull/1069)
-+ Backend: [Refer to the backend repository](https://github.com/source-academy/cadet/wiki/Staff-Dashboard)
++ Backend: [Refer to the backend repository](https://github.com/source-academy/cadet/wiki/Staff-Dashboard/#avengers-leaderboard)
 
 ### Changelogs
 + Added a new tab `Dashboard` which displays the grading progress of each Avenger.
@@ -30,7 +30,7 @@ As such, the Assessment Uploader also called the Ground Control provides a UI wh
 
 ### Pull Requests
 + Frontend: To be added
-+ Backend: To be added
++ Backend: [Refer to the backend repository](https://github.com/source-academy/cadet/wiki/Staff-Dashboard/#assessment-uploader)
 
 ### Changelogs
 + Added a new tab `Ground Control` which contains the displays the UI for the Assessment Uploader.
