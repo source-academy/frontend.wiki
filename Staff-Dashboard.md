@@ -1,4 +1,4 @@
-# Overview
+# AY1920 Semester 2 CP3108: Staff Dashboard (cadet frontend)
 The aim of the Staff Dashboard project is to make the administrative workflow easier for the staff over the course of a semester.
 
 The three main components of the Staff Dashboard Project are:
