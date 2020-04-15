@@ -45,13 +45,16 @@ As such, the Playground Default Source Version Selector is designed to provide a
 
 ### Pull Requests
 + Frontend: [PR 1073](https://github.com/source-academy/cadet-frontend/pull/1073)
-+ Backend: [PR 585](https://github.com/source-academy/cadet/pull/585)
++ Backend: [Refer to the backend repository](https://github.com/source-academy/cadet/wiki/Staff-Dashboard/#playground-default-source-version-selector)
 
 ### Changelogs
 + Added a dropdown menu to the navigation bar for staff/admin to change the default source version.
 + Added a `fetchChapter` request method to fetch the current default source version.
 + Added a `changeChapter` request method to change the default source version.
++ Added a `updateChapter` request method to update the default source version in the backend.
 + Added the `FETCH_CHAPTER` action to fetch the default source version from the redux state.
 + Added the `UPDATE_CHAPTER` action to update the default source version in the redux state.
 + Added the `CHANGE_CHAPTER` action to update the default source version in the backend.
-+ Added tests for the aforementioned actions/methods.
++ Used redux state `state.workspaces.playground.context.chapter`
++ Added tests for fetch and change chapter actions.
++ Updated snapshots of navigation bar.
