@@ -39,4 +39,19 @@ As such, the Assessment Uploader also called the Ground Control provides a UI wh
 + Added `@blueprintjs/datetime` for the date input for changing an assessments open/close dates.
 
 # Playground Default Source Version Selector
-To be added
+Previously, the default source version of the playground had to manually updated and was stored as a single constant in the frontend. 
+
+As such, the Playground Default Source Version Selector is designed to provide an option to change the default source version of the playground as the semester progresses. It is a simple dropdown menu on the navigation bar that is only accessible to staff/admin.
+
+### Pull Requests
++ Frontend: [PR 1073](https://github.com/source-academy/cadet-frontend/pull/1073)
++ Backend: [PR 585](https://github.com/source-academy/cadet/pull/585)
+
+### Changelogs
++ Added a dropdown menu to the navigation bar for staff/admin to change the default source version.
++ Added a `fetchChapter` request method to fetch the current default source version.
++ Added a `changeChapter` request method to change the default source version.
++ Added the `FETCH_CHAPTER` action to fetch the default source version from the redux state.
++ Added the `UPDATE_CHAPTER` action to update the default source version in the redux state.
++ Added the `CHANGE_CHAPTER` action to update the default source version in the backend.
++ Added tests for the aforementioned actions/methods.
