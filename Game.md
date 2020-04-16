@@ -27,14 +27,14 @@ The objective is to set up and style the relevant React components that will bes
 
 * Follow-up: This page should connect to the relevant backend funcitonalities.
 
-#### Issue #5: Set up a system to pull test story data from the Materials backend. 
+#### Feature #3: Set up a system to pull test story data from the Materials backend. 
 
 Currently, stories and assets for the live system are being retrieved from an AWS S3 bucket. However, there is no counterpart in place for a test environment. The backend allows staff to upload course materials. We want to extend this system such that story assets can also be uploaded by staff and retrieved by the game.
 
-* Solved with PR $16: Updated test page to automatically switch to test-stories folder.
+* Solved by updating test page to automatically switch to test-stories folder.
 * Follow-up: Set up a system to synchronize (push/pull) test story data between the live and test buckets.
 
-#### Issue #6: Save the student's game state on the backend rather than locally. 
+#### Feature #4: Save the student's game state on the backend rather than locally. 
 
 Currently, all of the student's game completion progress (e.g. completed quests, obtained collectibles) is stored locally. This means that the game state for the student is not transferable between devices, and will reset if the student (for instance) switches browsers or clears their browsing data.
 
@@ -42,27 +42,30 @@ Future features such as achievements must remain consistent for the student, whi
 
 * In progress.
 
-#### Issue #7: Implement a system to manage which stories are active at any given point in time.
+#### Feature #5: Implement a system to manage which stories are active at any given point in time.
 
 Currently, at any given point in time all students will be on a single "master" story. When this "master" story is updated, all students are moved to the new story, regardless of whether they have completed the old story's events. This creates continuity errors for a large number of students, which is undesirable.
 
 The proposed solution is to have all stories uploaded to the cloud, but a master file will dictate the "latest" story that is accessible by students. Students will be able to play through all main story content up to the "latest" story. This master file should ideally automatically advance the pointer to the "latest" story over the course of the semester.
 
-* Solved with PR #9: Set up game state fetcher.
+* Solved with a game state fetcher.
 
-#### Issue #10: Add ability to override the game state.
+#### Feature #6: Ability to override the game state.
 
 For staff who are testing the game, they will need to test under different conditions (e.g. custom time, custom user state).
 
 Whatever is managed in the game state should be made customizable to support this. The functions to control which elements are overridden will come from the additions in #4.
 
-* Solved with PR #12: Add ability to override the game state.
+* Solved by adding ability to override the game state.
 
-#### Issue #19: Override game state through JSON. 
+#### Feature #7: Override game state through JSON. 
 
 In the testing environment, the story writers should be able to drop a custom JSON file representing the student's current game state. The game engine will then load the game based on that data.
 
-* In progress.
+#### Feature #8: Telescope / night filter effect.
+
+In the later storyline of the Source Academy game, the players will need to fix a telescope on the foreign planet together with the locals, therefore, a telescope filter will be useful to mimic the experience of using a telescope to see things.
+
 
 Page components location: cadet-frontend/src/components/game-dev
 The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. 
