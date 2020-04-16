@@ -62,16 +62,18 @@ Whatever is managed in the game state should be made customizable to support thi
 
 In the testing environment, the story writers should be able to drop a custom JSON file representing the student's current game state. The game engine will then load the game based on that data.
 
-#### Feature #8: Telescope / night filter effect.
-
-In the later storyline of the Source Academy game, the players will need to fix a telescope on the foreign planet together with the locals, therefore, a telescope filter will be useful to mimic the experience of using a telescope to see things.
-
-
 Page components location: cadet-frontend/src/components/game-dev
 The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. 
 If you would like to test new stories or edit existing ones, drag and drop the relevant stories into the folder in the Game-dev page, the game will load the newly uploaded stories and run based on these stories.
 If no files have been uploaded, the game will automatically download story scripts from AWS.
 If you would like to test a particular story, make changes in the master XML file and upload. Refresh the page to test that particular story. 
+
+#### Feature #8: Telescope / night filter effect.
+
+In the later storyline of the Source Academy game, the players will need to fix a telescope on the foreign planet together with the locals, therefore, a telescope filter will be useful to mimic the experience of using a telescope to see things.
+
+
+
 
 ## **= Storyline and authoring =**
 
