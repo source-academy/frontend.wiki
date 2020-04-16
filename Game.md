@@ -15,20 +15,17 @@ Improvements include:
 
 Motivation: The previous version of cadet-frontend had no story testing environment. To test a story script, it must be uploaded to AWS. Also, staff were unable to replicate the student's perspective on the live system. Therefore, this new Game-dev page aims to improve the workflow for story writers to test new or edited stories. 
 
-### Issues and pull requests:
+### Features:
 
-#### Issue #3: Use the backend to differentiate staff and student users. 
+#### Feature #1: Use the backend to differentiate staff and student users. 
 
 Staff roles focus more on the deveopment and authoring of the game system, whereas students only need to concern themselves with the gameplay experience. It is hence necessary to differentiate these two groups so that cadet-frontend displays different functionalities.
 
-* Solved with PR #14: Retrieve data from backend.
-
-#### Issue #4: Augment the game page for staff with tools to control the test story. 
+#### Feature #2: Augment the game page for staff with tools to control the test story. 
 
 The objective is to set up and style the relevant React components that will best streamline the staff authoring experience. 
 
-* Solved with PR #13: Add game dev page and tests.
-* Follow-up: This page should connect to the relevant backend funcitonalities. This was reference in issue #10.
+* Follow-up: This page should connect to the relevant backend funcitonalities.
 
 #### Issue #5: Set up a system to pull test story data from the Materials backend. 
 
