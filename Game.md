@@ -23,7 +23,7 @@ Staff roles focus more on the deveopment and authoring of the game system, where
 
 #### Feature #2: Augment the game page for staff with tools to control the test story. 
 
-The objective is to set up and style the relevant React components that will best streamline the staff authoring experience. 
+The objective is to set up and style the relevant React components that will best streamline the staff authoring experience. The uploading of story XML files re-uses the mechanism of Materials upload.
 
 * Follow-up: This page should connect to the relevant backend funcitonalities.
 
@@ -31,7 +31,7 @@ The objective is to set up and style the relevant React components that will bes
 
 Currently, stories and assets for the live system are being retrieved from an AWS S3 bucket. However, there is no counterpart in place for a test environment. The backend allows staff to upload course materials. We want to extend this system such that story assets can also be uploaded by staff and retrieved by the game.
 
-* Solved by updating test page to automatically switch to test-stories folder.
+* Achieved by updating test page to automatically switch to test-stories folder.
 * Follow-up: Set up a system to synchronize (push/pull) test story data between the live and test buckets.
 
 #### Feature #4: Save the student's game state on the backend rather than locally. 
@@ -48,7 +48,7 @@ Currently, at any given point in time all students will be on a single "master" 
 
 The proposed solution is to have all stories uploaded to the cloud, but a master file will dictate the "latest" story that is accessible by students. Students will be able to play through all main story content up to the "latest" story. This master file should ideally automatically advance the pointer to the "latest" story over the course of the semester.
 
-* Solved with a game state fetcher.
+* Achieved with a game state fetcher.
 
 #### Feature #6: Ability to override the game state.
 
@@ -56,7 +56,7 @@ For staff who are testing the game, they will need to test under different condi
 
 Whatever is managed in the game state should be made customizable to support this. The functions to control which elements are overridden will come from the additions in #4.
 
-* Solved by adding ability to override the game state.
+* Achieved by adding ability to override the game state.
 
 #### Feature #7: Override game state through JSON. 
 
