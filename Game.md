@@ -8,7 +8,7 @@ Improvements include:
 3. Global mission pointer to allow content creators to test a particular mission by simply changing the mission number in the master XML file. The environment will automatically fetch mission information from master XML and load the correct mission.
 4. Ability to override game state through JSON.
 5. New snapshot tests for story scripts uploading and material uploading.
-6. Refactor game managers to imporve readability and maintainability of code.
+6. Refactor game managers to improve readability and maintainability of code.
 7. New telescope/night vision filter.
 
 ## **Game-dev page**
