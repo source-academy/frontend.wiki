@@ -6,7 +6,7 @@ When the user types in at least one letter, a prompt is displayed indicating pos
 
 ![suggestion display](https://i.imgur.com/0jhIy3W.gif)
 
-The user is able to scroll down the list of suggested autocompletions using the arrow keys or cursor, and can press `Enter` or use the cursor to select the appropriate suggestion from the prompt box.
+The user is able to scroll down the list of suggested autocompletions using the arrow keys or cursor, and can press `Enter`, `Tab`, or use the cursor to select the appropriate suggestion from the prompt box.
 
 ![scroll and select](https://i.imgur.com/hfHHbLX.gif)
 
