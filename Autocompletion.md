@@ -15,7 +15,7 @@ Depending on the context in which the user's cursor is located, different types 
 
 In other contexts, autocompletion is turned off. Prompts are not displayed in comments, when the user is naming a variable, or when the user is inputting parameters to a function.
 
-![no prompt](https://gfycat.com/tornnearjunco.gif)
+![no prompt](https://i.imgur.com/wYwjV0g.gif)
 
 ### Names
 Variable and function names declared in the editor itself are also suggested by the autocomplete function. For more information on which names are suggested, see [js-slang/autocomplete](https://github.com/source-academy/js-slang/wiki/Autocompletion-support-(name-extraction)). In general, names that are within the cursor's current scope will be suggested by the autocompletion prompt.
