@@ -1,4 +1,4 @@
-# Autocomplete
+# Overview
 When a user begins typing in the editor, the autocomplete function suggests keywords and names that may be appropriate in that context to aid the user.
 
 ## Functionality
