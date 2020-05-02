@@ -39,7 +39,7 @@ Proper test cases should be introduced in the future. In the interim, below are 
 
 ![Sample Result 4](https://imgur.com/pHEXKyH)
 
-**Code Sample 5** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=GYVwdgxgLglg9mABMATACgJSIN4ChEGIQIDOUiAhmHFABYCmATogLyIDaAjADSIq8BmALoBufIQBEAI0b0KAawAOcGGHINZEsYUSyoIRkio0NYgL65coSLASIANggDmwMJjw779cgA9WydAxtQi9yJDYfYIJiMDJEKHo4tnsYMjQfXn5EAV4AFkRuAFYg8QJraHgjd1KdIlJyVQTDCnt-CUamMBatGp0YuLB6AHcUpIdUqDRC3gA2XgB2EtrJGTklFTVEDXoe5YI9AyQADijECx0Dw0pMc0tHMBc3IKA))
+**Code Sample 5** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=GYVwdgxgLglg9mABMATACgJSIN4ChEGIQIDOUiAhmHFABYCmATogLyIDaAjADSIq8BmALoBufIQBEAI0b0KAawAOcGGHINZEsYUSyoIRkio0NYgL65coSLASIANggDmwMJjw779cgA9WydAxtQi9yJDYfYIJiMDJEKHo4tnsYMjQfXn5EAV4AFkRuAFYg8QJraHgjd1KdIlJyVQTDCntCUamMBatGp0YuLB6AHcUpIdUqDRC3gA2XgB2EtrJGTklFTVEDXoe5YI9AyQADijECx0Dw0pMc0tHMBc3IKA))
 
 ![Sample Result 5](https://imgur.com/8bC4lxe)
 
