@@ -25,24 +25,24 @@ Proper test cases should be introduced in the future. In the interim, below are 
 
 **Code Sample 1** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=MYewdgzgLgBAZmGBeGAKAlMgfDARAGVwG4AoUSWAD2RgG0BGAGhgAcBDASwCdUNsYmaTEhwAmdMwA2HaKkHtuqUcwDMEofzXM%2BIvABUAEgEkAyrmYBWZgDYAuqXLQYATxrTZlBreafR3mFCckqie9LbqgRzBvuHMCOikJLgARlwApmwA1iwgHGCwABZp6cRAA))
 
-![Sample Result 1](https://imgur.com/tU7noYi)
+![Sample Result 1](https://i.imgur.com/TRAhnXA.png)
 
 **Code Sample 2** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=MYewdgzgLgBAZmGBeGAKAlMgfDAjAbgChRJYAPZGAbVwBoYAHAQwEsAnVZ91OmAJnT0AzIJgAWALpES0GABtKcltB71CSlRqir%2Bw%2BgkFkaEmPRr0uHOgP1h6Y%2BgFYJ9wYQzYYATnpl0RQgAiACM2AFMmAGsGEBYwWAALMPDA-CA))
 
-![Sample Result 2](https://imgur.com/JxuALhf)
+![Sample Result 2](https://i.imgur.com/NHVLuCR.png)
 
 **Code Sample 3** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=MYewdgzgLgBAHgRhgXhgGwJbQBQIDQwBMAlANwBQokschK6WU2AzAQCxnnkQCmUA%2BgAseAQwAm2KCIxpstYgUSdeAqTMnTZSxSQrkARACMATqIDWABxAYwsYaf2kgA))
 
-![Sample Result 3](https://imgur.com/8FZ9UXh)
+![Sample Result 3](https://i.imgur.com/bZLCuUG.png)
 
 **Code Sample 4** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=MYewdgzgLgBApjAvDANgS2gCgIwBoYBM%2B6WAzPgCz4CsAlLQNwBQEcUA%2BgBZwCGAJpjj5uTFB5oUYiVLj16zUJFgAzJDAAOEgE45cBRkyXQYAc3UkoewsQxWAHkgB8Me5RoKWbLrwGnhvtKSQVKm8obGsACeFnaYWmi6eIS0%2BDGILlGGrBziwXlSWQGiWYZMAEQARtq8ANYaIGhgsNw15QxAA))
 
-![Sample Result 4](https://imgur.com/pHEXKyH)
+![Sample Result 4](https://i.imgur.com/7C51Kxg.png)
 
 **Code Sample 5** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=GYVwdgxgLglg9mABMATACgJSIN4ChEGIQIDOUiAhmHFABYCmATogLyIDaAjADSIq8BmALoBufIQBEAI0b0KAawAOcGGHINZEsYUSyoIRkio0NYgL65coSLASIANggDmwMJjw779cgA9WydAxtQi9yJDYfYIJiMDJEKHo4tnsYMjQfXn5EAV4AFkRuAFYg8QJraHgjd1KdIlJyVQTDCntCUamMBatGp0YuLB6AHcUpIdUqDRC3gA2XgB2EtrJGTklFTVEDXoe5YI9AyQADijECx0Dw0pMc0tHMBc3IKA))
 
-![Sample Result 5](https://imgur.com/8bC4lxe)
-
+![Sample Result 5 Part 1](https://i.imgur.com/MsRO70A.png)
+![Sample Result 5 Part 2](https://i.imgur.com/LRXQz8y.png)
 
 ## Future Improvements
 * Solve the limitation of not being able to show all historically created frames as mentioned above (will need changes to `js-slang`)
