@@ -24,20 +24,25 @@ The following outlines the steps taken to implement this feature:
     - Traverse the reversed ancestor list and find all declarations that match this occurrence
     - Return the first match
 
-### Scope Highlighting
-This requires simplifying the AST by introducing two new nodes:
+### Scope Highlighting and Scope Refactoring
+This uses a simplified AST based on acorn-walk by introducing two new nodes:
 1. DefinitionNode
     - Represents any form of const, let or function definition
 2. BlockFrame
     - Normal blocks: everything within the curly braces
     - Conditionals, loops, and functions: include the related stuff outside of the curly braces.
 
+This new tree offers a proper scoped view of the program. All the `DefinitionNode` objects within a `BlockStatement` are the variables that are declared in the scope of that block. These declarations will remain visible to all child blocks, unless the child block contains a `DefinitionNode` with the same name.
+
 The following outlines the steps taken to implement this feature:
 1. Parse and generate simplified AST
-2.  Find the Ancestor of the node, also called Parent Block
-3. Find inner blocks with overriding declarations
-4. Exclude overriding blocks and compile list of ranges
+2.  Find the Ancestor of the node, also called Parent Block. This is implemented using the API exposed by the scope to navigation team.
+3. Find inner blocks with overriding declarations. This is done via depth first search of the new tree.
+4. Exclude overriding blocks and compile list of ranges. This ranges will be used to highlight and refactor all the declarations at one go.
 
+An option to enable `acorn` loose parsing is also available. This will enable us to generate the AST even when there are errors in the program, though this is not 100% foolproof.
+
+Lastly, the scope highlighting and refactoring is run everytime the user stops typing, in order to enable the highlighting.
 
 ## User Interaction Flow
 ### Scope-Directed Navigation
