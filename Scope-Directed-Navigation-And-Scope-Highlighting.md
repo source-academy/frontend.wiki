@@ -49,7 +49,7 @@ Lastly, the scope highlighting and refactoring is run everytime the user stops t
  ![](https://lh4.googleusercontent.com/L0Xd5fAYCnitAHa-Oq3GFaSx2THhDpMXs7TFLZ6EHGc0poYRrLplWSgFfMv0vG-qd-SgdUKIQVMWci6OPnpU86gZAt67nonakJczbX6j_Fo0JFUVL36jFrPMIl9bfw)
 
 ### Refactoring
-![refactoring](https://user-images.githubusercontent.com/20292565/80913722-7c0ce300-8d79-11ea-9c1d-c621e736b858.png)
+![refactoring](https://user-images.githubusercontent.com/20292565/80913757-b6768000-8d79-11ea-83e8-175651fd2255.png)
 
 ### Scope Highlighting
 ![](https://lh5.googleusercontent.com/V3mLt8F0jw3EOhtOgY7rdCHTGvlJdEBqyX4R-QzS-vEaILXtEwJ7KnHVRGZcqMy5r6PDQ7j7b3XL73ss6Rrh-PvWuz3HkPFCCMfQMVA6SW-onO_Ft4GJbGZBG2B4ZZkDDVP5BoTr08g)  
