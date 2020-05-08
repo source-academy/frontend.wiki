@@ -40,8 +40,6 @@ Currently, all of the student's game completion progress (e.g. completed quests,
 
 Future features such as achievements must remain consistent for the student, which is currently impossible due to the limitation described above.
 
-* In progress.
-
 #### Feature #5: Implement a system to manage which stories are active at any given point in time.
 
 Currently, at any given point in time all students will be on a single "master" story. When this "master" story is updated, all students are moved to the new story, regardless of whether they have completed the old story's events. This creates continuity errors for a large number of students, which is undesirable.
@@ -50,7 +48,7 @@ The proposed solution is to have all stories uploaded to the cloud, but a master
 
 * Achieved with a game state fetcher.
 
-#### Feature #6: Ability to override the game state.
+#### Feature #6: Ability to override the game state
 
 For staff who are testing the game, they will need to test under different conditions (e.g. custom time, custom user state).
 
@@ -61,6 +59,28 @@ Whatever is managed in the game state should be made customizable to support thi
 #### Feature #7: Override game state through JSON. 
 
 In the testing environment, the story writers should be able to drop a custom JSON file representing the student's current game state. The game engine will then load the game based on that data.
+
+
+### Guide to feature #6 and #7.
+This JSON file will have these three things, sessionData, overrideDates, and overridePublish.
+A sample file will look like this.
+```
+{
+    "sessionData" :{
+        "story":{
+            "story": "sidequest-9.1", "playStory": false
+        },
+        "currentDate":"2020-04-12T14:22:03",
+        "gameStates":{
+            "collectibles":{},
+            "completed_quests":[]
+        }
+    },
+    "overrideDates":"true",
+    "overridePublish":"true"
+}
+```
+Simply upload a json file containing these contents and it will override the sessions storage.
 
 Page components location: cadet-frontend/src/components/game-dev
 The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. 
