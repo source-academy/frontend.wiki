@@ -39,7 +39,10 @@ Currently, all of the student's game completion progress (e.g. completed quests,
 
 Future features such as achievements must remain consistent for the student, which is currently impossible due to the limitation described above. 
 
+To make sure that loading student's data from back end does not interfere with game testing, the game state data is stored in the session storage, which allows testers to easily change the game state via feature #6 and #7. This session storage is temporary and is limited to one browser session, hence every time the student opens the website, they will get the latest data. (Except for the save data in local storage, which has the user's current "location" in the story).
+
 #### Feature #5: Implement a system to manage which stories are active at any given point in time.
+This is synchronized with the mission overview team's assessment overview. All the necessary information of what stories there are will come from this source of truth. So you will need to have some assessments that match the story files. These assessments will have to be published unless you override the game state.
 
 * Achieved with a game state fetcher.
 
@@ -75,7 +78,11 @@ A sample file will look like this.
     "overridePublish":"true"
 }
 ```
-Simply upload a json file containing these contents and it will override the sessions storage.
+
+Setting overrideDates to true means that you will view all the missions whether they have been closed or are not yet open
+Setting overridePublish to true means that you will be able to view unpublished missions.
+The underlying code is in game-state.js.
+Simply upload a json file containing these contents to game-dev page and it will override the sessions storage.
 
 **Page components location: cadet-frontend/src/components/game-dev**
 The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. 
