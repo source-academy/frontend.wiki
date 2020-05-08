@@ -17,34 +17,29 @@ Motivation: The previous version of cadet-frontend had no story testing environm
 
 ### Features:
 
-#### Feature #1: Use the backend to differentiate staff and student users. 
+#### Feature #1: Use the back-end to differentiate staff and student users. 
 
-Staff roles focus more on the deveopment and authoring of the game system, whereas students only need to concern themselves with the gameplay experience. It is hence necessary to differentiate these two groups so that cadet-frontend displays different functionalities.
+Staff roles focus more on the development and authoring of the game system, whereas students only need to concern themselves with the gameplay experience. It is hence necessary to differentiate these two groups so that cadet-frontend displays different functionalities.
 
 #### Feature #2: Augment the game page for staff with tools to control the test story. 
 
 The objective is to set up and style the relevant React components that will best streamline the staff authoring experience. The uploading of story XML files re-uses the mechanism of Materials upload.
-
-* Follow-up: This page should connect to the relevant backend funcitonalities.
+This page connects to the game-state.js, which simulates the backend.
 
 #### Feature #3: Set up a system to pull test story data from the Materials backend. 
 
 Currently, stories and assets for the live system are being retrieved from an AWS S3 bucket. However, there is no counterpart in place for a test environment. The backend allows staff to upload course materials. We want to extend this system such that story assets can also be uploaded by staff and retrieved by the game.
 
 * Achieved by updating test page to automatically switch to test-stories folder.
-* Follow-up: Set up a system to synchronize (push/pull) test story data between the live and test buckets.
+* **Follow-up**: Set up a system to synchronize (push/pull) test story data between the live and test buckets.
 
 #### Feature #4: Save the student's game state on the backend rather than locally. 
 
 Currently, all of the student's game completion progress (e.g. completed quests, obtained collectibles) is stored locally. This means that the game state for the student is not transferable between devices, and will reset if the student (for instance) switches browsers or clears their browsing data.
 
-Future features such as achievements must remain consistent for the student, which is currently impossible due to the limitation described above.
+Future features such as achievements must remain consistent for the student, which is currently impossible due to the limitation described above. 
 
 #### Feature #5: Implement a system to manage which stories are active at any given point in time.
-
-Currently, at any given point in time all students will be on a single "master" story. When this "master" story is updated, all students are moved to the new story, regardless of whether they have completed the old story's events. This creates continuity errors for a large number of students, which is undesirable.
-
-The proposed solution is to have all stories uploaded to the cloud, but a master file will dictate the "latest" story that is accessible by students. Students will be able to play through all main story content up to the "latest" story. This master file should ideally automatically advance the pointer to the "latest" story over the course of the semester.
 
 * Achieved with a game state fetcher.
 
@@ -61,7 +56,7 @@ Whatever is managed in the game state should be made customizable to support thi
 In the testing environment, the story writers should be able to drop a custom JSON file representing the student's current game state. The game engine will then load the game based on that data.
 
 
-### Guide to feature #6 and #7.
+##### Guide to feature #6 and #7.
 This JSON file will have these three things, sessionData, overrideDates, and overridePublish.
 A sample file will look like this.
 ```
@@ -70,10 +65,10 @@ A sample file will look like this.
         "story":{
             "story": "sidequest-9.1", "playStory": false
         },
-        "currentDate":"2020-04-12T14:22:03",
+        "currentDate":"2020-04-12T14:22:03", //client's local time in Date() form
         "gameStates":{
-            "collectibles":{},
-            "completed_quests":[]
+            "collectibles":{"Best Coder": 'completed'}, //example collectibles
+            "completed_quests":["story-1", "story-2", "sidequest-8"] // example quests
         }
     },
     "overrideDates":"true",
@@ -82,7 +77,7 @@ A sample file will look like this.
 ```
 Simply upload a json file containing these contents and it will override the sessions storage.
 
-Page components location: cadet-frontend/src/components/game-dev
+**Page components location: cadet-frontend/src/components/game-dev**
 The Game-dev page pulls story XML files from the Material folder, it shares the same uploading and downloading logic as the Material page. 
 If you would like to test new stories or edit existing ones, drag and drop the relevant stories into the folder in the Game-dev page, the game will load the newly uploaded stories and run based on these stories.
 If no files have been uploaded, the game will automatically download story scripts from AWS.
@@ -91,8 +86,6 @@ If you would like to test a particular story, make changes in the master XML fil
 #### Feature #8: Telescope / night filter effect.
 
 In the later storyline of the Source Academy game, the players will need to fix a telescope on the foreign planet together with the locals, therefore, a telescope filter will be useful to mimic the experience of using a telescope to see things.
-
-
 
 
 ## **Storyline and authoring**
@@ -116,6 +109,13 @@ Contains the actual React component housing the game.
 
 ### game.js
 Launches the create-initializer. Called from the game's React component in index.tsx.
+
+### backend
+
+_Contains the majority of the new changes that we implemented_
+* user.js contains user's role. 
+* hosting.js contains the necessary hosts for the user to get their stories from. Test story files are supposed to come from the material folder, and live story files will come from the standard story bucket.
+* game-state.js uses session storage as it allows testers to change game state easily, while allowing students to pull data from the backend whenever they open up the website. It also handles general game state such as organisation of missions, as well as setting of the current mission pointer for students.
 
 ### index.css
 #614 game-display contains the stylesheets for the game engine.
