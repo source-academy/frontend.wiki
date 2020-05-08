@@ -39,6 +39,8 @@ Currently, all of the student's game completion progress (e.g. completed quests,
 
 Future features such as achievements must remain consistent for the student, which is currently impossible due to the limitation described above. 
 
+* Achieved using session storage and adding back-end functionality to game-state.
+
 To make sure that loading student's data from back end does not interfere with game testing, the game state data is stored in the session storage, which allows testers to easily change the game state via feature #6 and #7. This session storage is temporary and is limited to one browser session, hence every time the student opens the website, they will get the latest data. (Except for the save data in local storage, which has the user's current "location" in the story).
 
 #### Feature #5: Implement a system to manage which stories are active at any given point in time.
