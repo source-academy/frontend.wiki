@@ -8,8 +8,7 @@ It is a collection of all GoogleDrive-related buttons: `Save As`, `Save`, and `O
 
 ![](https://user-images.githubusercontent.com/59218442/81794930-14575480-953e-11ea-8f44-bf158034c090.png)
 ### Save As 
-
-![](https://user-images.githubusercontent.com/59218442/81797146-fc350480-9540-11ea-8884-d4ee1f1b7f18.png)
+Click `Save As` button to give your program a name and save it as a file into GoogleDrive.
 ### Save
 Click `Save` button to save changes to the currently opened GoogleDrive file. An error message will be displayed if no file has been opened yet.
 ### Open
