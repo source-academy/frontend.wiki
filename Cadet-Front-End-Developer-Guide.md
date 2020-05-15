@@ -1,5 +1,3 @@
-# Cadet Front-End Developer Guide
-
 > This documentation may not be up-to-date. Please help to update if there is any discrepancies.
 
 Cadet Front-End is mainly written in TypeScript, React, Redux, and React-Redux. Do familiarise yourself with the technologies to help understand the application.
