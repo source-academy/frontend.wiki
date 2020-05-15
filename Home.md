@@ -1,5 +1,9 @@
 # Source Academy Cadet-frontend
 Welcome to the cadet-frontend wiki! This is the homepage!
+
+# Developer Guide
+For developer guide, please refer to this [page](https://github.com/source-academy/cadet-frontend/wiki/Cadet-Front-End-Developer-Guide).
+
 # Projects
 The list of projects are shown below.
 ## [[Collaborative Editing|Collaborative Editing]]
