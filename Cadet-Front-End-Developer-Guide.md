@@ -147,7 +147,7 @@ Encapsulate necessary information within academy: notifications for each assessm
 
 Related file(s): `./components/academy/NavigationBar.tsx`
 
-#### 5.4.2. Game
+#### 5.4.2. Game [WIP]
 
 Consists of everything that is included in the Source Academy storyline. Saves the last state/canvas of the user as `HTMLCanvasElement`.
 
@@ -168,7 +168,77 @@ Initialisation is done at `./components/academy/game/index.ts`.
 
 Related file(s): `./components/academy/game/*`, `./containers/GameContainer.ts`
 
-#### 5.4.3. Grading
+#### 5.4.3. Grading [WIP]
 
-Related file(s): `./containers/academy/grading/GradingEditorContainer.ts`, `./containers/academy/grading/GradingWorkspaceContainer.ts`
+Encapsulate grading: grading status, marks, exp, editing, submission/unsubmission, and sorting submissions.
 
+Related file(s): `./components/grading/*`, `./containers/academy/grading/GradingEditorContainer.ts`, `./containers/academy/grading/GradingWorkspaceContainer.ts`
+
+##### 5.4.3.1 Grading Editor [WIP]
+##### 5.4.3.2 Grading Workspace [WIP]
+
+### 5.5 Assessment
+
+Used by Academy component and Mission Control component. Works together with Assessment Workplace component and Grading Result component. Together, they encapsulate the state of code editor (running/debugging mode, highligh position, etc), state of repl, as well as the grading result of the assessment. 
+
+By itself, it is responsible for acknowledging notifications, fetching assessment overview, and handling submission of assessments. 
+
+Assessments constants are declared at `./components/assessment/assessmentShape.ts`
+
+|Props|   |
+|-----|---|
+| categoryFilter            | mandatory |
+| stateProps                | mandatory |
+
+Related file(s): `./components/assessment/index.ts`, `./containers/assessment/index.ts`
+
+#### 5.5.1 Assessment Workplace
+
+Encapsulate the state code editor during assessment; includes the assessment briefing and resetting code to assessment template. 
+
+As it is dealing with the code editor, it also receives code editor props and receives actions similar to code editor (e.g. chapter selection, context clearing, editor value change, interrupts, repl evaluation and output, debugger state, etc).
+
+|Props|   |
+|-----|---|
+| assessment                | optional  | 
+| autogradingResults        | mandatory |
+| editorPrepend             | mandatory |
+| editorValue               | mandatory |
+| editorPostpend            | mandatory |
+| editorTestcases           | mandatory |
+| editorHeight              | mandatory |
+| editorWidth               | mandatory |
+| breakpoints               | mandatory |
+| highlightedLines          | mandatory |
+| hasUnsavedChanges         | mandatory |
+| isRunning                 | mandatory |
+| isDebugging               | mandatory |
+| enableDebugging           | mandatory |
+| newCursorPosition         | optional  |
+| output                    | mandatory |
+| replValue                 | mandatory |
+| sideContentHeight         | optional  |
+| storedAssessmentId        | optional  |
+| storedQuestionId          | optional  |
+| assessmentId              | mandatory |
+| questionId                | mandatory |
+| notAttemted               | mandatory |
+| closeDate                 | mandatory |
+
+Related file(s): `./components/assessment/AssessmentWorkspace.tsx`, `./containers/AssessmentWorkspaceContainer.ts`
+
+#### 5.5.2 Grading Result
+
+Encapsulate the result of assessment.
+
+|Props|   |
+|-----|---|
+| graderName                | mandatory |
+| gradedAt                  | mandatory |
+| xp                        | mandatory |
+| grade                     | mandatory |
+| maxGrade                  | mandatory |
+| maxXp                     | mandatory |
+| comments                  | optional  |
+
+Related file(s): `./components/assessment/GradingResult.tsx`
