@@ -276,3 +276,160 @@ Related file(s): `./containers/material/MaterialUploadContainer`
 ### 5.7. Mission Control
 
 > :exclamation: Exported as `Assessment` module - same name as Assessment component.
+
+
+### 5.8. Workspace
+
+Handles entire workspace, encompassing four main items: (1) Control bar (e.g. Run button, Source version dropdown etc.) (2) Editor/MCQ component (3) Side content (e.g. instructions, inspector) and (4) REPL.
+
+Main component found in Playground and Assessment.
+
+|Props|   |
+|-----|---|
+| controlBarProps | mandatory | Props for control bar |
+| customEditor | optional | 
+| editorProps | optional | Props for editor |
+| editorHeight | optional | 
+| editorWidth | mandatory | 
+| handleEditorHeightChange | mandatory | 
+| handleEditorWidthChange | mandatory | 
+| handleSideContentHeightChange | mandatory | 
+| mcqProps | optional | 
+| hasUnsavedChanges | optional | 
+| replProps | mandatory | 
+| sideContentHeight | optional | 
+| sideContentProps | mandatory | 
+| sideContentIsResizeable | optional | 
+
+> Either editorProps or mcqProps must be provided
+
+Related file(s): `./components/workspace/index.tsx`
+
+### 5.8.1. Control Bar
+
+Consists of several buttons (e.g. Run button, Source version dropdown etc.) to interact with the code editor and REPL and toggle state of workspace.
+
+Related file(s): `./components/workspace/controlBar/ControlBar.tsx`
+
+Related folder(s): `./components/workspace/controlBar`
+
+#### 5.8.1.1. Autorun Switch
+
+Handles functionality of switch component that toggles in and out of autorun mode.
+
+Related file(s): `./components/workspace/controlBar/autorunButtons.tsx`
+
+#### 5.8.1.2. Chapter Select
+
+Handles the dropdown that enables users to select which chapter to visit.
+
+Related file(s): `./components/workspace/controlBar/chapterSelect.tsx`
+
+#### 5.8.1.3. Clear Button
+
+Handles functionality of Clear button which clears REPL output.
+
+Related file(s): `./components/workspace/controlBar/clearButton.tsx`
+
+#### 5.8.1.4. Eval Button
+
+Handles functionality of Eval button which triggers the evaluation of the code in the REPL.
+
+Related file(s): `./components/workspace/controlBar/evalButton.tsx`
+
+#### 5.8.1.5. Execution Time
+
+Handles functionality of the "Execution time" field which modifies the maximum execution time for the code.
+
+Related file(s): `./components/workspace/controlBar/executionTime.tsx`
+
+#### 5.8.1.6. External Library Select
+
+Handles the Library dropdown which enables users to select which external libraries to use.
+
+Related file(s): `./components/workspace/controlBar/externalLibrarySelect.tsx`
+
+#### 5.8.1.7. Next/Previous Button
+
+Handles the Next/Previous Button which allows users to progress to next question / return to previous question in MCQ mode.
+
+Related file(s): `./components/workspace/controlBar/nextButton.tsx` and `./components/workspace/controlBar/previousButton.tsx`
+
+#### 5.8.1.8. Question View
+
+Handles display of question number in MCQ mode.
+
+Related file(s): `./components/workspace/controlBar/questionView.tsx`
+
+
+#### 5.8.1.9. Reset Button
+
+Handles appearance of the Reset Button, used in Assessment/Editing workspace.
+
+Related file(s): `./components/workspace/controlBar/resetButton.tsx`, `./components/assessment/AssessmentWorkspace.tsx`, `./components/assessment/EditingWorkspace.tsx`
+
+
+#### 5.8.1.10. Return Button
+
+Handles appearance of the "Return to Academy" Button in MCQ mode. Takes place of Next Button when user is at final question, so its functionality is handled by Next Button.
+
+Related file(s): `./components/workspace/controlBar/returnToAcademyButton.tsx` and `./components/workspace/controlBar/nextButton.tsx`
+
+
+#### 5.8.1.11. Run Button
+
+Handles functionality of Run button which triggers the evaluation of the code in the editor.
+
+Related file(s): `./components/workspace/controlBar/runButton.tsx`
+
+
+#### 5.8.1.12. Save Button
+
+Handles functionality of Save button which triggers saving of the code in the editor.
+
+Related file(s): `./components/workspace/controlBar/saveButton.tsx`
+
+
+### 5.8.2. Editor 
+
+Embeddable code editor using the [Ace Editor](https://ace.c9.io/) library
+
+Handles properties of code editor (e.g. breakpoints, highlighted lines, etc.) and code editor-related actions/events (e.g. text changes, autocomplete)
+
+Related file(s): `./components/workspace/Editor.tsx`
+
+
+#### 5.8.2.1 Ace Range 
+
+Handles range objects to indicate a region within the code editor (specified by start row/column and end row/column)
+
+Related file(s): `./components/workspace/AceRange.tsx`
+
+
+### 5.8.3. MCQ Chooser 
+
+Handles display of questions and processing of user answers for MCQ mode
+
+Related file(s): `./components/workspace/MCQChooser.tsx`
+
+
+### 5.8.4. Side Content
+
+Handles display of instructions, inspector, and other visualisations that aids/supplements the user in code editing.
+
+Related folder(s): `./components/workspace/side-content`
+
+
+### 5.8.5. REPL
+
+Handles display of code result in the form of text/image etc.
+
+Related file(s): `./components/workspace/Repl.tsx`
+
+
+#### 5.8.5.1 Canvas Output
+
+Handles rendering of graphical code result onto canvas element
+
+Related file(s): `./components/workspace/CanvasOutput.tsx`
+
