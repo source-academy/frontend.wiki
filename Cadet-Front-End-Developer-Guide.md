@@ -4,6 +4,8 @@ Cadet Front-End is mainly written in TypeScript, React, Redux, and React-Redux. 
 
 All paths here are assumed to be from the root directory.
 
+**CAUTION**: There are multiple interfaces declared in different files with different names, with different requirement. Similarly, there are multiple modules under the same name being exported. 
+
 ## 1. Root Directory Structure
 
 | Files             | Description |
@@ -270,3 +272,7 @@ Handle fetching of material based on index as well.
 | materialIndex             | mandatory |
 
 Related file(s): `./containers/material/MaterialUploadContainer`
+
+### 5.7. Mission Control
+
+> :exclamation: Exported as `Assessment` module - same name as Assessment component.
