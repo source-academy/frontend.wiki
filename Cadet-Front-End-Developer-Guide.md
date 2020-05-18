@@ -10,7 +10,7 @@ All paths here are assumed to be from the root directory.
 |-------------------|-------------|
 | `localStorage.ts` | responsible to load and store the state locally within the browser                         |
 | `index.ts`        | root of the application, responsible for initialising front-end and connecting to back-end |
-| `createStore.ts`  | main store of the application                                                              |
+| `createStore.ts`  | main [Redux store](https://redux.js.org/api/store) of the application                                                              |
 
 <p></p>
 
