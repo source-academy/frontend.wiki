@@ -242,3 +242,31 @@ Encapsulate the result of assessment.
 | comments                  | optional  |
 
 Related file(s): `./components/assessment/GradingResult.tsx`
+
+### 5.6. Material
+
+Responsible for fetching the material based on the material index.
+
+The styling is done under `./components/material/MaterialTable.tsx`.
+
+Info of material is declared at `./components/material/materialShape.ts`.
+
+|Props|   |
+|-----|---|
+| materialDirectoryTree     | mandatory |
+| materialIndex             | mandatory |
+
+Related file(s): `./components/material/Material.tsx`, `./components/material/MaterialTable.tsx`, `./containers/material/MaterialContainer.ts`
+
+#### 5.6.1. Material Upload
+
+Responsible for creation of material folders, uploading of materials, and deletion of material folder/file.
+
+Handle fetching of material based on index as well.
+
+|Props|   |
+|-----|---|
+| materialDirectoryTree     | mandatory |
+| materialIndex             | mandatory |
+
+Related file(s): `./containers/material/MaterialUploadContainer`
