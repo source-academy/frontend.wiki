@@ -5,7 +5,7 @@ This Component can be accessed by both **the public and NUS Staff.** It exists i
 It mainly consists of four parts: 
 
 1. `ControlBar`: Component to control settings for the Source Academy Playground and the REPL editor. 
-2. `Markdown`: Component when one can view the related information to Source Academy (and potentially the information related to the Source Chapter) 
+2. `Markdown`: Component where one can view the related information to Source Academy (and potentially the information related to the Source Chapter) 
 3. `Editor`: The Main Code Editor for the playground. 
 4. `ReplInput`: The Editor for Source's REPL
 
@@ -43,7 +43,7 @@ Related file(s): `./components/Playground.tsx`, `./containers/PlaygroundContaine
 It mainly consists of two sets of buttons. 
 
 1. `editorButtons`: Buttons to toggle the `Editor` settings. 
-2. `replButtons`: Buttons to toggel the `ReplInput` settings. 
+2. `replButtons`: Buttons to toggle the `ReplInput` settings. 
 
 ### 1.1 `Editor` Buttons
 
@@ -135,3 +135,64 @@ The `ReplInput` code gets run when the user clicks on this component. This can a
 When the user clicks on the `ClearButton`, the REPL History gets cleared using the `handleReplOutputClear` function. 
 
 <hr /> 
+
+## 2 `Markdown` Component
+
+It consists of two sections. 
+
+1. `SideContent`: Dependent on the `sourceChapter` and the `sourceVariant` of the Playground. 
+2. `Markdown`: Component where one can view the related information to Source Academy 
+
+### 2.1 `SideContent` 
+
+It consists of multiple `SideContentTab`. THe following `SideContentTab`s are: 
+
+1. `Introduction`: **Always Present** regardless of `sourceChapter` and `sourceVariant`.
+2. `Inspector`
+3. `ListVisualizer`
+4. `EnvVisualizer`
+5. `VideoDisplay` 
+6. `FaceapiDisplay`
+
+### 2.2 `Markdown` Content 
+
+|Props | |
+|------|-|
+|content| mandatory |
+|openLinksInNewWindow| mandatory |
+
+<hr /> 
+
+## 3. `Editor` Component 
+
+The Main Component where users get to edit and run their code. To learn more about `js-slang`: visit the link [here](https://github.com/source-academy/js-slang)
+
+The Code Editor used here is `AceEditor` and `ShareAce` for Collaborative Editing.
+
+|Props | |
+|------|-|
+|content| mandatory |
+|breakpoints| mandatory |
+|editorSessionId| mandatory |
+|editorValue| mandatory |
+|highlightedLines| mandatory |
+|isEditorAutorun| mandatory |
+|newCursorPosition| mandatory |
+|sharedbAceInitValue| mandatory |
+|sharedbAceIsInviting| mandatory |
+|sourceChapter| mandatory |
+|externalLibraryName| mandatory |
+|sourceVariant| mandatory |
+
+<hr />
+
+## 4. `ReplInput` Component 
+
+The Main Component for `REPL`. 
+
+|Props | |
+|------|-|
+|replValue| mandatory |
+|sourceChapter| mandatory |
+|sourceVariant| mandatory |
+|usingSubst| mandatory |
