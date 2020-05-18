@@ -132,6 +132,6 @@ The `ReplInput` code gets run when the user clicks on this component. This can a
 
 #### 1.2.2 `ClearButton` Component
 
-When the user clicks on the ``ClearButton`, the REPL History gets cleared using the `handleReplOutputClear` function. 
+When the user clicks on the `ClearButton`, the REPL History gets cleared using the `handleReplOutputClear` function. 
 
 <hr /> 
