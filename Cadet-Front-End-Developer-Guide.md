@@ -242,3 +242,13 @@ Encapsulate the result of assessment.
 | comments                  | optional  |
 
 Related file(s): `./components/assessment/GradingResult.tsx`
+
+# 5.6 Playground Component 
+
+This Component can be accessed by both **the public and NUS Staff.** It exists in a separate [link](https://sourceacademy.nus.edu.sg/playground) which does not require any suer authentication. 
+
+It mainly consists of three parts: 
+
+1. `ControlBar`: Component to control settings for the Source Academy Playground 
+2. `Markdown`: Component when one can view the related information to Source Academy (and potentially the information related to the Source Chapter) 
+3. `Editor`: The Main Code Editor for the playground. 
