@@ -2,6 +2,8 @@
 
 This Component can be accessed by both **the public and NUS Staff.** It exists in a separate [link](https://sourceacademy.nus.edu.sg/playground) which does not require any user authentication. 
 
+![Playground](https://user-images.githubusercontent.com/42912708/82171510-1f253700-98fa-11ea-9277-b3d51c8359eb.png)
+
 It mainly consists of four parts: 
 
 1. `ControlBar`: Component to control settings for the Source Academy Playground and the REPL editor. 
