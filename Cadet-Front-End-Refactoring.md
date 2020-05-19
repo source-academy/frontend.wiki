@@ -129,3 +129,7 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 ### 5.4. NotificationBadge
 
 - NotificationBadge depends on Assessment (❕ cyclic dependency)
+
+### 5.5 Dropdown
+
+- Dropdown depends on Profile
