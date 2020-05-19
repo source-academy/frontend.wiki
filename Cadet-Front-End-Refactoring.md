@@ -1,0 +1,112 @@
+> This page reflects ongoing efforts in refactoring Cadet Front-End for better maintainability and scalability. As such, the page may not be up-to-date. Simultaneously, we will remove archived projects from the code base to maintain succinctness. 
+
+## 1. Directory Structure
+
+The following directory structure is proposed:
+
+```
+commons/
+  commonFeatures1/
+  commonFeatures2/
+features/
+  feature1/
+     feature1Action.ts
+     feature1Component.tsx
+     feature1Container.ts
+     feature1Reducer.ts
+     feature1Types.ts
+  feature2/
+pages/
+  page1/
+     page1Component.tsx
+     page2Container.ts
+  page2/
+    page2_1/
+    page2_2/
+```
+
+The root directory contains 3 directories:
+
+| Directories | Description | Example |
+|-------------|-------------|---------|
+| commons     | common features that are shared across multiple features | controlButton
+| feature     | features in the project. To be as modular as possible    | Material, Profile
+| pages       | represent the pages (URL) of the project                 | /academy, /playground
+
+We also provide example directories structure in Source Academy context:
+
+```
+commons/
+feature/
+   Profile/
+pages/
+   academy/
+      contest/
+   playground/
+```
+
+The objective of the directory structure change is to allow easy addition/removal of features. Under this structure, addition of features are as follows:
+1. Add the desired feature directory under `feature/` directory
+2. Add a new page directory under `pages/` directory AND/OR modify existing pages component and container 
+
+Similarly, removal of features are as follows:
+1. Remove the desired feature directory under `feature/` directory
+2. Delete AND/OR modify existing pages component container
+
+## 2. Feature Structure
+
+We propose the following structure within the feature directory:
+
+```
+feature1/
+   feature1Action.ts
+   feature1Component.tsx
+   feature1Container.ts
+   feature1Epics.ts
+   feature1Reducer.ts
+   feature1Selector.ts
+   feature1Types.ts
+```
+
+Each feature should be as modular as possible i.e. able to function properly on its own as much as possible. 
+
+#### FeatureAction
+#### FeatureComponent
+#### FeatureContainer
+#### FeatureEpics
+#### FeatureReducer
+#### FeatureSelector
+#### FeatureTypes 
+
+## 3. Special Case: Tightly Coupled Components with Shared Variables/Constants
+
+We allow modification to the feature structure in the event that there are multiple components which are tightly coupled, have similar purpose, and share variables or constants to avoid code duplicity. In such event, the components should be grouped under the same feature directory i.e. parented by the same directory. Shared files can be put in the parent directory.
+
+Please refer to `feature/material` as an example, where it consists of 3 individual components with shared Reducer and Types.
+
+```
+feature/
+  material/              <- parent directory
+    materialFetch/
+    materialTable/
+    materialUpload/
+    materialReducer.ts   <- shared reducer
+    materialTypes.ts     <- shared types
+```
+
+## 4. Coding Standards [WIP]
+
+## 5. Dependencies between Components
+
+This section is to track the dependencies between major components. 
+
+If the major component is further broken down to sub-components but only exclusively used by the aforementioned, it is not listed here.
+> e.g. MaterialTable depends on DeleteCell and DownloadCell components. However, DeleteCell and DownloadCell are only exclusively used by MaterialTable (hence stored under `materialTable/` directory); thus will not be listed here.
+
+### 5.1. Material
+
+Consist of MaterialFetch, MaterialTable, MaterialUpload. 
+
+- MaterialFetch depends on MaterialTable
+- MaterialUpload depends on MaterialTable
+- MaterialTable depends on commons/ControlButton
