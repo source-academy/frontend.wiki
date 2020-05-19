@@ -144,7 +144,7 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 
 ### 5.7. Workspace
 
-Consist of MCQChooser, Repl, ReplInput
+Consist of MCQChooser, Repl, ReplInput, CanvasOutput
 
 - MCQChooser depends on Assessment
 - MCQChooser depends on Markdown
