@@ -128,7 +128,7 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 
 ### 5.4. AssessmentWorkspace
 
-- AssessementWorkspace depends on Workspace
+- AssessmentWorkspace depends on Workspace
 - AssessmentWorkspace depends on Workspace/ControlBar
 - AssessmentWorkspace depends on Workspace/side-content
 - AssessmentWorkspace depends on Workspace/side-content/Autograder
