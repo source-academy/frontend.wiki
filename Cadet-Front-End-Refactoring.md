@@ -66,6 +66,7 @@ feature1/
    feature1Reducer.ts
    feature1Selector.ts
    feature1Types.ts
+   feature1Helper.ts
 ```
 
 Each feature should be as modular as possible i.e. able to function properly on its own as much as possible. Not all components require all the files; some may not need selector or epics for example.
@@ -77,6 +78,7 @@ Each feature should be as modular as possible i.e. able to function properly on 
 #### FeatureReducer [WIP]
 #### FeatureSelector [WIP]
 #### FeatureTypes [WIP]
+#### FeatureHelper [WIP]
 
 ## 3. Special Case: Tightly Coupled Components with Shared Variables/Constants
 
