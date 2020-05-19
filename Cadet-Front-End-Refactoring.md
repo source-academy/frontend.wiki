@@ -126,4 +126,4 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 
 ### 5.4. NotificationBadge
 
-- Depends on Assessment (❕ cyclic dependency)
+- NotificationBadge depends on Assessment (❕ cyclic dependency)
