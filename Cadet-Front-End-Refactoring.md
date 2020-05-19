@@ -118,8 +118,8 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 
 ### 5.3. Assessment
 
-- Assessment depends on Notification
-- Assessment depends on Notification/NotificationBadge
+- Assessment depends on AssessmentWorkspace
+- Assessment depends on NotificationBadge
 - Assessment depends on commons/ControlButton
 - Assessment depends on commons/ContentDisplay
 - Assessment depends on commons/Markdown
