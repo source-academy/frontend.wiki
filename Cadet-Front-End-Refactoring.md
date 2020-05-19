@@ -148,4 +148,7 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 - Workspace depends on Editor
 - Workspace depends on Side-Content
 - Workspace depends on Repl
-- Workspace depends on ReplInput
+
+### 5.8 Repl
+
+- Repl depends on sideContent/CanvasOutput
