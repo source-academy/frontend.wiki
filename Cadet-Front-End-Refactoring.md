@@ -149,6 +149,13 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 - Workspace depends on Side-Content
 - Workspace depends on Repl
 
-### 5.8 Repl
+### 5.8. Repl
 
 - Repl depends on sideContent/CanvasOutput
+
+### 5.9. MCQChooser
+
+- MCQChooser depends on Assessment
+- MCQChooser depends on commons/Markdown
+
+### 5.10. Editor
