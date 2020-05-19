@@ -110,3 +110,8 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 - MaterialFetch depends on MaterialTable
 - MaterialUpload depends on MaterialTable
 - MaterialTable depends on commons/ControlButton
+
+### 5.2. Profile
+
+- Profile depends on Assessment
+- ProfileCard depends on Assessment
