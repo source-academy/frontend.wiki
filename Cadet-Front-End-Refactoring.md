@@ -68,15 +68,15 @@ feature1/
    feature1Types.ts
 ```
 
-Each feature should be as modular as possible i.e. able to function properly on its own as much as possible. 
+Each feature should be as modular as possible i.e. able to function properly on its own as much as possible. Not all components require all the files; some may not need selector or epics for example.
 
-#### FeatureAction
-#### FeatureComponent
-#### FeatureContainer
-#### FeatureEpics
-#### FeatureReducer
-#### FeatureSelector
-#### FeatureTypes 
+#### FeatureAction [WIP]
+#### FeatureComponent [WIP]
+#### FeatureContainer [WIP]
+#### FeatureEpics [WIP]
+#### FeatureReducer [WIP]
+#### FeatureSelector [WIP]
+#### FeatureTypes [WIP]
 
 ## 3. Special Case: Tightly Coupled Components with Shared Variables/Constants
 
