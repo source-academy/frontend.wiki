@@ -115,3 +115,7 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 
 - Profile depends on Assessment
 - ProfileCard depends on Assessment
+
+### 5.3. Assessment
+
+- Assessment depends on Notification
