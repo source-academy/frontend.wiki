@@ -129,10 +129,10 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 ### 5.4. AssessmentWorkspace
 
 - AssessmentWorkspace depends on Workspace
-- AssessmentWorkspace depends on Workspace/ControlBar
-- AssessmentWorkspace depends on Workspace/side-content
-- AssessmentWorkspace depends on Workspace/side-content/Autograder
-- AssessmentWorkspace depends on Workspace/side-content/ToneMatrix
+- AssessmentWorkspace depends on ControlBar
+- AssessmentWorkspace depends on sideContent
+- AssessmentWorkspace depends on sideContent/Autograder
+- AssessmentWorkspace depends on sideContent/ToneMatrix
 
 ### 5.5. NotificationBadge
 
@@ -148,6 +148,7 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 - Workspace depends on Editor
 - Workspace depends on Side-Content
 - Workspace depends on Repl
+- Workspace depends on ControlBar
 
 ### 5.8. Repl
 
@@ -159,3 +160,9 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 - MCQChooser depends on commons/Markdown
 
 ### 5.10. Editor
+
+- Editor depends on CollabEditing
+
+### 5.11. CollabEditing
+
+- No dependencies on other components
