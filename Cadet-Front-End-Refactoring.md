@@ -126,10 +126,18 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 - Assessment depends on commons/ContentDisplay
 - Assessment depends on commons/Markdown
 
-### 5.4. NotificationBadge
+### 5.4. AssessmentWorkspace
+
+- AssessementWorkspace depends on Workspace
+- AssessmentWorkspace depends on Workspace/ControlBar
+- AssessmentWorkspace depends on Workspace/side-content
+- AssessmentWorkspace depends on Workspace/side-content/Autograder
+- AssessmentWorkspace depends on Workspace/side-content/ToneMatrix
+
+### 5.5. NotificationBadge
 
 - NotificationBadge depends on Assessment (❕ cyclic dependency)
 
-### 5.5 Dropdown
+### 5.6. Dropdown
 
 - Dropdown depends on Profile
