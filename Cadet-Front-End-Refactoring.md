@@ -146,7 +146,7 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 
 - Workspace depends on MCQChooser
 - Workspace depends on Editor
-- Workspace depends on Side-Content
+- Workspace depends on SideContent
 - Workspace depends on Repl
 - Workspace depends on ControlBar
 
@@ -166,3 +166,16 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 ### 5.11. CollabEditing
 
 - No dependencies on other components
+
+### 5.12. SideContent
+
+Consist of Autograder, AutograderCard, CanvasOutput, EnvVisualiser, FaceapiDisplay, Inspector, ListVisualizer, ResultCard, SubstVisualizer, ToneMatrix, VideoDisplay, and SideContentComponent itself.
+
+- Autograder depends on Assessment
+- Autograder depends on commons/ControlButton
+- Autograder depends on sideContent/AutograderCard
+- Autograder depends on sideContent/ResultCard
+- AutograderCard depends on Assessment
+- AutograderCard depends on sideContent/CanvasOutput
+- ResultCard depends on Assessment
+- SubstVisualiser depends on commons/ControlButton
