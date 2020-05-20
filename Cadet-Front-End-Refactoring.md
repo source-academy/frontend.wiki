@@ -202,3 +202,9 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - QuestionView depends on commons/ControlButton
 - ResetButton depends on commons/ControlButton
 - ReturnToAcademyButton depends on commons/ControlButton
+- RunButton depends on commons/ControlButton
+- SaveButton depends on commons/ControlButton
+- SessionButton depends on commons/ControlButton
+- SessionButton depends on CollabEditing
+- ShareButton depends on commons/ControlButton
+- ToggleEditModeButton depends on commons/ControlButton
