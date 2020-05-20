@@ -214,3 +214,27 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - SessionButton depends on CollabEditing
 - ShareButton depends on commons/ControlButton
 - ToggleEditModeButton depends on commons/ControlButton
+
+### 5.14. MissionControl
+
+> ❗ Previously mistakenly exported as Assessment. No one knows why. Renamed into MissionControl to match the feature name.
+
+- MissionControl depends on Assessment
+- MissionControl depends on commons/ContentDisplay
+- MIssionControl depends on EditingWorkspace
+- MissionControl depends on MissionCreator (previously ImportFromFileComponent)
+- MissionControl depends on XMLParse
+
+### 5.15. XMLParser
+
+> ❕  Previously named XMLParse. Renamed to XMLParser to follow noun convention.
+
+- XMLParser depends on Assessment
+
+### 5.16. MissionCreator
+
+> ❕  Previously named ImportFromFileComponent. Why does it use verb? Why the appended 'Component'? Renamed to MissionCreator to better reflect its role.
+
+- MissionCreator depends on commons/ControlButton
+- MissionCreator depends on Assessment
+- MissionCreator depends on XMLParser
