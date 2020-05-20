@@ -1,5 +1,12 @@
 > This page reflects ongoing efforts in refactoring Cadet Front-End for better maintainability and scalability. As such, the page may not be up-to-date. Simultaneously, we will remove archived projects from the code base to maintain succinctness. 
 
+## Refactor Phases
+
+Refactoring of Cadet Front-End will be done in phases:
+1. Achieving directory structure with minimum changes to the code [current phase]
+2. Achieving feature structure
+3. Apply coding standards
+
 ## 1. Directory Structure
 
 The following directory structure is proposed:
@@ -179,3 +186,19 @@ Consist of Autograder, AutograderCard, CanvasOutput, EnvVisualiser, FaceapiDispl
 - AutograderCard depends on sideContent/CanvasOutput
 - ResultCard depends on Assessment
 - SubstVisualiser depends on commons/ControlButton
+
+### 5.13. ControlBar
+
+Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime, ExternalLibrarySelect, NextButton, PreviousButton, QuestionView, ResetButton, ReturnToAcademyButton, RunButton, SaveButton, SessionButton, ShareButton, ToggleEditModeButton, and ControlBarComponent itself.
+
+- AutorunButton depends on commons/ControlButton
+- AutorunButton depends on ControlBar/RunButton
+- ClearButton depends on commons/ControlButton
+- EvalButton depends on commons/ControlButton
+- ExternalLibrarySelect depends on Assessment
+- NextButton depends on commons/ControlButton
+- NextButton depends on ControlBar/ReturnToAcademyButton
+- PreviousButton depends on commons/ControlButton
+- QuestionView depends on commons/ControlButton
+- ResetButton depends on commons/ControlButton
+- ReturnToAcademyButton depends on commons/ControlButton
