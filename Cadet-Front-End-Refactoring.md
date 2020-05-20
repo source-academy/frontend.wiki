@@ -5,7 +5,10 @@
 Refactoring of Cadet Front-End will be done in phases:
 1. Achieving directory structure with minimum changes to the code [current phase]
 2. Achieving feature structure
-3. Apply coding standards
+3. Transfer tests
+4. Remove legacy codes / archived features
+5. Break down actions/ and reducers/ as far as possible
+6. Apply coding standards
 
 ## 1. Directory Structure
 
