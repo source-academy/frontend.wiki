@@ -1,5 +1,7 @@
 21/5 discussion - Prof Henz, Hao Wei & Jet
 
+Related Issues: [source-academy/cadet-frontend#1131](source-academy/cadet-frontend#1131) , [source-academy/cadet#592](source-academy/cadet#592)
+
 # Ground Control
 1. The one-stop portal to upload, publish, delete and modify Assessment & Story XMLs
 2. XMLs are identified by a unique ID (string)
