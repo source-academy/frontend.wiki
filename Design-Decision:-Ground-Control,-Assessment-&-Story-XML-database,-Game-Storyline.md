@@ -9,7 +9,7 @@ Related Issues: [source-academy/cadet-frontend#1131](https://github.com/source-a
 4. Staff can define the system time & user state (story progress) by submitting a Game State JSON, the frontend will change the Assessment & Story XML availability according to the user state
 
 # XML database
-1. All published/unpublished Assessment & Story XMLs are hosted in the same PostgreSQL bucket
+1. All published/unpublished Assessment & Story XMLs are hosted in the same PostgreSQL database
 2. If a user is logged in as a Student, only published XMLs can be queried
 3. If a user is logged in as a Staff, all published & unpublished XMLs can be queried
 4. The ID (string) of an XML file must be unique
