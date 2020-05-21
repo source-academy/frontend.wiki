@@ -293,3 +293,20 @@ Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuest
 - ProgrammingQuestionTemplateTab depends on commons/ControlButton
 - TextAreaContent depends on Assessment
 - TextAreaContent depends on commons/Markdown
+
+## 6. Dependencies between Pages
+
+This section is to track the dependencies between pages (if any), as well as its components.
+
+### 6.1. Login
+
+- Login does not depend on any page and component.
+
+### 6.2. Contributor
+
+- Contributor does not depend on any page and component.
+
+### 6.3. Dashboard
+
+- Dashboard depends on commons/ContentDisplay
+- Dashboard depends on Academy/Grading
