@@ -226,23 +226,13 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - ShareButton depends on commons/ControlButton
 - ToggleEditModeButton depends on commons/ControlButton
 
-### 5.14. MissionControl
-
-> ❗ Previously mistakenly exported as Assessment. No one knows why. Renamed into MissionControl to match the feature name.
-
-- MissionControl depends on Assessment
-- MissionControl depends on commons/ContentDisplay
-- MIssionControl depends on EditingWorkspace
-- MissionControl depends on MissionCreator (previously ImportFromFileComponent)
-- MissionControl depends on XMLParser
-
-### 5.15. XMLParser
+### 5.14. XMLParser
 
 > ❕  Previously named XMLParse. Renamed to XMLParser to follow noun convention.
 
 - XMLParser depends on Assessment
 
-### 5.16. MissionCreator
+### 5.15. MissionCreator
 
 > ❕  Previously named ImportFromFileComponent. Why does it use verb? Why the appended 'Component'? Renamed to MissionCreator to better reflect its role.
 
@@ -250,7 +240,7 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - MissionCreator depends on Assessment
 - MissionCreator depends on XMLParser
 
-### 5.17. EditingWorkspace
+### 5.16. EditingWorkspace
 
 > ❗ Previously mistakenly exported as AssessmentWorkspace. No one knows why. Renamed into EditingWorkspace to match the feature name.
 
@@ -265,14 +255,14 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - EditingWorkspace depends on EditingSideContent
 - EditingWorkspace depends on XMLParser
 
-### 5.18. EditingOverviewCard
+### 5.17. EditingOverviewCard
 
 - EditingOverviewCard depends on Assessment
 - EditingOverviewCard depends on commons/ControlButton
 - EditingOverviewCard depends on commons/Markdown
 - EditingOverviewCard depends on XMLParser
 
-### 5.19. EditingSideContent
+### 5.18. EditingSideContent
 
 Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuestionTemplateTab, ProgrammingQuestionTemplateTab, TextAreaContent, 
 
@@ -310,3 +300,13 @@ This section is to track the dependencies between pages (if any), as well as its
 
 - Dashboard depends on commons/ContentDisplay
 - Dashboard depends on Academy/Grading
+
+### 6.4. MissionControl
+
+> ❗ Previously mistakenly exported as Assessment. No one knows why. Renamed into MissionControl to match the feature name.
+
+- MissionControl depends on Assessment
+- MissionControl depends on commons/ContentDisplay
+- MIssionControl depends on EditingWorkspace
+- MissionControl depends on MissionCreator (previously ImportFromFileComponent)
+- MissionControl depends on XMLParser
