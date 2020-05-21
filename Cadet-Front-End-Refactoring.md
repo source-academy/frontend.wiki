@@ -284,7 +284,7 @@ Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuest
 - TextAreaContent depends on Assessment
 - TextAreaContent depends on commons/Markdown
 
-### 5.18 NavigationBar 
+### 5.19 NavigationBar 
 - NavigationBar  depends on Dropdown
 
 
@@ -314,3 +314,19 @@ This section is to track the dependencies between pages (if any), as well as its
 - MIssionControl depends on EditingWorkspace
 - MissionControl depends on MissionCreator (previously ImportFromFileComponent)
 - MissionControl depends on XMLParser
+
+### 6.5. Academy
+
+Also contain AcademyNavigationBar component.
+
+- AcademyNavigationBar depends on Assessment
+- AcademyNavigationBar depends on NotificationBadge
+- AcademyNavigationBar depends on DefaultChapter
+- Academy depends on Academy/Grading
+- Academy depends on Assessment
+- Academy depends on Dashboard
+- Academy depends on Academy/Game-Dev/StoryUpload
+- Academy depends on Academy/Game
+- Academy depends on GroundControl
+- Academy depends on MaterialUpload
+- Academy depends on Sourcereel
