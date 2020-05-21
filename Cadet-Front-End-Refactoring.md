@@ -252,7 +252,7 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 
 ### 5.17. EditingWorkspace
 
-> ❕ Previously mistakenly exported as AssessmentWorkspace. No one knows why. Renamed into EditingWorkspace to match the feature name.
+> ❗ Previously mistakenly exported as AssessmentWorkspace. No one knows why. Renamed into EditingWorkspace to match the feature name.
 
 - EditingWorkspace depends on Assessment
 - EditingWorkspace depends on commons/ControlButton
