@@ -5,7 +5,7 @@ Related Issues: [source-academy/cadet-frontend#1131](https://github.com/source-a
 # Ground Control
 1. The one-stop portal to upload, publish, delete and modify Assessment & Story XMLs
 2. XMLs are identified by a unique ID (string)
-3. Attributes that can be edited via ground control (ID, open/close dates, category etc.) overrides their corresponding attribute values specified in the XML content
+3. Attributes that can be edited via ground control (open/close dates, description) overrides their corresponding attribute values specified in the XML content
 4. Staff can define the system time & user state (story progress) by submitting a Game State JSON, the frontend will change the Assessment & Story XML availability according to the user state
 
 # XML database
