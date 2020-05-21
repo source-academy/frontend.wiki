@@ -284,6 +284,10 @@ Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuest
 - TextAreaContent depends on Assessment
 - TextAreaContent depends on commons/Markdown
 
+### 5.18 NavigationBar 
+- NavigationBar  depends on Dropdown
+
+
 ## 6. Dependencies between Pages
 
 This section is to track the dependencies between pages (if any), as well as its components.
