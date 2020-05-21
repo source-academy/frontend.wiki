@@ -3,7 +3,7 @@
 ## Refactor Phases
 
 Refactoring of Cadet Front-End will be done in phases:
-1. Achieving directory structure with minimum changes to the code [current phase]
+1. Achieving directory structure with minimum changes to the code _**[current phase]**_
 2. Achieving feature structure
 3. Progressively transfer usage from unrefactored to refactored structure
 3. Transfer tests
@@ -111,6 +111,16 @@ feature/
 
 ## 4. Coding Standards [WIP]
 
+### Exporting Modules / Functions / HOC
+
+### index.ts
+
+### Importing Multiple Modules
+
+### Import order
+
+### IDispatchProps & IStateProps
+
 ## 5. Dependencies between Components
 
 This section is to track the dependencies between major components. 
@@ -146,6 +156,7 @@ Consist of MaterialFetch, MaterialTable, MaterialUpload.
 - AssessmentWorkspace depends on sideContent
 - AssessmentWorkspace depends on sideContent/Autograder
 - AssessmentWorkspace depends on sideContent/ToneMatrix
+- AssessmentWorkspace depends on Editor
 
 ### 5.5. NotificationBadge
 
@@ -223,7 +234,7 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - MissionControl depends on commons/ContentDisplay
 - MIssionControl depends on EditingWorkspace
 - MissionControl depends on MissionCreator (previously ImportFromFileComponent)
-- MissionControl depends on XMLParse
+- MissionControl depends on XMLParser
 
 ### 5.15. XMLParser
 
@@ -238,3 +249,47 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - MissionCreator depends on commons/ControlButton
 - MissionCreator depends on Assessment
 - MissionCreator depends on XMLParser
+
+### EditingWorkspace
+
+> ❕ Previously mistakenly exported as AssessmentWorkspace. No one knows why. Renamed into EditingWorkspace to match the feature name.
+
+- EditingWorkspace depends on Assessment
+- EditingWorkspace depends on commons/ControlButton
+- EditingWorkspace depends on commons/Markdown
+- EditingWorkspace depends on Workspace
+- EditingWorkspace depends on ControlBar
+- EditingWorkspace depends on Editor
+- EditingWorkspace depends on sideContent
+- EditingWorkspace depends on sideContent/ToneMatrix
+- EditingWorkspace depends on EditingSideContent
+- EditingWorkspace depends on XMLParser
+
+### EditingOverviewCard
+
+- EditingOverviewCard depends on Assessment
+- EditingOverviewCard depends on commons/ControlButton
+- EditingOverviewCard depends on commons/Markdown
+- EditingOverviewCard depends on XMLParser
+
+### EditingSideContent
+
+Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuestionTemplateTab, ProgrammingQuestionTemplateTab, TextAreaContent, 
+
+- AutograderTab depends on Assessment
+- AutograderTab depends on commons/ControlButton
+- AutograderTab depends on TextAreaContent
+- DeploymentTab depends on Assessment
+- DeploymentTab depends on commons/ControlButton
+- DeploymentTab depends on TextAreaContent
+- GradingTab depends on Assessment
+- GradingTab depends on TextAreaContent
+- ManageQuestionTab depends on Assessment
+- ManageQuestionTab depends on  commons/ControlButton
+- MCQQuestionTemplateTab depends on Assessment
+- MCQQuestionTemplateTab depends on commons/ControlButton
+- MCQQuestionTemplateTab depends on TextAreaContent
+- ProgrammingQuestionTemplateTab depends on Assessment
+- ProgrammingQuestionTemplateTab depends on commons/ControlButton
+- TextAreaContent depends on Assessment
+- TextAreaContent depends on commons/Markdown
