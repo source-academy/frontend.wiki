@@ -250,7 +250,7 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - MissionCreator depends on Assessment
 - MissionCreator depends on XMLParser
 
-### EditingWorkspace
+### 5.17. EditingWorkspace
 
 > ❕ Previously mistakenly exported as AssessmentWorkspace. No one knows why. Renamed into EditingWorkspace to match the feature name.
 
@@ -265,14 +265,14 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - EditingWorkspace depends on EditingSideContent
 - EditingWorkspace depends on XMLParser
 
-### EditingOverviewCard
+### 5.18. EditingOverviewCard
 
 - EditingOverviewCard depends on Assessment
 - EditingOverviewCard depends on commons/ControlButton
 - EditingOverviewCard depends on commons/Markdown
 - EditingOverviewCard depends on XMLParser
 
-### EditingSideContent
+### 5.19. EditingSideContent
 
 Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuestionTemplateTab, ProgrammingQuestionTemplateTab, TextAreaContent, 
 
