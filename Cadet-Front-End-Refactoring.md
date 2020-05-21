@@ -13,6 +13,14 @@ Refactoring of Cadet Front-End will be done in phases:
 
 Between each step, the SA will be tested for safety and stability.
 
+## Archived Features
+
+Related code will be removed from the code base.
+
+- Announcement (need confirmation)
+- Material (need confirmation)
+- Chat (need confirmation)
+
 ## 1. Directory Structure
 
 The following directory structure is proposed:
