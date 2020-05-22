@@ -4,11 +4,11 @@
 
 Refactoring of Cadet Front-End will be done in phases:
 1. Achieving directory structure with minimum changes to the code _**[current phase]**_
-2. Achieving feature structure
-3. Progressively transfer usage from unrefactored to refactored structure
+2. Progressively transfer usage from unrefactored to refactored structure
+3. Decide coding standards
+4. Refactoring of actual code to achieve feature structure (including /actions/ and /reducers/)
+5. Remove legacy codes / archived features
 3. Transfer tests
-4. Remove legacy codes / archived features
-5. Break down actions/ and reducers/ as far as possible
 6. Apply coding standards
 
 Between each step, the SA will be tested for safety and stability.
@@ -17,9 +17,9 @@ Between each step, the SA will be tested for safety and stability.
 
 Related code will be removed from the code base.
 
-- Announcement (need confirmation)
-- Material (need confirmation)
-- Chat (need confirmation)
+- Announcement
+- Material
+- Chat
 
 ## 1. Directory Structure
 
