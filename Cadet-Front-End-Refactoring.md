@@ -295,6 +295,32 @@ Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuest
 ### 5.19 NavigationBar 
 - NavigationBar  depends on Dropdown
 
+### 5.20 GradingComponent 
+Consists of EditGradingCell, GradeCell,  GradingStatusCell, UnsubmitCell and XPCell
+
+- EditGradingCell depends on gradingTypes
+- EditGradingCell depends on commons/ControlButton
+- GradeCell depends on gradingTypes
+- GradingStatusCell depends on gradingTypes
+- GradingStatusCell depends on AssessmentTypes
+- UnsubmitCell depends on gradingTypes
+- UnsubmitCell depends on commons/ControlButton
+- XPCell depends on commons/ControlButton
+
+### 5.21 GradingWorkspace
+- GradingWorkspace depends on AssessmentTypes
+- GradingWorkspace depends on Markdown
+- GradingWorkspace depends on ControlBar
+- GradingWorkspace depends on Autograder
+- GradingWorkspace depends on ToneMatrix
+- GradingWorkspace depends on SideContentComponent
+- GradingWorkspace depends on EditorComponent
+- GradingWorkspace depends on gradingTypes
+
+### 5.22 GradingEditor
+- GradingEditor depends on Markdown
+- GradingEditor depends on notification
+- GradingEditor depends on commons/ControlButton
 
 ## 6. Dependencies between Pages
 
