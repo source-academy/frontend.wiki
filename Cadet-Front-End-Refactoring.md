@@ -7,9 +7,9 @@ Refactoring of Cadet Front-End will be done in phases:
 2. Progressively transfer usage from unrefactored to refactored structure
 3. Decide coding standards
 4. Refactoring of actual code to achieve feature structure (including /actions/ and /reducers/)
+5. Apply coding standards
 5. Remove legacy codes / archived features
 3. Transfer tests
-6. Apply coding standards
 
 Between each step, the SA will be tested for safety and stability.
 
