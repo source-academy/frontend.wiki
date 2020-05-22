@@ -338,3 +338,8 @@ Also contain AcademyNavigationBar component.
 - Academy depends on GroundControl
 - Academy depends on MaterialUpload
 - Academy depends on Sourcereel
+
+
+### 6.6 NotFound
+
+- NotFound does not depend on any page and component.
