@@ -26,21 +26,24 @@ Related code will be removed from the code base.
 The following directory structure is proposed:
 
 ```
+archives/
 commons/
   commonFeatures1/
   commonFeatures2/
 features/
   feature1/
-     feature1Action.ts
-     feature1Component.tsx
-     feature1Container.ts
-     feature1Reducer.ts
-     feature1Types.ts
+    feature1Action.ts
+    feature1Epics.ts
+    feature1Reducer.ts
+    feature1Selector.ts
+    feature1Types.ts
+    feature1Helper.ts
   feature2/
 pages/
   page1/
-     page1Component.tsx
-     page2Container.ts
+    subcomponents/
+    page1Component.tsx
+    page2Container.ts
   page2/
     page2_1/
     page2_2/
@@ -50,20 +53,21 @@ The root directory contains 3 directories:
 
 | Directories | Description | Example |
 |-------------|-------------|---------|
-| commons     | common features that are shared across multiple features | controlButton
-| feature     | features in the project. To be as modular as possible    | Material, Profile
-| pages       | represent the pages (URL) of the project                 | /academy, /playground
+| archives    | legacy features that are no longer maintained or used | Chat
+| commons     | common components found in several pages, eg Editor, REPL, Buttons etc | controlButton
+| feature     | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers   | Material, Profile
+| pages       | represent the pages (URL) of the project. Contains the component and containers of the page while subcomponents/ store smaller/exclusive components used by the page.                  | /academy, /playground
 
 We also provide example directories structure in Source Academy context:
 
 ```
 commons/
 feature/
-   Profile/
+  profile/
 pages/
-   academy/
-      contest/
-   playground/
+  academy/
+    grading/
+  playground/
 ```
 
 The objective of the directory structure change is to allow easy addition/removal of features. Under this structure, addition of features are as follows:
@@ -74,15 +78,15 @@ Similarly, removal of features are as follows:
 1. Remove the desired feature directory under `feature/` directory
 2. Delete AND/OR modify existing pages component container
 
-## 2. Feature Structure
+## 2. Feature and Page Structure
+
+### 2.1. Feature Structure
 
 We propose the following structure within the feature directory:
 
 ```
 feature1/
    feature1Action.ts
-   feature1Component.tsx
-   feature1Container.ts
    feature1Epics.ts
    feature1Reducer.ts
    feature1Selector.ts
@@ -92,14 +96,42 @@ feature1/
 
 Each feature should be as modular as possible i.e. able to function properly on its own as much as possible. Not all components require all the files; some may not need selector or epics for example.
 
-#### FeatureAction [WIP]
-#### FeatureComponent [WIP]
-#### FeatureContainer [WIP]
+#### FeatureAction 
+
+Contains the action related to the feature.
+
 #### FeatureEpics [WIP]
-#### FeatureReducer [WIP]
+
+#### FeatureReducer 
+
+Contains the reducers related to the feature.
+
 #### FeatureSelector [WIP]
-#### FeatureTypes [WIP]
-#### FeatureHelper [WIP]
+
+#### FeatureTypes
+
+Contains enums, types, and constants to be used by the component.
+
+#### FeatureHelper
+
+Contains helper functions used by the component.
+
+### 2.2. Page Structure
+
+We propose the following structure within the page directory:
+
+```
+/pages/page1
+  /subcomponent
+   - page1SubAComponent.tsx 
+   - page1SubAContainer.ts
+   - page1SubBComponent.tsx <-- small subcomponent that does not have a container
+- page1Component.tsx
+- page1Container.ts
+
+#### SubComponent
+
+Stores any small components that are exclusively used by the parent page. If the subcomponent is shared across pages, then commons/ is a better directory to store the subcomponent.
 
 ## 3. Special Case: Tightly Coupled Components with Shared Variables/Constants
 
@@ -272,7 +304,7 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 
 ### 5.18. EditingSideContent
 
-Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuestionTemplateTab, ProgrammingQuestionTemplateTab, TextAreaContent, 
+Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuestionTemplateTab, ProgrammingQuestionTemplateTab, and TextAreaContent.
 
 - AutograderTab depends on Assessment
 - AutograderTab depends on commons/ControlButton
@@ -283,7 +315,7 @@ Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuest
 - GradingTab depends on Assessment
 - GradingTab depends on TextAreaContent
 - ManageQuestionTab depends on Assessment
-- ManageQuestionTab depends on  commons/ControlButton
+- ManageQuestionTab depends on commons/ControlButton
 - MCQQuestionTemplateTab depends on Assessment
 - MCQQuestionTemplateTab depends on commons/ControlButton
 - MCQQuestionTemplateTab depends on TextAreaContent
@@ -293,10 +325,12 @@ Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuest
 - TextAreaContent depends on commons/Markdown
 
 ### 5.19 NavigationBar 
-- NavigationBar  depends on Dropdown
 
-### 5.20 GradingComponent 
-Consists of EditGradingCell, GradeCell,  GradingStatusCell, UnsubmitCell and XPCell
+- NavigationBar depends on Dropdown
+
+### 5.20 Grading
+ 
+Consists of EditGradingCell, GradeCell, GradingStatusCell, UnsubmitCell and XPCell
 
 - EditGradingCell depends on gradingTypes
 - EditGradingCell depends on commons/ControlButton
@@ -308,6 +342,7 @@ Consists of EditGradingCell, GradeCell,  GradingStatusCell, UnsubmitCell and XPC
 - XPCell depends on commons/ControlButton
 
 ### 5.21 GradingWorkspace
+
 - GradingWorkspace depends on AssessmentTypes
 - GradingWorkspace depends on Markdown
 - GradingWorkspace depends on ControlBar
@@ -318,6 +353,7 @@ Consists of EditGradingCell, GradeCell,  GradingStatusCell, UnsubmitCell and XPC
 - GradingWorkspace depends on gradingTypes
 
 ### 5.22 GradingEditor
+
 - GradingEditor depends on Markdown
 - GradingEditor depends on notification
 - GradingEditor depends on commons/ControlButton
@@ -365,6 +401,18 @@ Also contain AcademyNavigationBar component.
 - Academy depends on MaterialUpload
 - Academy depends on Sourcereel
 
+### 6.5.1. Grading
+
+Consists of EditGradingCell, GradeCell, GradingStatusCell, UnsubmitCell, and XPCell
+
+- EditGradingCell depends on gradingTypes
+- EditGradingCell depends on commons/ControlButton
+- GradeCell depends on gradingTypes
+- GradingStatusCell depends on gradingTypes
+- GradingStatusCell depends on AssessmentTypes
+- UnsubmitCell depends on gradingTypes
+- UnsubmitCell depends on commons/ControlButton
+- XPCell depends on commons/ControlButton
 
 ### 6.6 NotFound
 
