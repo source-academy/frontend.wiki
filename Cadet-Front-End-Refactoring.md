@@ -464,3 +464,14 @@ Contains SourcecastControlBar.
 - SourcecastDeleteCell depends on commons/ControlButton
 - SourcecastControlBar depends on commons/ControlButton
 
+### 6.9. Application
+
+- Application depends on GameDev
+- Application depends on Game
+- Application depends on GroundControl
+- Application depends on Sourcereel
+- Application depends on Grading
+- Application depends on Dashboard
+- Application depends on Assessment
+- Application depends on MaterialUploadContainer
+- Application depends on Academy
