@@ -128,6 +128,7 @@ We propose the following structure within the page directory:
    - page1SubBComponent.tsx <-- small subcomponent that does not have a container
 - page1Component.tsx
 - page1Container.ts
+```
 
 #### SubComponent
 
