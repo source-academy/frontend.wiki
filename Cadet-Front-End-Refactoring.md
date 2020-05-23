@@ -55,15 +55,17 @@ The root directory contains 3 directories:
 |-------------|-------------|---------|
 | archives    | legacy features that are no longer maintained or used | Chat
 | commons     | common components found in several pages, eg Editor, REPL, Buttons etc | controlButton
-| feature     | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers   | Material, Profile
+| features    | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers. Usually, has corresponding component under pages/ directory.   | Material, Profile
 | pages       | represent the pages (URL) of the project. Contains the component and containers of the page while subcomponents/ store smaller/exclusive components used by the page.                  | /academy, /playground
 
 We also provide example directories structure in Source Academy context:
 
 ```
 commons/
-feature/
-  profile/
+  workspace/
+  editor/
+features/
+  grading/
 pages/
   academy/
     grading/
@@ -130,7 +132,7 @@ We propose the following structure within the page directory:
 - page1Container.ts
 ```
 
-#### SubComponent
+#### Subcomponent
 
 Stores any small components that are exclusively used by the parent page. If the subcomponent is shared across pages, then commons/ is a better directory to store the subcomponent.
 
