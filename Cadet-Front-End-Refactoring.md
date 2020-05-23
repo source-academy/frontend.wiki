@@ -415,6 +415,52 @@ Consists of EditGradingCell, GradeCell, GradingStatusCell, UnsubmitCell, and XPC
 - UnsubmitCell depends on commons/ControlButton
 - XPCell depends on commons/ControlButton
 
+### 6.5.2. Sourcereel
+
+Contains SourcereelControlbar.
+
+- Sourcereel depends on Sourcecast
+- Sourcereel depends on Assessment
+- Sourcereel depends on Workspace
+- Sourcereel depends on ControlBar
+- Sourcereel depends on SideContent
+- Sourcereel depends on SideContent/EnvVisualizer
+- Sourcereel depends on SideContent/Inspector
+- Sourcereel depends on SideContent/ListVisualizer
+- Sourcereel depends on SourcecastEditor
+- Sourcereel depends on SourcecastTable
+- SourcereelControlBar depends on commons/ControlButton
+
 ### 6.6 NotFound
 
 - NotFound does not depend on any page and component.
+
+### 6.7. Playground
+
+- Playground depends on Assessment
+- Playground depends on commons/Markdown
+- Playground depends on Workspace
+- Playground depends on ControlBar
+- Playground depends on Editor
+- Playground depends on SideContent
+- Playground depends on SideContent/EnvVisualizer
+- Playground depends on SideContent/FaceapiDisplay
+- Playground depends on SideContent/Inspector
+- Playground depends on SideContent/ListVisualizer
+- Playground depends on SideContent/SubstVisualizer
+- Playground depends on SideContent/VideoDisplay
+
+### 6.8. Sourcecast
+
+Contains SourcecastControlBar.
+
+- Sourcecast depends on Assessment
+- Sourcecast depends on ControlBar
+- Sourcecast depends on SideContent
+- Sourcecast depends on SideContent/EnvVisualizer
+- Sourcecast depends on SideContent/Inspector
+- Sourcecast depends on SideContent/ListVisualizer
+- SourcecastSelectCell depends on commons/ControlButton
+- SourcecastDeleteCell depends on commons/ControlButton
+- SourcecastControlBar depends on commons/ControlButton
+
