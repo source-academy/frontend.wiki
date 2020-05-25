@@ -3,8 +3,8 @@
 ## Refactor Phases
 
 Refactoring of Cadet Front-End will be done in phases:
-1. Achieving directory structure with minimum changes to the code _**[current phase]**_
-2. Progressively transfer usage from unrefactored to refactored structure
+1. Achieving directory structure with minimum changes to the code 
+2. Progressively transfer usage from unrefactored to refactored structure _**[current phase]**_
 3. Decide coding standards
 4. Refactoring of actual code to achieve feature structure (including /actions/ and /reducers/)
 5. Apply coding standards
