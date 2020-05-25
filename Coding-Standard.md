@@ -1,3 +1,5 @@
+As always, we practice [KISS](https://en.wikipedia.org/wiki/KISS_principle) and (DRY)[https://en.wikipedia.org/wiki/Don%27t_repeat_yourself] within the code. In addition to that, we practice additional constraint to keep the code base consistent.
+
 ### 1. Class and Function Comments
 
 Above each class definition, it is required to have comments on what is the class purpose within the application. The only class exempted from class comments are self-explanatory class (short class, ~<50 LoC). Additionally, state its requirements/dependencies (if any). Below is an example of class comment.
@@ -145,3 +147,15 @@ type DispatchProps = { ... };
 type StateProps = { ... };
 type OwnProps = { ... };
 ```
+
+### 9. Naming Convention [WIP]
+
+### 10. Coding Standard Checklist
+
+Before merging a PR, at least ensure the followings are fulfilled:
+
+- [ ] Ensure that all modules and functions are exported under a UNIQUE name (except for DispatchProps, StateProps, and OwnProps). Do a simple global search of the name within the project to ensure that it is unique.
+
+- [ ] Import container as container, component as component i.e. `import AContainer from './AContainer` but not `import A from `./AContainer`
+
+- [ ] There is no single letter variable.
