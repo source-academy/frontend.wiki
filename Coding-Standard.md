@@ -156,6 +156,6 @@ Before merging a PR, at least ensure the followings are fulfilled:
 
 - [ ] Ensure that all modules and functions are exported under a UNIQUE name (except for DispatchProps, StateProps, and OwnProps). Do a simple global search of the name within the project to ensure that it is unique.
 
-- [ ] Import container as container, component as component i.e. `import AContainer from './AContainer` but not `import A from `./AContainer`
+- [ ] Import container as container, component as component i.e. `import AContainer from './AContainer'` but not `import A from './AContainer'`
 
 - [ ] There is no single letter variable.
