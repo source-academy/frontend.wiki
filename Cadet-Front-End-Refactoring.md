@@ -21,6 +21,8 @@ Related code will be removed from the code base.
 - Material
 - Chat
 
+-----
+
 ## 1. Directory Structure
 
 The following directory structure is proposed:
@@ -101,23 +103,23 @@ feature1/
 
 Each feature should be as modular as possible i.e. able to function properly on its own as much as possible. Not all components require all the files; some may not need selector or epics for example.
 
-#### FeatureAction 
+#### 2.1.1 FeatureAction 
 
 Contains the action related to the feature.
 
-#### FeatureEpics [WIP]
+#### 2.1.2 FeatureEpics [WIP]
 
-#### FeatureReducer 
+#### 2.1.3. FeatureReducer 
 
 Contains the reducers related to the feature.
 
-#### FeatureSelector [WIP]
+#### 2.1.4. FeatureSelector [WIP]
 
-#### FeatureTypes
+#### 2.1.5. FeatureTypes
 
 Contains enums, types, and constants to be used by the component.
 
-#### FeatureHelper
+#### 2.1.6. FeatureHelper
 
 Contains helper functions used by the component.
 
@@ -135,7 +137,7 @@ We propose the following structure within the page directory:
 - page1Container.ts
 ```
 
-#### Subcomponent
+#### 2.2.1. Subcomponent
 
 Stores any small components that are exclusively used by the parent page. If the subcomponent is shared across pages, then commons/ is a better directory to store the subcomponent.
 
@@ -155,15 +157,88 @@ feature/
     materialTypes.ts     <- shared types
 ```
 
-## 4. Coding Standards [WIP]
+## 4. Coding Standards
 
-### Comments
+### 4.1. Class and Function Comments
 
-On top of each class, need to have a multiline comment of what is the class doing
-On top of complex functions, need to have a multiline comment of what is the function doing
-Other than that, may add single line comments for clarity
+Above each class definition, it is required to have comments on what is the class purpose within the application. The only class exempted from class comments are self-explanatory class (short class, ~<50 LoC). Additionally, state its requirements/dependencies (if any). Below is an example of class comment.
 
-### Code Formatter
+```
+/**
+ * This is an example of class comment.
+ * The class fetches the assessment of students.
+ */
+class SampleClass extends React.Component<...> { ... };
+```
+
+Above each high-complexity function definition, it is required to have comments on what is the purpose of the function. The only functions exempted from function comments are self-explanatory functions (short function, ~<10 LoC). Additionally, state its requirements/dependencies (if any). Below is an example of function comment. 
+
+```
+/**
+ * This is an example of function comment. 
+ * The function serves the purpose of: ...
+ */
+const sampleFunction = () => { ... };
+```
+
+Other than class and function comments, all other comments must use the single-line comments (`\\`). Good code should be self-explanatory and not need much comments to begin with. Hence, if you find yourself writing many comments, consider refactoring the code for clarity.
+
+### 4.2. Class Template
+
+#### 4.2.1 Class Initialisation Template
+
+We declare the attributes within a type `State` outside the class, in which will be used as part of the React.Component.
+
+```
+type State = {
+   a: ... ;
+   b: ... ;
+};
+
+class Example extends React.Component<..., State> {
+  constructor() {
+    this.state = {
+      a = ...
+      b = ...
+    };
+  }
+}
+```
+#### 4.2.2. Order of Class' Methods
+
+Within the class, the methods should be ordered as: 1. Constructor, 2. Handlers, 3. Helpers, 4. componentDidMount (if applicable), and 5. render (if applicable)
+
+```
+class EgExample extends ... = () => {
+  constructor()
+  handlerEventA()
+  ...
+  handlerEventZ() 
+  helperMethodA()
+  ...
+  helperMethodZ()
+  componentDidMount()
+  render()
+}
+```
+
+### 4.3. Import Statements
+
+Between import statements, the import statements must be ordered alphabetically based on its import path. Within a group import, the modules must be sorted alphabetically.
+
+```
+import {
+  aaa,
+  bbb,
+  ccc,
+  sss
+} from ...; <-- Modules are ordered alphabetically within group imports
+
+import zComponent from 'aaa/component'
+import aComponent from 'zzz/component' <-- Alphabetical order based on import path
+```
+
+### 4.3. Code Formatter
 
 import {
   aaa,
@@ -175,13 +250,7 @@ const EgExample extends React.Component<DispatchProps, {}> = () => {
 
 }
 
-class EgExample extends React.Component<...> = () => {
-   constructor()
-   handleXXX()
-   helpers()
-   componentDidMount()
-   render()
-}
+
   
 ### Utils/sagas/actions/reducers
 
