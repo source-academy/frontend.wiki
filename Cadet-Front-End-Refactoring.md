@@ -49,6 +49,7 @@ pages/
   page2/
     page2_1/
     page2_2/
+utils/
 ```
 
 The root directory contains 3 directories:
@@ -59,6 +60,7 @@ The root directory contains 3 directories:
 | commons     | common components found in several pages, eg Editor, REPL, Buttons etc | controlButton
 | features    | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers. Usually, has corresponding component under pages/ directory.   | Material, Profile
 | pages       | represent the pages (URL) of the project. Contains the component and containers of the page while subcomponents/ store smaller/exclusive components used by the page. Other than subcomponents/, any directory under it must be a subpage of the page.  | /academy, /playground
+| utils       | helper functions that does not relate to any particular components | introductionHelper 
 
 
 We also provide example directories structure in Source Academy context:
@@ -75,6 +77,7 @@ pages/
     grading/          <-- /academy/grading/ page
     subcomponents/    <-- store mini components only used by /academy/
   playground/
+utils/
 ```
 
 The objective of the directory structure change is to allow easy addition/removal of features. Under this structure, addition of features are as follows:
@@ -141,170 +144,20 @@ We propose the following structure within the page directory:
 
 Stores any small components that are exclusively used by the parent page. If the subcomponent is shared across pages, then commons/ is a better directory to store the subcomponent.
 
-## 3. Special Case: Tightly Coupled Components with Shared Variables/Constants
+## 3. Special Case: Shared or Stray Actions/Reducers
 
-We allow modification to the feature structure in the event that there are multiple components which are tightly coupled, have similar purpose, and share variables or constants to avoid code duplicity. In such event, the components should be grouped under the same feature directory i.e. parented by the same directory. Shared files can be put in the parent directory.
-
-Please refer to `feature/material` as an example, where it consists of 3 individual components with shared Reducer and Types.
+Commonly, each feature will contain its own `FeatureAction`, `FeatureReducer`. However in certain cases, an action/reducer/saga can be common throughout the application. Such files should be put under `commons/application/actions` and `commons/application/reducers` respectively. This also apply if an action or reducer does not have any corresponding feature. 
 
 ```
-feature/
-  material/              <- parent directory
-    materialFetch/
-    materialTable/
-    materialUpload/
-    materialReducer.ts   <- shared reducer
-    materialTypes.ts     <- shared types
+commons/
+  application/
+    actions/
+    reducers/
 ```
 
 ## 4. Coding Standards
 
-### 4.1. Class and Function Comments
-
-Above each class definition, it is required to have comments on what is the class purpose within the application. The only class exempted from class comments are self-explanatory class (short class, ~<50 LoC). Additionally, state its requirements/dependencies (if any). Below is an example of class comment.
-
-```
-/**
- * This is an example of class comment.
- * The class fetches the assessment of students.
- */
-class SampleClass extends React.Component<...> { ... };
-```
-
-Above each high-complexity function definition, it is required to have comments on what is the purpose of the function. The only functions exempted from function comments are self-explanatory functions (short function, ~<10 LoC). Additionally, state its requirements/dependencies (if any). Below is an example of function comment. 
-
-```
-/**
- * This is an example of function comment. 
- * The function serves the purpose of: ...
- */
-const sampleFunction = () => { ... };
-```
-
-Other than class and function comments, all other comments must use the single-line comments (`\\`). Good code should be self-explanatory and not need much comments to begin with. Hence, if you find yourself writing many comments, consider refactoring the code for clarity.
-
-### 4.2. Class Template
-
-#### 4.2.1 Class Initialisation Template
-
-We declare the attributes within a type `State` outside the class, in which will be used as part of the React.Component.
-
-```
-type State = {
-   a: ... ;
-   b: ... ;
-};
-
-class Example extends React.Component<..., State> {
-  constructor() {
-    this.state = {
-      a = ...
-      b = ...
-    };
-  }
-}
-```
-#### 4.2.2. Order of Class Methods
-
-Within the class, the methods should be ordered as: 1. Constructor, 2. Handlers, 3. Helpers, 4. componentDidMount (if applicable), and 5. render (if applicable)
-
-```
-class EgExample extends ... = () => {
-  constructor()
-  handlerEventA()
-  ...
-  handlerEventZ() 
-  helperMethodA()
-  ...
-  helperMethodZ()
-  componentDidMount()
-  render()
-}
-```
-
-### 4.3. Import Statements
-
-Between import statements, the import statements must be ordered alphabetically based on its import path. Within a group import, the modules must be sorted alphabetically.
-
-```
-import {
-  aaa,
-  bbb,
-  ccc,
-  sss
-} from ...; <-- Modules are ordered alphabetically within group imports
-
-import zComponent from 'aaa/component'
-import aComponent from 'zzz/component' <-- Alphabetical order based on import path
-```
-
-### 4.4. `<``>` Format
-
-Prefer one line format:
-
-```
-const EgExample extends React.Component<DispatchProps, {}> = () => { 
- ...
-}
-```
-
-Compared to:
-```
-const EgExample extends React.Component<
-  DispatchProps, {}
-> = () => { 
- ...
-}
-```
-
-### 4.5. Interface vs Types
-
-Unless absolutely needed, prefer Types to Interface.
-
-```
-type ComponentProps = DispatchProps & OwnProps & StateProps;
-type DispatchProps = { ... };
-type OwnProps = { ... };
-type StateProps = { ... };
-```
-
-### 4.6. Do NOT Export Nameless Functions or Modules
-
-Always export functions or modules under a unique name. We provide the following example:
-
-```
-const ExampleContainer = withRouter<IPropType>(
-  connect(
-    mapStateToProps,
-    mapDispatchToProps
-  )(Example)
-);
-
-export default ExampleContainer;
-```
-
-Similarly when importing the module, do not rename the module as much as possible. We have seen the horror of programmer naming ability, and do not wish to perpetuate it. The following is an example of what should NOT been done:
-
-```
-import IWantToBeSpecialSoIRenameTheComponent from './ControlButton'
-```
-
-### 4.7. Usage of `index.ts`
-
-We do NOT welcome usage of `index.ts` in this project. While it has its uses under conventional practice, it has inflicted more confusion than benefits under this project.
-
-`index.ts`, under this project, will specifically refer to the root page.
-
-### 4.8. DispatchProps, StateProps, OwnProps
-
-The three props must be defined at its component file i.e. `...Component.tsx`. Do not rename it to anything else. The combination of the three props, must be named as <ClassName>Props.
-
-```
-type WorkspaceProps = DispatchProps & StateProps & OwnProps;
-type DispatchProps = { ... };
-type StateProps = { ... };
-type OwnProps = { ... };
-```
+Please refer to [Coding Standards](https://github.com/source-academy/cadet-frontend/wiki/Coding-Standard) page.
 
 ## 5. Dependencies between Components
 
