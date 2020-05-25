@@ -1,4 +1,4 @@
-As always, we practice [KISS](https://en.wikipedia.org/wiki/KISS_principle) and (DRY)[https://en.wikipedia.org/wiki/Don%27t_repeat_yourself] within the code. In addition to that, we practice additional constraint to keep the code base consistent.
+As always, we practice [KISS](https://en.wikipedia.org/wiki/KISS_principle) and [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) within the project. In addition to that, we practice additional constraint to keep the code base consistent.
 
 ### 1. Class and Function Comments
 
