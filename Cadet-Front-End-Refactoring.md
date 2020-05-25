@@ -204,7 +204,7 @@ class Example extends React.Component<..., State> {
   }
 }
 ```
-#### 4.2.2. Order of Class' Methods
+#### 4.2.2. Order of Class Methods
 
 Within the class, the methods should be ordered as: 1. Constructor, 2. Handlers, 3. Helpers, 4. componentDidMount (if applicable), and 5. render (if applicable)
 
@@ -238,25 +238,62 @@ import zComponent from 'aaa/component'
 import aComponent from 'zzz/component' <-- Alphabetical order based on import path
 ```
 
-### 4.3. Code Formatter
+### 4.4. `<``>` Format
 
-import {
-  aaa,
-  sss
-} from ...
+Prefer one line format:
 
+```
 const EgExample extends React.Component<DispatchProps, {}> = () => { 
- ....
-
+ ...
 }
+```
 
+Compared to:
+```
+const EgExample extends React.Component<
+  DispatchProps, {}
+> = () => { 
+ ...
+}
+```
 
-  
-### Utils/sagas/actions/reducers
+### 4.5. Interface vs Types
 
-Leave it alone 
-src/utils/
-src/sagas/
+Unless absolutely needed, prefer Types to Interface.
+
+```
+type ComponentProps = DispatchProps & OwnProps & StateProps;
+type DispatchProps = { ... };
+type OwnProps = { ... };
+type StateProps = { ... };
+``
+
+### 4.6. Do NOT Export Nameless Functions or Modules
+
+Always export functions or modules under a unique name. We provide the following example:
+
+```
+const ExampleContainer = withRouter<IPropType>(
+  connect(
+    mapStateToProps,
+    mapDispatchToProps
+  )(Example)
+);
+
+export default ExampleContainer;
+```
+
+Similarly when importing the module, do not rename the module as much as possible. We have seen the horror of programmer naming ability, and do not wish to perpetuate it. The following is an example of what should NOT been done:
+
+```
+import IWantToBeSpecialSoIRenameTheComponent from './ControlButton'
+```
+
+### Usage of `index.ts`
+
+We do NOT welcome usage of `index.ts` in this project. While it has its uses under conventional practice, it has inflicted more confusion than benefits under this project.
+
+`index.ts`, under this project, will specifically refer to the root page.
 
 #### reducers/states 
 
@@ -264,54 +301,6 @@ commons/application/ApplicationTypes.ts
 commons/application/reducers/interpreter.ts
 commons/application/actions/documentation.ts
 commons/application/types/session.ts
-
-### Interface vs Types
-
-No interface. Use types.
-
-type Props = DispatchProps & OwnProps & StateProps;
-
-### Initialisation
-
-type State = {
-   a = ;
-   b = ;
-};
-
-class .... {
-   constructor() {
-       a = ...
-       b = ...
-   }
-}
-
-### Exporting Modules / Functions / HOC
-
-```
-const SourceReelContainer = connect ( ... );
-export default SourceReelContainer;
-```
-Do not rename it
-
-### index.ts
-
-No more index.ts
-
-import {
-...,
-...,
-...,
-} from '.../index'
-
-import { } from '.../A'
-import { } from '.../B'
-import { } from '.../C'
-import { } from '.../D'
-
-### Import order & Importing Multiple Modules
-
-Alphabetical order of the import path
-Alphabetical order within the non default modules { ... }
 
 ### IDispatchProps & IStateProps & IOwnProps
 
