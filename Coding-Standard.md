@@ -136,9 +136,10 @@ We do NOT welcome usage of `index.ts` in this project. While it has its uses und
 
 ### 8. DispatchProps, StateProps, OwnProps
 
-The three props must be defined at its component file i.e. `...Component.tsx`. Do not rename it to anything else. The combination of the three props, must be named as <ClassName>Props.
+The three props must be defined at its component file i.e. `...Component.tsx`. Do not rename it to anything else. The combination of the three props, must be named as ClassNameProps.
 
 ```
+// In WorkspaceComponent.tsx
 type WorkspaceProps = DispatchProps & StateProps & OwnProps;
 type DispatchProps = { ... };
 type StateProps = { ... };
