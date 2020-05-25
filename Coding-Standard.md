@@ -129,14 +129,17 @@ Similarly when importing the module, do not rename the module as much as possibl
 ```
 import IWantToBeSpecialSoIRenameTheComponent from './ControlButton'
 ```
+### 7. Do NOT Abuse Exports
 
-### 7. Usage of `index.ts`
+If the interface or types are not used outside the module, please do not export it.
+
+### 8. Usage of `index.ts`
 
 We do NOT welcome usage of `index.ts` in this project. While it has its uses under conventional practice, it has inflicted more confusion than benefits under this project.
 
 `index.ts`, under this project, will specifically refer to the root page.
 
-### 8. DispatchProps, StateProps, OwnProps
+### 9. DispatchProps, StateProps, OwnProps
 
 The three props must be defined at its component file i.e. `...Component.tsx`. Do not rename it to anything else. The combination of the three props, must be named as ClassNameProps.
 
@@ -148,9 +151,9 @@ type StateProps = { ... };
 type OwnProps = { ... };
 ```
 
-### 9. Naming Convention [WIP]
+### 10. Naming Convention [WIP]
 
-### 10. Coding Standard Checklist
+### 11. Coding Standard Checklist
 
 Before merging a PR, at least ensure the followings are fulfilled:
 
