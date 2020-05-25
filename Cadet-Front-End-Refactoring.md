@@ -5,11 +5,11 @@
 Refactoring of Cadet Front-End will be done in phases:
 1. Achieving directory structure with minimum changes to the code 
 2. Progressively transfer usage from unrefactored to refactored structure 
-3. Decide coding standards _**[current phase]**_
-4. Refactoring of actual code to achieve feature structure (including /actions/ and /reducers/)
+3. Decide coding standards 
+4. Refactoring of actual code to achieve feature structure (including /actions/ and /reducers/) _**[current phase]**_
 5. Apply coding standards
-5. Remove legacy codes / archived features
-3. Transfer tests
+6. Remove legacy codes / archived features
+7. Transfer tests
 
 Between each step, the SA will be tested for safety and stability.
 
@@ -157,15 +157,97 @@ feature/
 
 ## 4. Coding Standards [WIP]
 
+### Comments
+
+On top of each class, need to have a multiline comment of what is the class doing
+On top of complex functions, need to have a multiline comment of what is the function doing
+Other than that, may add single line comments for clarity
+
+### Code Formatter
+
+import {
+  aaa,
+  sss
+} from ...
+
+const EgExample extends React.Component<DispatchProps, {}> = () => { 
+ ....
+
+}
+
+class EgExample extends React.Component<...> = () => {
+   constructor()
+   handleXXX()
+   helpers()
+   componentDidMount()
+   render()
+}
+  
+### Utils/sagas/actions/reducers
+
+Leave it alone 
+src/utils/
+src/sagas/
+
+#### reducers/states 
+
+commons/application/ApplicationTypes.ts
+commons/application/reducers/interpreter.ts
+commons/application/actions/documentation.ts
+commons/application/types/session.ts
+
+### Interface vs Types
+
+No interface. Use types.
+
+type Props = DispatchProps & OwnProps & StateProps;
+
+### Initialisation
+
+type State = {
+   a = ;
+   b = ;
+};
+
+class .... {
+   constructor() {
+       a = ...
+       b = ...
+   }
+}
+
 ### Exporting Modules / Functions / HOC
+
+```
+const SourceReelContainer = connect ( ... );
+export default SourceReelContainer;
+```
+Do not rename it
 
 ### index.ts
 
-### Importing Multiple Modules
+No more index.ts
 
-### Import order
+import {
+...,
+...,
+...,
+} from '.../index'
 
-### IDispatchProps & IStateProps
+import { } from '.../A'
+import { } from '.../B'
+import { } from '.../C'
+import { } from '.../D'
+
+### Import order & Importing Multiple Modules
+
+Alphabetical order of the import path
+Alphabetical order within the non default modules { ... }
+
+### IDispatchProps & IStateProps & IOwnProps
+
+IDispatchProps & IStateProps & IOwnProps imported must belong to the same component
+Must be defined under ...Component.tsx
 
 ## 5. Dependencies between Components
 
