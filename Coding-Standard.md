@@ -77,7 +77,7 @@ import zComponent from 'aaa/component'
 import aComponent from 'zzz/component' <-- Alphabetical order based on import path
 ```
 
-### 4. `<``>` Format
+### 4. `<` `>` Format
 
 Prefer one line format:
 
