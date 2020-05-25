@@ -266,7 +266,7 @@ type ComponentProps = DispatchProps & OwnProps & StateProps;
 type DispatchProps = { ... };
 type OwnProps = { ... };
 type StateProps = { ... };
-``
+```
 
 ### 4.6. Do NOT Export Nameless Functions or Modules
 
@@ -289,23 +289,22 @@ Similarly when importing the module, do not rename the module as much as possibl
 import IWantToBeSpecialSoIRenameTheComponent from './ControlButton'
 ```
 
-### Usage of `index.ts`
+### 4.7. Usage of `index.ts`
 
 We do NOT welcome usage of `index.ts` in this project. While it has its uses under conventional practice, it has inflicted more confusion than benefits under this project.
 
 `index.ts`, under this project, will specifically refer to the root page.
 
-#### reducers/states 
+### 4.8. DispatchProps, StateProps, OwnProps
 
-commons/application/ApplicationTypes.ts
-commons/application/reducers/interpreter.ts
-commons/application/actions/documentation.ts
-commons/application/types/session.ts
+The three props must be defined at its component file i.e. `...Component.tsx`. Do not rename it to anything else. The combination of the three props, must be named as <ClassName>Props.
 
-### IDispatchProps & IStateProps & IOwnProps
-
-IDispatchProps & IStateProps & IOwnProps imported must belong to the same component
-Must be defined under ...Component.tsx
+```
+type WorkspaceProps = DispatchProps & StateProps & OwnProps;
+type DispatchProps = { ... };
+type StateProps = { ... };
+type OwnProps = { ... };
+```
 
 ## 5. Dependencies between Components
 
