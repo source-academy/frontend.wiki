@@ -28,7 +28,6 @@ Related code will be removed from the code base.
 The following directory structure is proposed:
 
 ```
-archives/
 commons/
   commonFeatures1/
   commonFeatures2/
@@ -56,7 +55,6 @@ The root directory contains 3 directories:
 
 | Directories | Description | Example |
 |-------------|-------------|---------|
-| archives    | legacy features that are no longer maintained or used | Chat
 | commons     | common components found in several pages, eg Editor, REPL, Buttons etc | controlButton
 | features    | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers. Usually, has corresponding component under pages/ directory.   | Material, Profile
 | pages       | represent the pages (URL) of the project. Contains the component and containers of the page while subcomponents/ store smaller/exclusive components used by the page. Other than subcomponents/, any directory under it must be a subpage of the page.  | /academy, /playground
