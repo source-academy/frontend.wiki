@@ -106,25 +106,14 @@ feature1/
 
 Each feature should be as modular as possible i.e. able to function properly on its own as much as possible. Not all components require all the files; some may not need selector or epics for example.
 
-#### 2.1.1 FeatureAction 
-
-Contains the action related to the feature.
-
-#### 2.1.2 FeatureEpics [WIP]
-
-#### 2.1.3. FeatureReducer 
-
-Contains the reducers related to the feature.
-
-#### 2.1.4. FeatureSelector [WIP]
-
-#### 2.1.5. FeatureTypes
-
-Contains enums, types, and constants to be used by the component.
-
-#### 2.1.6. FeatureHelper
-
-Contains helper functions used by the component.
+| File | Description |
+|------|-------------|
+| Feature Action   | contains the action related to the feature
+| Feature Epics    | WIP
+| Feature Reducer  | contains the reducers related to the feature
+| Feature Selector | WIP
+| Feature Types    | contains enums, types, and constants to be used by the feature
+| Feature Helper   | contains helper functions used by the feature
 
 ### 2.2. Page Structure
 
