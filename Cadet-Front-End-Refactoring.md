@@ -6,10 +6,10 @@ Refactoring of Cadet Front-End will be done in phases:
 1. Achieving directory structure with minimum changes to the code 
 2. Progressively transfer usage from unrefactored to refactored structure 
 3. Decide coding standards 
-4. Refactoring of actual code to achieve feature structure (including /actions/ and /reducers/) _**[current phase]**_
-5. Apply coding standards
-6. Remove legacy codes / archived features
-7. Transfer tests
+4. Refactoring of actual code to achieve feature structure (including /actions/ and /reducers/) 
+5. Transfer tests
+6. Remove legacy codes / archived features _**[current phase]**_
+7. Apply coding standards
 
 Between each step, the SA will be tested for safety and stability.
 
@@ -31,6 +31,9 @@ The following directory structure is proposed:
 commons/
   commonFeatures1/
   commonFeatures2/
+  utils/
+  mocks/
+  sagas/
 features/
   feature1/
     feature1Action.ts
@@ -48,7 +51,6 @@ pages/
   page2/
     page2_1/
     page2_2/
-utils/
 ```
 
 The root directory contains 3 directories:
@@ -58,8 +60,14 @@ The root directory contains 3 directories:
 | commons     | common components found in several pages, eg Editor, REPL, Buttons etc | controlButton
 | features    | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers. Usually, has corresponding component under pages/ directory.   | Material, Profile
 | pages       | represent the pages (URL) of the project. Contains the component and containers of the page while subcomponents/ store smaller/exclusive components used by the page. Other than subcomponents/, any directory under it must be a subpage of the page.  | /academy, /playground
-| utils       | helper functions that does not relate to any particular components | introductionHelper 
 
+Within `commons/`, we store both `utils/`, `sagas/`, and `mocks/`. Both `sagas/` and `mocks/` do not have 1-1 correspondence with `features/` and `pages/`, hence will be stored under `commons/` instead.
+
+| Directories | Description | Example |
+|-------------|-------------|---------|
+| utils       | helper functions that does not relate to any particular components | introductionHelper 
+| sagas       | handle side effects of SA | backendSagas
+| mocks       | mock components | backendMocks
 
 We also provide example directories structure in Source Academy context:
 
@@ -75,7 +83,6 @@ pages/
     grading/          <-- /academy/grading/ page
     subcomponents/    <-- store mini components only used by /academy/
   playground/
-utils/
 ```
 
 The objective of the directory structure change is to allow easy addition/removal of features. Under this structure, addition of features are as follows:
@@ -131,15 +138,33 @@ We propose the following structure within the page directory:
 
 Stores any small components that are exclusively used by the parent page. If the subcomponent is shared across pages, then commons/ is a better directory to store the subcomponent.
 
-## 3. Special Case: Shared or Stray Actions/Reducers
+## 3. Special Cases
 
-Commonly, each feature will contain its own `FeatureAction`, `FeatureReducer`. However in certain cases, an action/reducer/saga can be common throughout the application. Such files should be put under `commons/application/actions` and `commons/application/reducers` respectively. This also apply if an action or reducer does not have any corresponding feature. 
+### 3.1. Shared or Stray Actions/Reducers/Types
+
+Commonly, each feature will contain its own `FeatureAction`, `FeatureReducer`, and `FeatureTypes`. However in certain cases, an action/reducer/types can be common throughout the application. Such files should be put under `commons/application/actions`, `commons/application/reducers`, and `commons/application/types` respectively. This also apply if an action or reducer does not have any corresponding feature. 
 
 ```
 commons/
   application/
     actions/
     reducers/
+    types/
+```
+
+### 3.2. Tightly Coupled Components
+
+We allow modification to the feature structure in the event that there are multiple components which are tightly coupled, have similar purpose, and share variables or constants to avoid code duplicity. In such event, the components should be grouped under the same feature directory i.e. parented by the same directory. Shared files can be put in the parent directory.
+
+Please refer to feature/sourceRecorder as an example, where it consists of 3 individual components with shared Reducer and Types.
+
+```
+features/
+  sourceRecorder/
+    sourcecast/
+    sourcereel/
+    SourceRecorderTypes.ts         <-- shared types
+    SourceRecorderActions.ts       <-- shared actions
 ```
 
 ## 4. Coding Standards
