@@ -163,7 +163,7 @@ export default ExampleContainer;
 Similarly when importing the module, do not rename the module as much as possible. We have seen the horror of programmer naming ability, and do not wish to perpetuate it. The following is an example of what should NOT been done:
 
 ```
-import IWantToBeSpecialSoIRenameTheComponent from './ControlButton'
+import IWantToBeSpecialSoIRenameTheComponent from './ExampleContainer'
 ```
 ### 2. Do NOT Abuse Exports
 
@@ -191,7 +191,7 @@ The three props must be defined at its component file. Do not rename it to anyth
 
 ```
 // In Workspace.tsx
-type WorkspaceProps = DispatchProps & StateProps & OwnProps;
+type WorkspaceProps = DispatchProps & StateProps & OwnProps; // simple union
 type DispatchProps = { ... };
 type StateProps = { ... };
 type OwnProps = { ... };
@@ -217,7 +217,7 @@ const EgExample extends React.Component<
 
 ### 4. Global Constants
 
-All global constants must be stored at `src/utils/constants.ts`, and stored under `constants` object. Thus, it will be accessed as `constants.sampleGlobalVar`. The constants themselves must be named in PascalCase convention.
+All global constants must be stored at `src/utils/constants.ts`, and stored under `Constants` object. Thus, it will be accessed as `constants.sampleGlobalVar`. The constants themselves must be named in camelCase convention.
 
 The only exception to this is action string constants.
 
