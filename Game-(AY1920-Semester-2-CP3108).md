@@ -19,12 +19,21 @@ Motivation: The previous version of cadet-frontend had no story testing environm
 
 #### Feature #1: Use the back-end to differentiate staff and student users. 
 
-Staff roles focus more on the development and authoring of the game system, whereas students only need to concern themselves with the gameplay experience. It is hence necessary to differentiate these two groups so that cadet-frontend displays different functionalities.
+Staff roles focus more on the development and authoring of the game system, whereas students only need to concern themselves with the gameplay experience. It is hence necessary to differentiate these two groups so that cadet-frontend displays different functionalities. 
 
 #### Feature #2: Augment the game page for staff with tools to control the test story. 
 
 The objective is to set up and style the relevant React components that will best streamline the staff authoring experience. The uploading of story XML files re-uses the mechanism of Materials upload.
-This page connects to the game-state.js, which simulates the backend.
+This page connects to the game-state.js, which simulates the backend. 
+
+To use this feature, the back-end must be set up with an AWS S3 bucket and the cadet repo.
+
+to set it up you need to configure secrets.exs and change the materials_bucket field under uploader to your own bucket name
+and add this into secrets.exs 
+
+config :ex_aws,
+  access_key_id: {ID} 
+  secret_access_key:{KEY)
 
 #### Feature #3: Set up a system to pull test story data from the Materials backend. 
 
