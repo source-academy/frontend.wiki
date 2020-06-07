@@ -30,10 +30,11 @@ To use this feature, the back-end must be set up with an AWS S3 bucket and the c
 
 to set it up you need to configure secrets.exs and change the materials_bucket field under uploader to your own bucket name
 and add this into secrets.exs 
-
+```
 config :ex_aws,
   access_key_id: {ID} 
   secret_access_key:{KEY)
+```
 
 #### Feature #3: Set up a system to pull test story data from the Materials backend. 
 
