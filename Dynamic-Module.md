@@ -191,4 +191,3 @@ const tabBody: JSX.Element = workspaceLocation
     }
   : tab.body;
 ```
-```
