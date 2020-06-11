@@ -14,6 +14,7 @@ The list of projects are shown below.
 ## [[Modify the Programming Language|Modify the Programming Language]]
 ## [[Game|Game]]
 ## [[Source Mode|Source Mode]]
+## [[Dynamic Module|Dynamic Module]]
 
 # Policy on Issues and PRs
 
