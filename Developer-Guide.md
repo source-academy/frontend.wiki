@@ -181,7 +181,7 @@ Please refer to directory structure of the code base for the most up-to-date URL
 - `/playground`
 - `/sourcecast`
 
-> ❕ `/academy/contest, `/academy/mission`, `/academy/path`, `/academy/sidequests`, and `/academy/practical` are not real URLs; they simply render the `Assessment` component as a `Card` component.
+> ❕ `/academy/contest`, `/academy/mission`, `/academy/path`, `/academy/sidequests`, and `/academy/practical` are not real URLs; they simply render the `Assessment` component as a `Card` component.
 
 Unmapped URL will be directed to `Not Found` page, defined at `src/pages/notFound`.
 
@@ -259,13 +259,19 @@ The bar that is (usually) placed on the top of the page. May be configured diffe
 
 ### 7.15. Notification Badge
 
+Simple notification pop up that also handles when it is acknowledged by the user. Not the same as push notification.
+
 ### 7.16. Profile
+
+Encapsulate user's profile.
 
 ### 7.17. REPL
 
+Acts as a normal REPL, (usually) located below the Side Content, and right to Editor. Behave as a mini Editor. It stores the history of all the written codes on the REPL.
+
 ### 7.18. Side Content
 
-The base of all side content.
+The base of all side content. The parent component `SideContent` handles the selection of tabs and overall visuals of the Side Content Tabs. It is (usually) located to the right of Editor. May be configured differently (include different tabs) for each workspace. For Playground, the default tabs are `Introduction`, `Env Visualizer`, `Inspector`, and `Data Visualizer`.
 
 ### 7.19. Source Recorder
 
@@ -273,25 +279,25 @@ Encapsulate both `Sourcecast` and `Sourcereel` component.
 
 ### 7.20. Workspace
 
-The base of all workspace.
+The base of all workspace. It encapsulates the whole page i.e. it often has `Navigation Bar`, `Control bar`, `Editor`, `Side Content`, and `Repl`. The components are tailored differently depending on what is the desired use.
 
 ### 7.20. XML Parser
 
 Utility component to parse XML files.
 
-## 5. Dependencies between Components
+## 8. Dependencies between Components
 
 This section is to track the dependencies between major components. 
 
 If the major component is further broken down to sub-components but only exclusively used by the aforementioned, it is not listed here.
 > e.g. GroundControl depends on GroundControlDeleteCell and GroundControlDownloadCell components. However, GroundControlDeleteCell and GroundControlDownloadCell are only exclusively used by GroundControl; thus will not be listed here.
 
-### 5.2. Profile
+### 8.1. Profile
 
 - Profile depends on Assessment
 - ProfileCard depends on Assessment
 
-### 5.3. Assessment
+### 8.2. Assessment
 
 - Assessment depends on AssessmentWorkspace
 - Assessment depends on NotificationBadge (❕ cyclic dependency)
@@ -299,7 +305,7 @@ If the major component is further broken down to sub-components but only exclusi
 - Assessment depends on commons/ContentDisplay
 - Assessment depends on commons/Markdown
 
-### 5.4. AssessmentWorkspace
+### 8.3. AssessmentWorkspace
 
 - AssessmentWorkspace depends on Workspace
 - AssessmentWorkspace depends on ControlBar
@@ -308,15 +314,15 @@ If the major component is further broken down to sub-components but only exclusi
 - AssessmentWorkspace depends on sideContent/ToneMatrix
 - AssessmentWorkspace depends on Editor
 
-### 5.5. NotificationBadge
+### 8.4. NotificationBadge
 
 - NotificationBadge depends on Assessment (❕ cyclic dependency)
 
-### 5.6. Dropdown
+### 8.5. Dropdown
 
 - Dropdown depends on Profile
 
-### 5.7. Workspace
+### 8.6. Workspace
 
 - Workspace depends on MCQChooser
 - Workspace depends on Editor
@@ -324,24 +330,24 @@ If the major component is further broken down to sub-components but only exclusi
 - Workspace depends on Repl
 - Workspace depends on ControlBar
 
-### 5.8. Repl
+### 8.7. Repl
 
 - Repl depends on sideContent/CanvasOutput
 
-### 5.9. MCQChooser
+### 8.8. MCQChooser
 
 - MCQChooser depends on Assessment
 - MCQChooser depends on commons/Markdown
 
-### 5.10. Editor
+### 8.9. Editor
 
 - Editor depends on CollabEditing
 
-### 5.11. CollabEditing
+### 8.10. CollabEditing
 
 - No dependencies on other components
 
-### 5.12. SideContent
+### 8.11. SideContent
 
 Consist of Autograder, AutograderCard, CanvasOutput, EnvVisualiser, FaceapiDisplay, Inspector, ListVisualizer, ResultCard, SubstVisualizer, ToneMatrix, VideoDisplay, and SideContentComponent itself.
 
@@ -354,7 +360,7 @@ Consist of Autograder, AutograderCard, CanvasOutput, EnvVisualiser, FaceapiDispl
 - ResultCard depends on Assessment
 - SubstVisualiser depends on commons/ControlButton
 
-### 5.13. ControlBar
+### 8.12. ControlBar
 
 Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime, ExternalLibrarySelect, NextButton, PreviousButton, QuestionView, ResetButton, ReturnToAcademyButton, RunButton, SaveButton, SessionButton, ShareButton, ToggleEditModeButton, and ControlBarComponent itself.
 
@@ -376,13 +382,13 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - ShareButton depends on commons/ControlButton
 - ToggleEditModeButton depends on commons/ControlButton
 
-### 5.14. XMLParser
+### 8.13. XMLParser
 
 > ❕  Previously named XMLParse. Renamed to XMLParser to follow noun convention.
 
 - XMLParser depends on Assessment
 
-### 5.15. MissionCreator
+### 8.14. MissionCreator
 
 > ❕  Previously named ImportFromFileComponent. Why does it use verb? Why the appended 'Component'? Renamed to MissionCreator to better reflect its role.
 
@@ -390,7 +396,7 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - MissionCreator depends on Assessment
 - MissionCreator depends on XMLParser
 
-### 5.16. EditingWorkspace
+### 8.15. EditingWorkspace
 
 > ❗ Previously mistakenly exported as AssessmentWorkspace. No one knows why. Renamed into EditingWorkspace to match the feature name.
 
@@ -405,14 +411,14 @@ Consist of AutorunButton, ChapterSelect, ClearButton, EvalButton, ExecutionTime,
 - EditingWorkspace depends on EditingSideContent
 - EditingWorkspace depends on XMLParser
 
-### 5.17. EditingOverviewCard
+### 8.16. EditingOverviewCard
 
 - EditingOverviewCard depends on Assessment
 - EditingOverviewCard depends on commons/ControlButton
 - EditingOverviewCard depends on commons/Markdown
 - EditingOverviewCard depends on XMLParser
 
-### 5.18. EditingSideContent
+### 8.17. EditingSideContent
 
 Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuestionTemplateTab, ProgrammingQuestionTemplateTab, and TextAreaContent.
 
@@ -434,28 +440,28 @@ Consist of AutograderTab, DeploymentTab, GradingTab, ManageQuestionTab, MCQQuest
 - TextAreaContent depends on Assessment
 - TextAreaContent depends on commons/Markdown
 
-### 5.19 NavigationBar 
+### 8.18 NavigationBar 
 
 - NavigationBar depends on Dropdown
 
-## 6. Dependencies between Pages
+## 9. Dependencies between Pages
 
 This section is to track the dependencies between pages (if any), as well as its components.
 
-### 6.1. Login
+### 9.1. Login
 
 - Login does not depend on any page and component.
 
-### 6.2. Contributor
+### 9.2. Contributor
 
 - Contributor does not depend on any page and component.
 
-### 6.3. Dashboard
+### 9.3. Dashboard
 
 - Dashboard depends on commons/ContentDisplay
 - Dashboard depends on Academy/Grading
 
-### 6.4. MissionControl
+### 9.4. MissionControl
 
 > ❗ Previously mistakenly exported as Assessment. No one knows why. Renamed into MissionControl to match the feature name.
 
@@ -465,7 +471,7 @@ This section is to track the dependencies between pages (if any), as well as its
 - MissionControl depends on MissionCreator (previously ImportFromFileComponent)
 - MissionControl depends on XMLParser
 
-### 6.5. Academy
+### 9.5. Academy
 
 Also contain AcademyNavigationBar component.
 
@@ -481,7 +487,7 @@ Also contain AcademyNavigationBar component.
 - Academy depends on MaterialUpload
 - Academy depends on Sourcereel
 
-### 6.5.1. Grading
+### 9.5.1. Grading
 
 Consists of EditGradingCell, GradeCell, GradingStatusCell, UnsubmitCell, and XPCell, GradingWorkspace, and GradingEditor
 
@@ -500,7 +506,7 @@ Consists of EditGradingCell, GradeCell, GradingStatusCell, UnsubmitCell, and XPC
 - GradingEditor depends on NotificationBadge
 - GradingEditor depends on commons/ControlButton
 
-### 6.5.2. Sourcereel
+### 9.5.2. Sourcereel
 
 Contains SourcereelControlbar.
 
@@ -516,11 +522,11 @@ Contains SourcereelControlbar.
 - Sourcereel depends on SourcecastTable
 - SourcereelControlBar depends on commons/ControlButton
 
-### 6.6 NotFound
+### 9.6 NotFound
 
 - NotFound does not depend on any page and component.
 
-### 6.7. Playground
+### 9.7. Playground
 
 - Playground depends on Assessment
 - Playground depends on commons/Markdown
@@ -535,7 +541,7 @@ Contains SourcereelControlbar.
 - Playground depends on SideContent/SubstVisualizer
 - Playground depends on SideContent/VideoDisplay
 
-### 6.8. Sourcecast
+### 9.8. Sourcecast
 
 Contains SourcecastControlBar.
 
@@ -549,7 +555,7 @@ Contains SourcecastControlBar.
 - SourcecastDeleteCell depends on commons/ControlButton
 - SourcecastControlBar depends on commons/ControlButton
 
-### 6.9. Application
+### 9.9. Application
 
 - Application depends on GameDev
 - Application depends on Game
