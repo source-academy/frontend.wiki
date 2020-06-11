@@ -4,17 +4,20 @@ Welcome to the cadet-frontend wiki! This is the homepage!
 # Developer Guide
 For developer guide, please refer to this [page](https://github.com/source-academy/cadet-frontend/wiki/Developer-Guide).
 
+# Coding Standard
+For coding standard, please refer to this [page](https://github.com/source-academy/cadet-frontend/wiki/Coding-Standard).
+
 # Projects
 The list of projects are shown below.
-### [[Collaborative Editing|Collaborative Editing]]
-### [[Environment Model Visualiser|Environment Model Visualiser]]
-### [[Grading|Grading]]
-### [[Inspector|Inspector]]
-### [[Sound|Sound]]
-### [[Modify the Programming Language|Modify the Programming Language]]
-### [[Game|Game]]
-### [[Source Mode|Source Mode]]
-### [[Dynamic Module|Dynamic Module]]
+#### [[Collaborative Editing|Collaborative Editing]]
+#### [[Dynamic Module|Dynamic Module]]
+#### [[Environment Model Visualiser|Environment Model Visualiser]]
+#### [[Game|Game]]
+#### [[Grading|Grading]]
+#### [[Inspector|Inspector]]
+#### [[Modify the Programming Language|Modify the Programming Language]]
+#### [[Sound|Sound]]
+#### [[Source Mode|Source Mode]]
 
 # Policy on Issues and PRs
 
