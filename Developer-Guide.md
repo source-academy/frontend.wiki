@@ -48,7 +48,7 @@ The root directory contains 3 directories:
 | Directories | Description | Example |
 |-------------|-------------|---------|
 | commons     | common components found in several pages, eg Editor, REPL, Buttons etc | controlButton
-| features    | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers. Usually, has corresponding component under pages/ directory.   | Material, Profile
+| features    | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers. Usually, has corresponding component under pages/ directory.   | academy
 | pages       | represent the pages (URL) of the project. Contains the component and containers of the page while subcomponents/ store smaller/exclusive components used by the page. Other than subcomponents/, any directory under it must be a subpage of the page.  | /academy, /playground
 | styles      | SCSS styles to be used by the application | _academy.scss
 
