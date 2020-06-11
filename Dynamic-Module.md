@@ -173,5 +173,22 @@ program ---> sagas ---> front-end          | fetch required data from store, jus
 ---
 ### 3. Triggering the spawning and despawning of Module Tabs
 
+On every program run, the `debuggerContext` will be updated automatically. Side Content will be notified as it is subscribed to `debuggerContext` and will prompt all of the potential module tabs with the new information. All potential module tabs that wants to spawn will be added into tabs to be rendered.
+
 ---
 ### 4. Passing `workspaceLocation` as a props
+
+We pass the `workSpaceLocation` as props into the module tab by directly modifying the JSX element (`body` attribute in `SideContentTab`).
+
+```
+const tabBody: JSX.Element = workspaceLocation
+  ? {
+      ...tab.body,
+      props: {
+        ...tab.body.props,
+        workspaceLocation
+      }
+    }
+  : tab.body;
+```
+```
