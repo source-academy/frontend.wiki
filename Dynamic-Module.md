@@ -136,7 +136,7 @@ const potentialTabs: SideContentTab[] = [sampleTab];
 The `debuggerContext` is collected from SagaMiddleware, specifically at `WorkspaceSaga` during evaluation of any code. After evaluation of any code, we dispatch an action loaded with `debuggerContext`. The corresponding reducer, `WorkspaceReducer`, saves the `debuggerContext` into the store.
 
 ---
-### 2. Previous Architecture Problem and Solution
+### 2. Previous Architecture Data Flow Problem and Solution
 
 Previously, there is almost no information passed by front end to the module tabs. In other words, module tabs and the module back end do not have direct access to the program being run. 
 
@@ -170,3 +170,8 @@ program ---> sagas ---> front-end          | fetch required data from store, jus
                                  |         v
                                  ---+ module front end
 ```
+---
+### 3. Triggering the spawning and despawning of Module Tabs
+
+---
+### 4. Passing `workspaceLocation` as a props
