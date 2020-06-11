@@ -191,3 +191,7 @@ const tabBody: JSX.Element = workspaceLocation
     }
   : tab.body;
 ```
+
+### 5. Future Improvement
+
+Passing the body as JSX element is a bad practice which makes it difficult to pass in props. Unfortunately, this is the current adopted way of Side Content, and Dynamic Module simply extends the bad practice. This should be changed in the future to not pass a JSX element.
