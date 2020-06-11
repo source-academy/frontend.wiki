@@ -1,6 +1,6 @@
 ## Archived Features
 
-Related code will be removed from the code base.
+Related code has been removed from the code base.
 
 - Announcement
 - Material
