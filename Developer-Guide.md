@@ -6,6 +6,9 @@ Related code has been removed from the code base.
 - Material
 - Chat
 
+## Root File
+
+The root file can be found at `src/index.ts`.
 -----
 
 ## 1. Directory Structure
@@ -171,7 +174,7 @@ Please refer to directory structure of the code base for the most up-to-date URL
 - `/academy`
   - `/academy/dashboard`
   - `/academy/game`
-  - `/academy/grading
+  - `/academy/grading`
   - `/academy/groundcontrol`
   - `/academy/sourcereel`
   - `/academy/storysimulator`
