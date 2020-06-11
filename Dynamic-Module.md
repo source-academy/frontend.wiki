@@ -2,6 +2,12 @@ Dynamic Module aims to enhance Side Content flexibility and capabilities, as wel
 
 The __spawning__ and __despawning__ of module tab will be triggered whenever a program is evaluated, regardless whether it is from the REPL or the Editor.
 
+Dynamic Module consists of two components:
+1. React Component for front end
+2. Module library, at the [modules](https://github.com/source-academy/modules) repo
+
+A Module creator can implement just the library if there is no need for any visualisation on front-end, or just the React component if there is no need for any additional module library. Of course, implementing both React Component and Module library is also possible.
+
 # User Guide/Module Creator Guide
 
 ### 1. Creating a New Module
@@ -12,7 +18,7 @@ Side Content accept `SideContentTab` (defined at `src/commons/sideContent/SideCo
 2. Create a (preferably functional) React component.
 3. Create a separate function that specify when to spawn the module OUTSIDE the React component, following the signature `(debuggerContext: DebuggerContext) => boolean`.
 4. Wrap the React component into type of `SideContentTab`, and is ready to be integrated.
-
+---
 ### 2. Accessing Data
 
 > ❕ Any call to the backend (e.g. from [modules](https://github.com/source-academy/modules) repo, or anywhere else) must be handled by the module creator themselves.
@@ -48,13 +54,13 @@ const SideContentSampleTab = (props: any) => {
   ... more code ...
 }
 ```
-
+---
 ### 3. Integration into Source Academy
 
 1. Open `src/commons/sideContent/SideContentHelper.ts`.
 2. Import your `SideContentTab`, e.g. `yourOwnTab: SideContentTab` and include it into the array `potentialTabs`.
 > e.g. `potentialTabs = [sampleTab, yourOwnTab]`.
-
+---
 ### 4. Module Tab Template
 
 We provide sample code as a template. Below, the module tab is spawned when program output is `sample`, and despawned when program output is `unsample`. It simply outputs the program output as its content.
@@ -125,4 +131,42 @@ const potentialTabs: SideContentTab[] = [sampleTab];
 ```
 # Developer Guide
 
-### Data Flow
+### 1. Data Flow
+
+The `debuggerContext` is collected from SagaMiddleware, specifically at `WorkspaceSaga` during evaluation of any code. After evaluation of any code, we dispatch an action loaded with `debuggerContext`. The corresponding reducer, `WorkspaceReducer`, saves the `debuggerContext` into the store.
+
+---
+### 2. Previous Architecture Problem and Solution
+
+Previously, there is almost no information passed by front end to the module tabs. In other words, module tabs and the module back end do not have direct access to the program being run. 
+
+```
+ ---> = data flow
+ ---+ = child component (no data flow)               
+                                    
+program ---> sagas ---> front-end ---+ module front end
+```
+In the event that the module tab require additional information, they have to invent a way to collect the information and pass it to their corresponding module tab. This introduces many 'inventive' ways throughout the code base for their data collection. 
+
+```
+ ---> = data flow
+ ---+ = child component (no data flow)
+       
+                      _______________________
+                     |                       |  'inventive' collection of data from sagas
+                     |                       v               
+program ---> sagas ---> front-end ---+ module front end
+```
+
+As such, the solution is to introduce a formalised pipeline such that module tabs are able to easily access their required information. The front-end now saves the required data and save it into the store, where module tabs can easily access the required information. This eliminate the need for other 'inventive' ways to be deployed and clutter the code base.
+
+```
+ ---> = data flow
+ ---+ = child component (no data flow)
+
+                                 ------> store     
+                                 |         |               
+program ---> sagas ---> front-end          | fetch required data from store, just like any React Component
+                                 |         v
+                                 ---+ module front end
+```
