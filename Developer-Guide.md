@@ -1,18 +1,3 @@
-> This page reflects ongoing efforts in refactoring Cadet Front-End for better maintainability and scalability. As such, the page may not be up-to-date. Simultaneously, we will remove archived projects from the code base to maintain succinctness. 
-
-## Refactor Phases
-
-Refactoring of Cadet Front-End will be done in phases:
-1. Achieving directory structure with minimum changes to the code 
-2. Progressively transfer usage from unrefactored to refactored structure 
-3. Decide coding standards 
-4. Refactoring of actual code to achieve feature structure (including /actions/ and /reducers/) 
-5. Transfer tests
-6. Remove legacy codes / archived features _**[current phase]**_
-7. Apply coding standards
-
-Between each step, the SA will be tested for safety and stability.
-
 ## Archived Features
 
 Related code will be removed from the code base.
@@ -25,7 +10,7 @@ Related code will be removed from the code base.
 
 ## 1. Directory Structure
 
-The following directory structure is proposed:
+The following directory structure is adopted:
 
 ```
 commons/
@@ -51,6 +36,7 @@ pages/
   page2/
     page2_1/
     page2_2/
+styles/
 ```
 
 The root directory contains 3 directories:
@@ -60,6 +46,7 @@ The root directory contains 3 directories:
 | commons     | common components found in several pages, eg Editor, REPL, Buttons etc | controlButton
 | features    | features in the project. To be as modular as possible. Contain reducers, actions, utils, sagas, epics/services, helpers. Usually, has corresponding component under pages/ directory.   | Material, Profile
 | pages       | represent the pages (URL) of the project. Contains the component and containers of the page while subcomponents/ store smaller/exclusive components used by the page. Other than subcomponents/, any directory under it must be a subpage of the page.  | /academy, /playground
+| styles      | SCSS styles to be used by the application | _academy.scss
 
 Within `commons/`, we store both `utils/`, `sagas/`, and `mocks/`. Both `sagas/` and `mocks/` do not have 1-1 correspondence with `features/` and `pages/`, hence will be stored under `commons/` instead.
 
@@ -171,20 +158,133 @@ features/
 
 Please refer to [Coding Standards](https://github.com/source-academy/cadet-frontend/wiki/Coding-Standard) page.
 
+## 5. Store 
+
+Initialised at ./createStore.ts. The middlewares used are sagaMiddleware and routerMiddleware. The same middlewares are used as store enhancers as well.
+
+Automatically saves the store state every 1000 ms.
+
+## 6. Pages / URL
+
+Please refer to directory structure of the code base for the most up-to-date URLs and where to find the page's corresponding code.
+
+- `/academy`
+  - `/academy/dashboard`
+  - `/academy/game`
+  - `/academy/grading
+  - `/academy/groundcontrol`
+  - `/academy/sourcereel`
+  - `/academy/storysimulator`
+- `/contributors`
+- `/login`
+- `/mission-control`
+- `/playground`
+- `/sourcecast`
+
+> ❕ `/academy/contest, `/academy/mission`, `/academy/path`, `/academy/sidequests`, and `/academy/practical` are not real URLs; they simply render the `Assessment` component as a `Card` component.
+
+Unmapped URL will be directed to `Not Found` page, defined at `src/pages/notFound`.
+
+## 7. Components
+
+### 7.1. Application
+
+The root component of front-end. It is responsible for tying together every component in front-end or routing a URL to the responsible component.
+
+Additionally, it is also responsible for:
+- Execute user program on playground component
+  - Parse source program
+  - Parse specified chapter (if any)
+  - Parse source language variant (if any)
+  - Parse external library used
+  - Parse execute time limit specified by user
+  - Raise flags to allow responsible components to handle the parsed information
+
+### 7.2. Assessment
+
+Encapsulate assessment within Source Academy. It tracks whether an assessment is closed, open, or upcoming. It also handles uses the current date to determine the the assessment state. Additionally, it also handles fetching and submission of assessments.
+
+### 7.3. Assessment Workspace
+
+The workspace configured for assessment. Please refer to `Workspace` section for more details of what is a workspace.
+
+### 7.4. Collab Editing
+
+Handles collaborative editing session; it sets the session ID, interacts with the backend to send/fetch session ID (including checking for validity), as well as handle invites for the collaborative editing.
+
+### 7.5. Control Bar
+
+The bar that (usually) placed under the Navigation Bar. May be configured differently for each workspace. Commonly, it includes the Autorun buttons, evaluate REPL button, and clear REPL button. The main component `ControlBar.ts` acts as a grouper to its children.
+
+### 7.6. Documentation
+
+Generate documentation.
+
+### 7.7. Dropdown
+
+The dropdown menu that (usually) placed at the top, right hand corner. By default, include the `About` and `Help` selection. May be loaded with additional functionalities e.g. `Logout` by the parent component.
+
+### 7.8. Editing Overview Card
+
+Encapsulates the summary given to the user when they are about to finalise their edit. 
+
+### 7.9. Editing Workspace 
+
+The workspace configured for editing. Please refer to `Workspace` section for more details of what is a workspace.
+
+### 7.10. Editing Workspace Side Content
+
+The side content components exclusive to Editing Workspace. Please refer to `Side Content` section for more details of what is a side content.
+
+### 7.11. Editor
+
+The place where user writes their code. It has responsibilities, among many others, to:
+- Handle evaluation of editor code
+- Handle evaluation of REPL code
+- Handle breakpoints
+- Handle auto completion
+- Handle highlighting
+
+### 7.12. MCQ Chooser
+
+Encapsulate MCQ questions.
+
+### 7.13. Mission Creator
+
+Used exclusively by `Mission Control`, and used to create mission from XMLs.
+
+### 7.14. Navigation Bar
+
+The bar that is (usually) placed on the top of the page. May be configured differently for each workspace. Commonly, include a button to navigate `Contributors` page and include the `Dropdown` component.
+
+### 7.15. Notification Badge
+
+### 7.16. Profile
+
+### 7.17. REPL
+
+### 7.18. Side Content
+
+The base of all side content.
+
+### 7.19. Source Recorder
+
+Encapsulate both `Sourcecast` and `Sourcereel` component.
+
+### 7.20. Workspace
+
+The base of all workspace.
+
+### 7.20. XML Parser
+
+Utility component to parse XML files.
+
 ## 5. Dependencies between Components
 
 This section is to track the dependencies between major components. 
 
 If the major component is further broken down to sub-components but only exclusively used by the aforementioned, it is not listed here.
-> e.g. MaterialTable depends on DeleteCell and DownloadCell components. However, DeleteCell and DownloadCell are only exclusively used by MaterialTable (hence stored under `materialTable/` directory); thus will not be listed here.
-
-### 5.1. Material
-
-Consist of MaterialFetch, MaterialTable, MaterialUpload. 
-
-- MaterialFetch depends on MaterialTable
-- MaterialUpload depends on MaterialTable
-- MaterialTable depends on commons/ControlButton
+> e.g. GroundControl depends on GroundControlDeleteCell and GroundControlDownloadCell components. However, GroundControlDeleteCell and GroundControlDownloadCell are only exclusively used by GroundControl; thus will not be listed here.
 
 ### 5.2. Profile
 
