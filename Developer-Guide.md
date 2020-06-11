@@ -9,6 +9,7 @@ Related code has been removed from the code base.
 ## Root File
 
 The root file can be found at `src/index.ts`.
+
 -----
 
 ## 1. Directory Structure
