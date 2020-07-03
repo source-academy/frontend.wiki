@@ -128,6 +128,20 @@ Once all goals are completed, we transition to the next checkpoint. Due to Phase
 
 ## Talk Topics
 
+Defines which dialogues are the talk topics in certain locations.
+Format: `locationId: dialogueId1, dialogueId2`
+
+| Property | Meaning |
+|:---|:---|
+| locationId | used to refer to a specific location |
+| dialogueId | what talk topics are present in that location |
+
+Sample line: `crashsite: +dialogue1, +dialogue2` 
+
+Explanation: In location `crashsite`, students are able to talk about `dialogue1` and `dialogue2`.
+
+Note: Putting a plus sign in front of the dialogue id
+
 
 ## Actions
 As we've seen, actions can be performed by various entities, such as locations, objects, bounding boxes, and even during dialogues. 
@@ -157,12 +171,13 @@ Below is a list of actions and their parameters.
 * Explanation: When this action is executed, the task `talkToChieftain` in Objectives is marked as completed.
 
 #### `changeLocation`
-* Changes students location.
+* Changes students location
 * Parameters: `locationId`
 * Example: `changeLocation: crashsite`
 * Explanation: When this action is executed, students will be placed in the `crashsite location`
 
 #### `addItem`
+
 #### `removeItem`
 #### `changeBackground`
 #### `bringUpDialogue`
