@@ -3,6 +3,7 @@
 
 A guide to writing the .txt that powers the Source Academy game engine.
 
+* [Introduction](#introduction)
 * [Configuration](#configuration)
 * [Locations](#locations)
 * [Objectives](#objectives)
@@ -10,8 +11,14 @@ A guide to writing the .txt that powers the Source Academy game engine.
 * [Dialogue](#dialogue)
 * [DialogueLocations](#dialogue-locations)
 * [Actions](#actions)
-* [Conditions](#actions)
+* [Action Conditions](#action-conditions)
 * [Txt Notes](#notes)
+
+## Introduction
+* Please go to [Source Academy Game Storywriter guide](https://github.com/source-academy/cadet-frontend/wiki/Source-Academy-Game-Storywriter-guide) to know more about tools to write your txt file and to learn about what entities are.
+
+* You may refer to the following [sample checkpoint](https://github.com/source-academy/cadet-frontend/blob/game-rewrite/public/assets/chapter2.txt) for reference as you read this guide.
+
 
 ## Configuration
 Entity header: `configuration`
