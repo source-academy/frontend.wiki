@@ -56,6 +56,37 @@ Sample line: `crashsite, crashsite-regular.png, Crash Site`
 
 Explanation: This line defines a location with id `crashsite`, and uses the `crashsite-regular.png` background and whose name shows up as `Crash Site`
 
+### Location Modes
+
+Defines which modes, aka activities (e.g. Explore, Talk, etc.) students are able to perform in a location
+
+Format: `id: mode1, mode2`
+
+| Property | Meaning  |
+|:---|:---|
+| id | used to refer to a specific location |
+| mode | can be one or more of the following: `talk`, `explore`, `move` |
+
+Sample line: `crashsite: talk, explore` 
+
+Explanation: In location `crashsite`, students can do two activities which are Talk (have dialogues with characters) or Explore (click around for interactive objects).
+
+### Navigation
+
+Defines which locations one can transport to when moving from one place to another.
+
+Format: `id: otherLocationId1, otherLocationId2`
+
+| Property | Meaning |
+|:---|:---|
+| id | used to refer to a specific location |
+|otherLocationId| which other locations students can visit from location with id.
+
+Sample line: `crashsite: classroom, spaceship` 
+
+Explanation: In location `crashsite`, students are able to move to `classroom` and `spaceship`.
+
+
 ### Location Actions
 
 Specifies [actions](actions) that are performed when arriving on a location
@@ -71,35 +102,6 @@ Sample line: `crashsite, bringUpDialogue: dialogue1, updateChecklist: visitCrash
 
 Explanation: When location `crashsite` is first visited, we bring up `dialogue1` and then mark the task with id `visitCrashsite` as completed
 
-### Location Modes
-
-Defines which modes, aka activities (e.g. Explore, Talk, etc.) students are able to perform in a location
-
-Format: `id`, `[mode1 mode2]`
-
-| Property | Meaning  |
-|:---|:---|
-| id | used to refer to a specific location |
-| mode | can be one or more of the following: `talk`, `explore`, `move` |
-
-Sample line: `crashsite, [talk explore]` 
-
-Explanation: In location `crashsite`, students 
-
-### Navigation
-
-Defines which locations one can transport to when moving from one place to another.
-
-Format: `id`, `[otherLocationId1 otherLocationId2]`
-
-| Property | Meaning |
-|:---|:---|
-| id | used to refer to a specific location |
-|otherLocationId| which other locations students can visit from location with id.
-
-Sample line: `crashsite, [classroom spaceship]` 
-
-Explanation: In location `crashsite`, students are able to move to `classroom` and `spaceship`.
 
 ## Objectives
 Entity header: `objectives`
@@ -132,6 +134,13 @@ As we've seen, actions can be performed by various entities, such as locations, 
 
 ### Format
 
+Generally actions are formatted as follows: `id, ...actions`
+Id refers to the location or object which performs the action.
+
+This is with the exception of actions in dialogues.
+As actions can be performed during any dialogue line, and dialogue lines do not have ids, then an action is specified using the octothorpe or hashtag `#` symbol.
+
+
 ### Execution
 Actions can only be performed (i.e. when location is first visited or objects are first clicked)
 
@@ -142,22 +151,16 @@ Below is a list of actions and their parameters.
 
 
 #### `updateChecklist` 
-Marks a task in the checklist as accomplished
-
-Parameters: `taskId`
-
-Example: `updateChecklist: talkToChieftain`
-
-Explanation: When this action is executed, the task `talkToChieftain` in Objectives is marked as completed.
+* Marks a task in the checklist as accomplished
+* Parameters: `taskId`
+* Example: `updateChecklist: talkToChieftain`
+* Explanation: When this action is executed, the task `talkToChieftain` in Objectives is marked as completed.
 
 #### `changeLocation`
-Changes students location.
-
-Parameters: `locationId`
-
-Example: `changeLocation: crashsite`
-
-Explanation: When this action is executed, students will be placed in the `crashsite location`
+* Changes students location.
+* Parameters: `locationId`
+* Example: `changeLocation: crashsite`
+* Explanation: When this action is executed, students will be placed in the `crashsite location`
 
 #### `addItem`
 #### `removeItem`
