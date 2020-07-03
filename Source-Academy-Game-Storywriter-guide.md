@@ -5,11 +5,17 @@ A guide to writing stories for Source Academy game
 * [Getting Started](#getting-started)
 
 * [Story Simulator](#story-simulator)
+  * [Checkpoint Simulator](#checkpoint-simulator)
+  * [Object Placement](#object-placement)
+  * [Asset Uploading](#asset-uploading)
 
 * [Txt Guide](#txt-guide)
+  * [Naming](#naming)
+  * [Entities](#entities)
+  * [Default txt](#default-txt)
 
 ## Getting Started
-Important concepts to know as a story writer
+Important keywords to know as a story writer
 
 * Source Academy Game - Interactive visual novel representing students' CS1101S journey comprised of [chapters]() released by date
 
@@ -25,7 +31,7 @@ Important concepts to know as a story writer
 ## Story Simulator
 Story Simulator provides a set of tools to help writers generate the .txt file and simulate a single checkpoint, which they can then upload.
 
-#### Checkpoint Simulator
+### Checkpoint Simulator
 * Loads your .txts in the browser and runs the .txt file using actual game engine
 
 * How to use:
@@ -36,7 +42,7 @@ Story Simulator provides a set of tools to help writers generate the .txt file a
 
 Note: Do note that your game state is not saved to backend and txts are not uploaded. You may upload them once you're satisfied using [Asset Upload](asset-upload) (coming soon).
 
-#### Object Placement
+### Object Placement
 * Enables you to rearrange objects, bounding boxes and background in the scene and capture their coordinates and asset paths.
 
 * How to use:
@@ -57,14 +63,12 @@ Note: Do note that your game state is not saved to backend and txts are not uplo
     1. **Print coordinates** - Lets you see coordinates on hover and print them out in the console. To use, click and look at console to see the .txt
     1. **Erase all** - Erases everything on scene. Be careful when using this as there is no Undo button.
 
-#### Asset uploading
+### Asset uploading
 * Enables you to upload and delete assets (images, sounds, and checkpoint .txts) that you'd like to be included into Source Academy Game.
 
 
 ## Txt Guide
-* Guide to write .txt story files
-* You may refer to the following [sample checkpoint](https://github.com/source-academy/cadet-frontend/blob/game-rewrite/public/assets/chapter2.txt) for reference.
-* Note: Story writers are responsible for testing .txt files on the story simulator to check for compile and runtime error.
+Concepts to know before writing .txt story files
 
 ### Naming
 * The name for .txt files are `chapterX.Y` where X is chapter number and Y is checkpoint number.
@@ -72,7 +76,7 @@ Note: Do note that your game state is not saved to backend and txts are not uplo
 ### Entities
 * The text file is grouped mainly into **entities**.
 * Each entity is headed by an entity header, enclosed in `<<>>` symbol (e.g. `<<locations>>`, `<<characters>>`) followed by an entity body.
-* There is a unique way of encoding each entity as they have different properties. Each will be described in [Txt Entities Guide](txt-entities-guide).
+* There is a unique way of encoding each entity as they have different properties. Each will be described in [Txt Entities Guide](https://github.com/source-academy/cadet-frontend/wiki/Source-Academy-Game-Txt-Entities-guide).
 * You can arrange entities in any order with a few exceptions:
    1. Locations must be defined before most other entities (with exception of Configuration).
    1. Characters must be defined before dialogues 
