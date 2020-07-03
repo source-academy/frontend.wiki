@@ -8,19 +8,6 @@ A guide to writing stories for Source Academy game
 
 * [Txt Guide](#txt-guide)
 
-* [Txt Entities Guide](#txt-guide)
-  * [Locations](#locations)
-  * [Configuration](#configuration)
-  * [Objectives](#objectives)
-  * [Objects, Bounding boxes, Characters](#objects)
-  * [Dialogue](#dialogue)
-  * [DialogueLocations](#dialogue-locations)
-  * [Actions](#actions)
-
-* [Txt Common Errors](#txt-common-errors)
-
-
-
 ## Getting Started
 Important concepts to know as a story writer
 
