@@ -9,7 +9,7 @@ A guide to writing the .txt that powers the Source Academy game engine.
 * [Objectives](#objectives)
 * [Objects, Bounding boxes, Characters](#objects)
 * [Dialogue](#dialogue)
-* [DialogueLocations](#dialogue-locations)
+* [Talk Topics](#talk-topics)
 * [Actions](#actions)
 * [Action Conditions](#action-conditions)
 * [Txt Notes](#notes)
@@ -126,7 +126,7 @@ Once all goals are completed, we transition to the next checkpoint. Due to Phase
 ## Dialogue 
 
 
-## DialogueLocations 
+## Talk Topics
 
 
 ## Actions
