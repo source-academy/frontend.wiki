@@ -83,5 +83,5 @@ Concepts to know before writing .txt story files
 
 ### Default txt
 * By default, all chapters inherit the [defaultChapter.txt](https://github.com/source-academy/cadet-frontend/blob/game-rewrite/public/assets/defaultChapter.txt) file. That means, any entity (such as locations) written in there exists for all chapters.
-* As a tip, you can use that to specify locations and to which locations they are connected. Then, in the respective checkpoint .txts, you can experiment with different modes and starting locations to place student in a different scene. 
+* As a tip, you can use this file to specify default locations and to which locations they are connected. Then, in the respective checkpoint .txts, you can experiment with different modes and starting locations to place student in a different scene. 
 
