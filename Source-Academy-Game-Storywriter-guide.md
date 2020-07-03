@@ -17,9 +17,14 @@ A guide to writing stories for Source Academy game
 ## Getting Started
 Important keywords to know as a story writer
 
-* Source Academy Game - Interactive visual novel representing students' CS1101S journey comprised of [chapters]() released by date
+* Source Academy Game
+  * Interactive visual novel representing students' CS1101S journey
+  * Comprised of [chapters]()
 
-* Chapters - Main division of the Source Academy game released on specified open date (can be specified in [Ground Control](http://sourceacademy.com/academy/groundcontrol)), comprised of several [checkpoints]()
+* Chapters
+  * Main division of the Source Academy game
+  * Released on specified open date (can be specified in [Ground Control](http://sourceacademy.com/academy/groundcontrol))
+  * Comprised of several [checkpoints]()
 
 * Checkpoints
   * Within a chapter, checkpoints are played in progression as previous checkpoint is completed.
