@@ -41,8 +41,8 @@ Entity refers to an element in the game, such as a specific location, object, or
 
 **Actions** 🎬
 
-Actions are the main driver of a story. They are the storywriters' tool or "Source"😉 to enable the game to progress based on player choices.
-* How actions are triggered: Storywriters can attach actions to many entities. For example, attaching action to a location causes the action to be performed when location is visited while attaching actions to objects causes action to be performed when object is clicked. Look out for 🎬 to see whether objects can have actions.
+Actions are the main drivers of a story. They are the storywriters' tool or "Source"😉 to enable the game to progress based on player choices.
+* How actions are triggered: Storywriters can attach actions to entities. For example, attaching action to a location causes the action to be performed when location is visited while attaching actions to objects causes action to be performed when object is clicked. Look out for 🎬 to see whether objects can have actions.
 * What actions do: Using actions, storywriters can cause new objects and dialogues to be added to the map, move the player to a different location, mark objectives as "complete" and much more.
 * Storywriters can specify whether the action occurs just once or many times.
 * See [Action Guide](#action-guide) for more information.
@@ -51,20 +51,20 @@ Actions are the main driver of a story. They are the storywriters' tool or "Sour
 
 Each entity such has its own id. Storywriters typically provide these in order to refer to a specific entity.
 
-* Example: `mainDoor1` 
+* Example: `mainDoor1` could refer to one particular instance of a door image that is located in the center of the screen.
 * Typically written in camelCase.
-* This guide will refer to them as the entity type concatenated with "id", such as **locationId**, **objectId**, to let you know what kind of id is needed.
-* Warning❗ They are unique throughout the checkpoint and across all entities. You cannot have a character with **characterId** of `car` and an object with **objectId** of `car`.
+* Ids can have types such as **locationId**, **objectId**
+* Warning❗ Ids are unique across the entire checkpoint. Even though id's have different types, you cannot have a character with **characterId** of `car` and an object with **objectId** of `car`.
 
 
 
 ## Txt Format Guide
 
-Guide on syntax terminologies
+A little guide on the unique .txt syntax
 
 ### 1. Types of listing
 
-There are two types of listing syntax
+There are two types of listing
 
 #### point-listing
 Vertical listing of items separated by newlines
@@ -341,7 +341,7 @@ Explanation: The action will be performed every time it's triggered as long as `
 
 
 
-## Entities Guide
+## Entity Guide
 
 What do we mean when we refer to...?
 
