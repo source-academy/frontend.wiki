@@ -27,7 +27,7 @@ It can be a simple list such as
 talkToHartin
 goToClassRoom
 ```
-Explanation: We define two **objectiveIds**, `talkToHartin` and `goToClassroom`. As the player interacts with various entities in the game, these objectives may be fulfilled through [actions](action-guide). Once both these tasks are fulfilled by the player, the player can proceed to the next checkpoint. 
+Explanation: We define two **objectiveIds**, `talkToHartin` and `goToClassroom`. As the player interacts with various entities in the game, these objectives may be fulfilled through [actions](#action-guide). Once both these tasks are fulfilled by the player, the player can proceed to the next checkpoint. 
 
 **Game Map** 🗺️
 
@@ -37,7 +37,7 @@ Refers to all the locations in the checkpoint and how each location is configure
 
 **Entities**
 
-Entity refers to an element in the game, such as a specific location, object, or dialogue. Refer to [Entity Guide](entity-guide) to learn more about types of entities and what they mean in the game.
+Entity refers to an element in the game, such as a specific location, object, or dialogue. Refer to [Entity Guide](#entity-guide) to learn more about types of entities and what they mean in the game.
 
 **Actions** 🎬
 
@@ -45,7 +45,7 @@ Actions are the main driver of a story. They are the storywriters' tool or "Sour
 * How actions are triggered: Storywriters can attach actions to many entities. For example, attaching action to a location causes the action to be performed when location is visited while attaching actions to objects causes action to be performed when object is clicked. Look out for 🎬 to see whether objects can have actions.
 * What actions do: Using actions, storywriters can cause new objects and dialogues to be added to the map, move the player to a different location, mark objectives as "complete" and much more.
 * Storywriters can specify whether the action occurs just once or many times.
-* See [Action Guide](action-guide) for more information.
+* See [Action Guide](#action-guide) for more information.
 
 **Ids**
 
@@ -123,8 +123,8 @@ In the above example, there are two main headers, `header1` and `header5`, each 
 Lines refer to all non-empty lines in the text file, whichever paragraph they are in. A txt line is typically one of the following:
 * An id such as `studentRoom`
 * A category such as `characters`
-* A CSV (see [CSV format](csv-format))
-* A configuration line (see [Configuration Line](configuration-line))
+* A CSV (see [CSV format](#csv-format))
+* A configuration line (see [Configuration Line](#configuration-line))
 
 ### 4. CSV format
 
@@ -174,9 +174,9 @@ The following must be specified in the main outermost paragraph of the .txt
 |**Header:`locations`**|
 | **Body**<br>Point-listing of CSVs to declare locations present in the checkpoint. <br><br> CSV format: `locationId, location asset path, location name` <br><br>**locationId** - declaration of new locationId <br> **location asset path** -  path to an image file to be used in painting the background of the location  <br> **location name** - display for that location when players click on "Move" <br><br> Example: `studentRoom, /locations/room.png, Student Room`<br>Explanation: We create a location with **locationId** `studentRoom` that uses `/locations/room.png` as background and has the display name `Student Room` |
 |**Header:`<specific-locationId>`** <br> Use one of the **locationIds**, defined previously, as the header |
-| **Body**: Nested paragraph describing a specific location (refer to [Location Guide](location-guide)) |
+| **Body**: Nested paragraph describing a specific location (refer to [Location Guide](#location-guide)) |
 |**Header:`dialogues`**|
-| **Body**: Point-listing of dialogue (paragraphs) that can be brought up (refer to [Dialogue Guide](dialogue-guide))
+| **Body**: Point-listing of dialogue (paragraphs) that can be brought up (refer to [Dialogue Guide](#dialogue-guide))
 
 
 ## Location Guide
@@ -191,7 +191,7 @@ The following must be specified in the body of a location:
 |Key|Value(s)| Requirements |
 |:--|:--|:--|
 |`modes`| Comma-listing of the game modes available in the chapter | Every mode must be one of the following: `talk`, `explore`, `move`|
-|`actions`| Comma-listing of actions 🎬 that occur when/whenever location is visited. | See [Action Guide](action-guide) to see how actions are formatted. |
+|`actions`| Comma-listing of actions 🎬 that occur when/whenever location is visited. | See [Action Guide](#action-guide) to see how actions are formatted. |
 |`talkTopics`| Comma-listing of talk topics available in a location, i.e. dialogues that players can choose from when click on "Talk" | Must be valid **dialogueIds** |
 |`nav`| Comma-listing of other locations that this location is connected to. |Must be valid **locationIds** |
 
@@ -201,9 +201,9 @@ The following must be specified in the body of a location:
 |:--|
 | |
 |**Header:`objects`**|
-| **Body**<br> Point-listing of CSVs of objects in the location. <br><br> CSV format: `+objectId, object asset path, x, y, width(optional), height(optional)`<br><br>**+** - put a plus sign if you want the object to appear initially when checkpoint begins, drop the plus sign otherwise<br>**objectId** - declaration of new objectId <br> **object asset path** -  path to an image file to be used in rendering the object in the location<br>**x** - x-coordinate of centre of the image <br>**y** - y-coordinate of centre of image <br>**width** - width of the image <br>**height** - height of the image <br>Example: `+mainDoor1, /objects/door.png, 10, 20, 30, 40`<br><br> Explanation: In the location, we display an object with **objectId** `mainDoor1` that uses `/objects/door.png` as its texture and is rendered using the coordinates (10, 20) with size 30 by 40 pixels.<br><br> Note: Each object CSV line may have nested point-listed [actions](actions)🎬 underneath |
+| **Body**<br> Point-listing of CSVs of objects in the location. <br><br> CSV format: `+objectId, object asset path, x, y, width(optional), height(optional)`<br><br>**+** - put a plus sign if you want the object to appear initially when checkpoint begins, drop the plus sign otherwise<br>**objectId** - declaration of new objectId <br> **object asset path** -  path to an image file to be used in rendering the object in the location<br>**x** - x-coordinate of centre of the image <br>**y** - y-coordinate of centre of image <br>**width** - width of the image <br>**height** - height of the image <br>Example: `+mainDoor1, /objects/door.png, 10, 20, 30, 40`<br><br> Explanation: In the location, we display an object with **objectId** `mainDoor1` that uses `/objects/door.png` as its texture and is rendered using the coordinates (10, 20) with size 30 by 40 pixels.<br><br> Note: Each object CSV line may have nested point-listed [actions](#action-guide)🎬 underneath |
 |**Header:`boundingBoxes`**|
-| **Body**<br> Point-listing of CSVs of bounding boxes in the location. <br><br> CSV format: `+bboxId, x, y, width, height` <br><br>**+** - put a plus sign if you want the bbox to be present initially when checkpoint begins, drop the plus sign otherwise<br>**bboxId** - declaration of new bboxId<br>**x** - x-coordinate of centre of rectangle <br>**y** - y-coordinate of centre of the rectangle <br>**width** - width of the rectangle <br>**height** - height of the rectangle <br>Example: `+bbox1, 10, 20, 30, 40`<br><br> Explanation: In the location, we draw an invisible, possibly clickable rectangle with **bboxId** `bbox1` with coordinates (10, 20) and size 30 by 40 pixels.<br><br> Note: Each object CSV line may have nested point-listed [actions](actions)🎬 underneath|
+| **Body**<br> Point-listing of CSVs of bounding boxes in the location. <br><br> CSV format: `+bboxId, x, y, width, height` <br><br>**+** - put a plus sign if you want the bbox to be present initially when checkpoint begins, drop the plus sign otherwise<br>**bboxId** - declaration of new bboxId<br>**x** - x-coordinate of centre of rectangle <br>**y** - y-coordinate of centre of the rectangle <br>**width** - width of the rectangle <br>**height** - height of the rectangle <br>Example: `+bbox1, 10, 20, 30, 40`<br><br> Explanation: In the location, we draw an invisible, possibly clickable rectangle with **bboxId** `bbox1` with coordinates (10, 20) and size 30 by 40 pixels.<br><br> Note: Each object CSV line may have nested point-listed [actions](#action-guide)🎬 underneath|
 |**Header:`characters`**|
 | **Body**<br> Point-listing of CSVs of characters in the location. <br><br> CSV format: `+characterId and assetPath, characterName, default expression, default position` <br><br>**+** - put a plus sign if you want the character to be present initially when checkpoint begins, drop the plus sign otherwise<br>**characterId and assetPath** - declaration of new characterId. Since characters are unique, the id has to match the asset path (which is the folder name inside `/characters` folder) <br> **characterName** - display name to show in the dialogue speaker box if ever that character has dialogues<br>**default expression** the expression for this character initially. Must match one of the filenames <br>**default position** Position to render the character originally. May be `left`, `right`, or `center` <br><br>Example: `+chieftain, Chieftain, happy, left`<br><br> Explanation: In the location, we display `Chieftain` with **characterId** `chieftain` that uses `/characters/chieftain` folder as source of images, with `happy` being his original expression and is rendered on the left side of the screen. |
 
@@ -302,7 +302,7 @@ As we've seen, actions can be performed by various entities, such as locations, 
 |**`update_location(locationId)`**|
 | Changes students location <br><br>Example: `changeLocation: crashsite`<br>Explanation: When this action is executed, students will be placed in the `crashsite location`|
 |**`add_item(locationId, category, itemId)`** <br>**`remove_item(locationId, category, itemId)`**|
-| Adds or removes an item with id `itemId` of [category](category) `category` from a location with id `locationId`<br>|
+| Adds or removes an item with id `itemId` of categiry `category` from a location with id `locationId`<br>|
 
 
 Categories are
