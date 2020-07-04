@@ -1,6 +1,4 @@
 
-# Source Academy Game Txt Guide
-
 A guide to writing the .txt read by the Source Academy game engine.
 
 ### Getting Started
