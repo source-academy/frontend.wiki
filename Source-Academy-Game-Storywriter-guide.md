@@ -67,4 +67,4 @@ Note: Do note that your game state is not saved to backend and txts are not uplo
 
 ### Asset uploading
 * Enables you to upload and delete assets (images, sounds, and checkpoint .txts) that you'd like to be included into Source Academy Game.
-
+* Do note that the name for .txt files is specified as `chapterX.Y` where X is chapter number and Y is checkpoint number.
