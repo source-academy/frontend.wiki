@@ -2,7 +2,7 @@
 A guide to writing the .txt read by the Source Academy game engine.
 
 ## Getting Started
-Writing your own checkpoint? You've come to the right place!
+Writing your own checkpoint? You've come to the right place.
 
 * Refer to [Source Academy Game Storywriter guide](https://github.com/source-academy/cadet-frontend/wiki/Source-Academy-Game-Storywriter-guide) to know more about tools to write your txt file.
 
@@ -13,7 +13,9 @@ Writing your own checkpoint? You've come to the right place!
 
 Definition and structure of a checkpoint
 
-As you should already know, checkpoint is a part of chapter played one after another. A checkpoint is made up of (1) set of objectives and (2) a game map.
+As you may already know, checkpoint is a part of chapter, which are played in progression once the previous one has finished.
+
+A checkpoint is made up of (1) set of objectives and (2) a game map.
 
 **Objectives** refers to a set of goals that a player must achieve in order to clear the checkpoint.
 
@@ -25,7 +27,7 @@ goToClassRoom
 ```
 Explanation: The story writer defines two **objectiveIds**, `talkToHartin` and `goToClassroom`. As the player interacts in the game, these objectives may be fulfilled through [actions](action-guide). Once both these tasks are fulfilled by the player, they can proceed to the next checkpoint. 
 
-**Map** refers to all the locations in the checkpoint and how each location is configured. Storywriters have great control when it comes to customising locations, such as which other locations it is connected to, what objects are present in it, or even game modes available just to name a few.
+**Map** refers to all the locations in the checkpoint and how each location is configured. Storywriters have great control when it comes to customising locations, such as which other locations it is connected to, what objects are present in it, or even game modes available just to name a few customiseable aspects.
 
 ## Key Concepts
 
@@ -165,12 +167,17 @@ The following must be specified in the main outermost paragraph of the .txt
 |`startingLoc`| The starting location of the player upon entering the chapter | Must be an existing location id |
 
 ### Paragraphs
-| Header | Body |
-|:--|:--|
-|`objectives`| Point-listing of **objectiveIds** that players must accomplish to complete the checkpoint. <br><br>Example:<br> `talkToHartin`<br>`solveThePuzzle` <br><br> Explanation: We define that players must accomplish the tasks `talkToHartin` and `solveThePuzzle` to proceed to next checkpoint.<br> |
-| `locations` | Point-listing of CSVs to declare locations present in the checkpoint. <br><br> CSV format: `locationId, location asset path, location name` <br><br>**locationId** - declaration of new locationId <br> **location asset path** -  path to an image file to be used in painting the background of the location  <br> **location name** - display for that location when players click on "Move" <br><br> Example: `studentRoom, /locations/yourRoom.png, Student Room`<br><br> Explanation: We create a location with **locationId** `studentRoom` that uses `/locations/yourRoom.png` as background and has the display name `Student Room` |
-| `<specific-locationId>`<br> Use one of the **locationIds** defined previously, as the header | Nested paragraph describing a specific location (refer to [Location Guide](location-guide)) |
-| `dialogues`| Point-listing of dialogue (paragraphs) that can be brought up in the location (refer to [Dialogues Guide](dialogues-guide))
+| <!-- --> |
+|:--|
+| <!-- --> |
+|**Header:`objectives`**|
+| **Body**<br><br>Point-listing of **objectiveIds** that players must accomplish to complete the checkpoint. <br><br>Example:<br> `talkToHartin`<br>`solveThePuzzle` <br><br> Explanation: We define that players must accomplish the tasks `talkToHartin` and `solveThePuzzle` to proceed to next checkpoint.<br> |
+|**Header:`locations`**|
+| **Body**<br><br>Point-listing of CSVs to declare locations present in the checkpoint. <br><br> CSV format: `locationId, location asset path, location name` <br><br>**locationId** - declaration of new locationId <br> **location asset path** -  path to an image file to be used in painting the background of the location  <br> **location name** - display for that location when players click on "Move" <br><br> Example: `studentRoom, /locations/room.png, Student Room`<br><br> Explanation: We create a location with **locationId** `studentRoom` that uses `/locations/room.png` as background and has the display name `Student Room` |
+|**Header:`<specific-locationId>`** <br> Use one of the **locationIds**, defined previously, as the header |
+| **Body**<br> Nested paragraph describing a specific location (refer to [Location Guide](location-guide)) |
+|**Header:`dialogues`**|
+| Point-listing of dialogue (paragraphs) that can be brought up in the location (refer to [Dialogues Guide](dialogues-guide))
 
 
 ## Location Guide
@@ -191,13 +198,11 @@ The following must be specified in the body of a location:
 
 ### Paragraphs
 
-|Header|Body| |
-|:--|:--|:--|
-| `objects` | Point-listing of CSVs to objects in the location. <br><br> CSV format: `objectId, object asset path, x, y, width(optional), height(optional)` <br><br>**locationId** - declaration of new locationId <br> **location asset path** -  path to an image file to be used in painting the background of the location  <br> **location name** - display for that location when players click on "Move" <br><br> Example: `studentRoom, /locations/yourRoom.png, Student Room`<br><br> Explanation: We create a location with **locationId** `studentRoom` that uses `/locations/yourRoom.png` as background and has the display name `Student Room` |
-
-| Header: `objects` |
+| <!-- --> |
 |:--|
-| Point-listing of CSVs to objects in the location. <br><br> CSV format: `objectId, object asset path, x, y, width(optional), height(optional)` <br><br>**locationId** - declaration of new locationId <br> **location asset path** -  path to an image file to be used in painting the background of the location  <br> **location name** - display for that location when players click on "Move" <br><br> Example: `studentRoom, /locations/yourRoom.png, Student Room`<br><br> Explanation: We create a location with **locationId** `studentRoom` that uses `/locations/yourRoom.png` as background and has the display name `Student Room`|
+| <!-- --> |
+|**Header:`objects`**|
+| **Body**<br><br> Point-listing of CSVs to objects in the location. <br><br> CSV format: `objectId, object asset path, x, y, width(optional), height(optional)` <br><br>**objectId** - declaration of new objectId <br> **object asset path** -  path to an image file to be used in rendering the object in the location<br>**x** - x-coordinate of the image <br>**x** - y-coordinate of the image <br>**width** - width of the image <br>**height** - height of the image <br>Example: `mainDoor1, /objects/door.png, 10, 20, 30, 40`<br><br> Explanation: In the location, we display an object with **objectId** `mainDoor1` that uses `/objects/door.png` as its texture and is rendered using the coordinates (10, 20) with size 30 by 40 pixels. |
 
 
 ## Dialogues Guide
@@ -252,25 +257,34 @@ The action will only be performed if the player has completed the `talkToChiefta
 
 What do we mean when we refer to...?
 
-**Game Mode**
+**objective**
+
+One of the task for player to complete
+
+**location**
+
+One of the places players can to navigate to
+
+**modes**
 
 Choices of what activities players can do upon visiting a location.
 
 One of the following: `talk`, `explore`, `move`
 
-**Dialogue**
+**dialogue**
 
-A list of lines 
+A list of lines containing speaker and sequence of spoken lines. 
 
-**Object**
+**object**
 
 An image that is drawn in a certain location. This may or not be interactive in Explore Mode.
 
-**Character**
+**character**
 
-A character present in a certain location.
+A character (avatar) present in a certain location. May also be used as speaker in the dialogue.
 
-**BoundingBox**
+**boundingBox**
 
 An invisible rectangle that players may possibly be able to interact with in Explore Mode.
+
 
