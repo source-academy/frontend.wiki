@@ -1,6 +1,36 @@
 
 A guide to writing the .txt read by the Source Academy game engine.
 
+Table of Contents
+- [Getting Started](#getting-started)
+- [What's in a Checkpoint?](#whats-in-a-checkpoint)
+- [Key Concepts](#key-concepts)
+- [Txt Format Guide](#txt-format-guide)
+- [Main .txt](#main-txt)
+- [Location Guide](#location-guide)
+  - [Actions](#headerActions)
+  - [Objects](#headerObjects)
+  - [BoundingBoxes](#headerBoundingBoxes)
+  - [Characters](#headerCharacters)
+- [Dialogue Guide](#dialogue-guide)
+  - [Dialogue Header](#dialogue-header)
+  - [Dialogue Body](#dialogue-body)
+       - [Basic rule](#basic-rule)
+       - [Dialogue Actions](#dialogue-actions)
+       - [Speakers](#speakers)
+       - [Parts and goto's](#parts-and-gotos)
+       - [Interpolation](#interpolation)
+- [Action Guide](#action-guide)
+  - [Action execution order](#action-execution-order)
+  - [Entities that can trigger actions](#entities-that-can-trigger-actions)
+  - [Actions API](#actions-api)
+  - [Action Repeatability](#action-repeatability)
+  - [Action Conditions](#action-conditions)
+    - [Conditions API](#conditions-api)
+- [Entity Guide](#entity-guide)
+ 
+
+
 ## Getting Started
 Writing your own checkpoint? You've come to the right place.
 
@@ -31,7 +61,7 @@ Explanation: We define two **objectiveIds**, `talkToHartin` and `goToClassroom`.
 
 **Game Map** 🗺️
 
-Refers to all the locations in the checkpoint and how each location is configured. Storywriters have great control when it comes to customising locations, such as which other locations it is connected to, what objects are present in it, or even game modes available, just to name a few customiseable aspects.
+Refers to all the locations in the checkpoint and how each location is configured. Storywriters have great control when it comes to customising locations, such as which other locations it is connected to, what objects are present in it, or even game modes available, just to name a few customiseable aspects of a location.
 
 ## Key Concepts
 
@@ -51,10 +81,10 @@ Actions are the main drivers of a story. They are the storywriters' tool or "Sou
 
 Each entity such has its own id. Storywriters typically provide these in order to refer to a specific entity.
 
-* Example: `mainDoor1` could refer to one particular instance of a door image that is located in the center of the screen.
+* Example: `mainDoor1` could refer to one particular instance of a door image that is located in the center of the Hallway.
 * Typically written in camelCase.
-* Ids can have types such as **locationId**, **objectId**
-* Warning❗ Ids are unique across the entire checkpoint. Even though id's have different types, you cannot have a character with **characterId** of `car` and an object with **objectId** of `car`.
+* Ids can have types such as **locationId**, **objectId**, etc. depending on the type of entity it is referring to.
+* Warning❗ Ids are unique across the entire checkpoint. Even though id's have different types, you cannot have a character with **characterId** of `car` and an object with **objectId** of `car` too.
 
 
 
@@ -123,8 +153,8 @@ In the above example, there are two main headers, `header1` and `header5`, each 
 Lines refer to all non-empty lines in the text file, whichever paragraph they are in. A txt line is typically one of the following:
 * An id such as `studentRoom`
 * A category such as `characters`
-* A CSV (see [CSV format](#csv-format))
-* A configuration line (see [Configuration Line](#configuration-line))
+* A CSV (see [CSV format](#4-CSV-format))
+* A configuration line (see [Configuration Line](#5-configuration-line))
 
 ### 4. CSV format
 
@@ -142,7 +172,7 @@ CSV's describes an entity (e.g. character or object)'s properties. The order of 
 
 ### 5. Configuration line
 
-This format specifies the value(s) for a certain key
+This format specifies the value(s) for a certain key, using a `:` symbol.
 
 Examples:
 ```
@@ -152,13 +182,13 @@ startingLoc: studentRoom
 modes: talk, move, explore
 ```
 
-This line describes the value for a particular configuration such as the value of `startingLoc` (starting location) or the list of game modes in a location. The order of values typically don't matter.
+This line describes the value for a particular configuration such as the value of `startingLoc` (starting location) or the list of game modes in a location. In case the value is a comma-listing, the order of values typically don't matter.
 
 
 
-## Main Paragraph
+## Main .txt
 
-The following must be specified in the main outermost paragraph of the .txt
+The following must be specified in the main outermost layer of the .txt
 
 ### Configuration lines
 |Key|Value(s)| Requirements for value |
@@ -166,18 +196,87 @@ The following must be specified in the main outermost paragraph of the .txt
 |`startingLoc`| The starting location of the player upon entering the chapter | Must be an existing location id |
 
 ### Paragraphs
-| <!-- --> |
-|:--|
-| |
-|**Header:`objectives`**|
-| **Body**<br>Point-listing of **objectiveIds** that players must accomplish to complete the checkpoint. <br><br>Example:<br> `talkToHartin`<br>`solveThePuzzle` <br><br> Explanation: We define that players must accomplish the tasks `talkToHartin` and `solveThePuzzle` to proceed to next checkpoint.<br> |
-|**Header:`locations`**|
-| **Body**<br>Point-listing of CSVs to declare locations present in the checkpoint. <br><br> CSV format: `locationId, location asset path, location name` <br><br>**locationId** - declaration of new locationId <br> **location asset path** -  path to an image file to be used in painting the background of the location  <br> **location name** - display for that location when players click on "Move" <br><br> Example: `studentRoom, /locations/room.png, Student Room`<br>Explanation: We create a location with **locationId** `studentRoom` that uses `/locations/room.png` as background and has the display name `Student Room` |
-|**Header:`<specific-locationId>`** <br> Use one of the **locationIds**, defined previously, as the header |
-| **Body**: Nested paragraph describing a specific location (refer to [Location Guide](#location-guide)) |
-|**Header:`dialogues`**|
-| **Body**: Point-listing of dialogue (paragraphs) that can be brought up (refer to [Dialogue Guide](#dialogue-guide))
 
+Paragraphs present in the outermost layer of .txt
+
+***
+
+#### Header:`objectives`
+
+#### Body
+
+Point-listing of **objectiveIds** that players must accomplish to complete the checkpoint. 
+
+Example:
+```
+objectives
+    talkToHartin
+    solveThePuzzle
+```
+
+Explanation: We define that players must accomplish the tasks `talkToHartin` and `solveThePuzzle` to proceed to next checkpoint.
+
+***
+
+#### Header: `locations`
+
+#### Body
+
+Point-listing of CSVs to declare locations present in the checkpoint. 
+
+CSV format: `locationId, location asset path, location name`
+
+| Property | Meaning |
+|:--|:--|
+| locationId | Declaration of new location with that `locationId` 
+| location asset path | The path to an image file to be used in painting the background of the location | 
+| location name | display for that location when players click on "Move" |
+
+ Example:
+```
+locations
+    studentRoom, /locations/room.png, Student Room
+    hallway, /locations/hallaway.png, Hallway
+```
+
+Explanation: We create two locations, one with **locationId** `studentRoom` that uses `/locations/room.png` as background and has the display name `Student Room`, and another with **locationId** `hallway` that uses `/locations/hallway.png` as background and has the display name `Hallway`
+
+***
+
+#### Header:`<specific-locationId>`
+
+Use one of the **locationIds** you defined previously under `locations` paragraph
+
+#### Body
+Nested paragraph describing a specific location
+
+Example:
+```
+studentRoom
+    modes: ...
+    objects
+        ...
+    characters
+        ...
+```
+Refer to [Location Guide](#location-guide) for more information on writing location paragraphs.
+
+***
+
+#### Header:`dialogues`
+#### Body
+
+Point-listing of dialogue (paragraphs) that can be brought up
+
+Example:
+```
+dialogues
+    uninhabited, The Uninhabited Planet
+        ...
+    newBegin, A new beginning
+        ...
+```
+Refer to [Dialogue Guide](#dialogue-guide) for more information on writing dialogues.
 
 ## Location Guide
 
@@ -190,76 +289,164 @@ The following must be specified in the body of a location:
 ### Configuration lines
 |Key|Value(s)| Requirements |
 |:--|:--|:--|
-|`modes`| Comma-listing of the game modes available in the chapter | Every mode must be one of the following: `talk`, `explore`, `move`|
-|`actions`| Comma-listing of actions 🎬 that occur when/whenever location is visited. | See [Action Guide](#action-guide) to see how actions are formatted. |
-|`talkTopics`| Comma-listing of talk topics available in a location, i.e. dialogues that players can choose from when click on "Talk" | Must be valid **dialogueIds** |
+|`modes`| Comma-listing of the [game modes](#mode) available in the chapter | Every mode must be one of the following: `talk`, `explore`, `move`|
+|`talkTopics`| Comma-listing of [talk topics](#talkTopic) available in a location, i.e. dialogues that players can choose from when click on "Talk" | Must be valid **dialogueIds** |
 |`nav`| Comma-listing of other locations that this location is connected to. |Must be valid **locationIds** |
 
 ### Paragraphs
 
-| <!-- --> |
-|:--|
-| |
-|**Header:`objects`**|
-| **Body**<br> Point-listing of CSVs of objects in the location. <br><br> CSV format: `+objectId, object asset path, x, y, width(optional), height(optional)`<br><br>**+** - put a plus sign if you want the object to appear initially when checkpoint begins, drop the plus sign otherwise<br>**objectId** - declaration of new objectId <br> **object asset path** -  path to an image file to be used in rendering the object in the location<br>**x** - x-coordinate of centre of the image <br>**y** - y-coordinate of centre of image <br>**width** - width of the image <br>**height** - height of the image <br>Example: `+mainDoor1, /objects/door.png, 10, 20, 30, 40`<br><br> Explanation: In the location, we display an object with **objectId** `mainDoor1` that uses `/objects/door.png` as its texture and is rendered using the coordinates (10, 20) with size 30 by 40 pixels.<br><br> Note: Each object CSV line may have nested point-listed [actions](#action-guide)🎬 underneath |
-|**Header:`boundingBoxes`**|
-| **Body**<br> Point-listing of CSVs of bounding boxes in the location. <br><br> CSV format: `+bboxId, x, y, width, height` <br><br>**+** - put a plus sign if you want the bbox to be present initially when checkpoint begins, drop the plus sign otherwise<br>**bboxId** - declaration of new bboxId<br>**x** - x-coordinate of centre of rectangle <br>**y** - y-coordinate of centre of the rectangle <br>**width** - width of the rectangle <br>**height** - height of the rectangle <br>Example: `+bbox1, 10, 20, 30, 40`<br><br> Explanation: In the location, we draw an invisible, possibly clickable rectangle with **bboxId** `bbox1` with coordinates (10, 20) and size 30 by 40 pixels.<br><br> Note: Each object CSV line may have nested point-listed [actions](#action-guide)🎬 underneath|
-|**Header:`characters`**|
-| **Body**<br> Point-listing of CSVs of characters in the location. <br><br> CSV format: `+characterId and assetPath, characterName, default expression, default position` <br><br>**+** - put a plus sign if you want the character to be present initially when checkpoint begins, drop the plus sign otherwise<br>**characterId and assetPath** - declaration of new characterId. Since characters are unique, the id has to match the asset path (which is the folder name inside `/characters` folder) <br> **characterName** - display name to show in the dialogue speaker box if ever that character has dialogues<br>**default expression** the expression for this character initially. Must match one of the filenames <br>**default position** Position to render the character originally. May be `left`, `right`, or `center` <br><br>Example: `+chieftain, Chieftain, happy, left`<br><br> Explanation: In the location, we display `Chieftain` with **characterId** `chieftain` that uses `/characters/chieftain` folder as source of images, with `happy` being his original expression and is rendered on the left side of the screen. |
+Paragraphs in the body of the location paragraph.
+
+
+***
+
+#### Header:`actions`
+#### Body
+Point-listing of actions 🎬 that occur when location is visited.
+
+Example:
+```
+actions
+   show_dialogue(youveArrived)
+   make_object_glow(pen)
+```
+
+Refer to [Action Guide](#action-guide) for more details on how to describe an action.
+
+***
+
+#### Header:`objects`
+#### Body
+Point-listing of CSVs of [objects](#object) in the location.
+
+CSV format: `+objectId, object asset path, x, y, width(optional), height(optional)`
+
+| Property | Meaning |
+|:--|:--|
+| + | Presence of object at the start of the checkpoint. Put a plus sign if you want the object to appear initially when checkpoint begins, drop the plus sign if you'd like to add it later.
+| objectId | Declaration of new [object](#object) with objectId of `objectId` |
+| object asset path | The path to the image file to be used in rendering the object in the location |
+| x | x-coordinate of centre of the image |
+| y | y-coordinate of centre of image |
+| width | width of the image |
+| height | height of the image |
+
+Example: `+mainDoor1, /objects/door.png, 10, 20, 30, 40`
+
+Explanation: In the location, we display an object with **objectId** `mainDoor1` that uses `/objects/door.png` as its texture and is rendered using the coordinates (10, 20) with size 30 by 40 pixels.
+
+Each object CSV line may have nested point-listed [actions](#action-guide) 🎬 underneath, specifying what actions are triggered when object is clicked.
+
+***
+
+#### Header:`boundingBoxes`
+#### Body
+
+Point-listing of CSVs of [bounding boxes](#boundingBox) in the location. 
+
+CSV format: `+bboxId, x, y, width, height` 
+
+| Property | Meaning |
+|:--|:--|
+| + | Presence of boundingbox at the start of the checkpoint. Put a plus sign if you want the [bounding box](#boundingBox) to appear initially when checkpoint begins, drop the plus sign if you'd like to add it later.
+| bboxId | Declaration of new boundingBox with bboxId of `bboxId` |
+| x | x-coordinate of centre of the rectangle |
+| y | y-coordinate of centre of rectangle |
+| width | width of the rectangle |
+| height | height of the rectangle |
+
+Example: `+bbox1, 10, 20, 30, 40`
+
+Explanation: In the location, we draw an invisible, possibly clickable rectangle with **bboxId** `bbox1` with coordinates (10, 20) and size 30 by 40 pixels.
+
+Each object CSV line may have nested point-listed [actions](#action-guide) 🎬 underneath, specifying what actions are triggered when boundingBox is clicked.
+
+*** 
+#### Header:`characters`
+
+#### Body
+
+Point-listing of CSVs of [characters](#character) in the location.
+
+CSV format: `+characterId and assetPath, character name, default expression, default position`
+
+| Property | Meaning |
+|:--|:--|
+| + | Presence of character at the start of the checkpoint. Put a plus sign if you want the [character](#character) to appear initially when checkpoint begins, drop the plus sign if you'd like to hide the character or add him later. 
+| characterId and assetPath | Declaration of new characterId. Since characters are unique and cannot have multiple instances, the id has to match the asset path (which is the folder name inside `/characters` folder) 
+| character name | The display name to show in the dialogue speaker box if ever that character has dialogues |
+| default expression | The expression for this character initially. Must match one of the filenames
+| default position | Position to render the character originally. May be one of `left`, `right`, or `center` |
+
+Example: `+chieftain, Chieftain, happy, left`
+
+Explanation: In the location, we display `Chieftain` with **characterId** `chieftain` that uses `/characters/chieftain` folder as source of images, with `happy.png` being his original expression and is rendered on the left side of the screen.
 
 
 ## Dialogue Guide
 
-How to craft the perfect dialogue paragraph
+Crafting individual dialogue paragraphs under the `dialogues` paragraph
 
 ### Dialogue Header
 The header for a dialogue is a CSV with format: `dialogueId, title(optional)`
 
-Example: `planetXrk, What happened to the planet, Scottie?`
+Example:
+```
+planetXrk, What happened to the planet, Scottie?
+    <dialogue body goes here>
+```
 
-Explanation: We define a dialogue with the **dialogueId** `planetXrk`. It has the title `What happened to the planet, Scottie?`. The title is when the dialogue is a talkTopic under a location. This title will appear under the "Talk" menu.
+Explanation: We define a dialogue with the **dialogueId** `planetXrk`. It has the title `What happened to the planet, Scottie?`. The title is  will appear under the "Talk" menu if the dialogue is a [talk topic](#talkTopic) under a location.
 
 Note: Although this is a CSV, you can put commas in the title, this is fine.
 
 ### Dialogue Body
 
-#### Lines
+Writing dialogue bodies are quite simple, much like writing a script for a play.  
+
+Example:
+
+```
+@scottie, happy, left
+It has been a while since you last set foot on the ship.
+I'm so happy you've arrived.
+@you
+Thanks, Scottie! It was my pleasure.
+```
+
+#### Basic rule
 The simplest body is just a point-listing of lines to be spoken in the dialogue.
 
-Note: Writing `{name}` allows you to interpolate the students' name into the dialogue.
+#### Dialogue Actions 🎬
 
-#### Actions 🎬
-You may nest point-listed actions underneath any line in the dialogue.
+You may nest point-listed actions underneath any line in the dialogue. This causes the actions to be triggered when dialogue line is spoken.
 
-❗ Cannot perform `change_location` during dialogue. The workaround is to use `change_background` and `clear_objects`.
+❗You may not perform the following actions during a dialouge.
+* `change_location` - The workaround is to use `change_background` and `clear_objects`.
+* `show_dialogue` - Dialogue is already playing. Use [goto](#parts-and-gotos)'s instead.
 
 #### Speakers
-You can change the speaker by writing a change-speaker line which starts with an `@` symbol
+You can change the speaker by writing a change-speaker CSV which starts with an `@` symbol
 
-Format: `@characterId, expression(optional), position(optional)`
+CSV Format: `@characterId, expression(optional), position(optional)`
 
-##### characterId
-`characterId` of the speaker
-
-❗ Make sure you have the character somewhere on the map first before making him a speaker, even if he's hidden or in another location.
-
-##### expression
-Expression of the speaker. Has to be one of the expressions in the folder. Defaults to speaker's default expression if not specified
-
-##### position
-Position of speaker on the map. One of `left`, `right`, `center`. Defaults to speaker's default position if not specified.
+|Property|Meaning|
+|:--|:--|
+| characterId | characterId of the speaker |
+| expression | Expression of the speaker. Has to be one of the expressions in the folder. Defaults to speaker's default expression if not specified |
+| position | Position of speaker on the map. One of `left`, `right`, `center`. Defaults to speaker's default position if not specified.|
 
 Example: `@beat, happy, left`
 
 Explanation: This line changes the speaker to a `beat` as described in any location's `characters` list, whose expression is happy and rendered on the left of the screen.
 
-##### Special speakers
+❗Make sure you have the character somewhere on the map first before making him a speaker, even if he's hidden or in another location.
 
-`@you` - will make students' name appear
+Note: You may use the following special speakers in place of the speaker CSV
+* `@you` - will make students' name appear
+* `@narrator` - will speaker box and speaker avatar disappear
 
-`@narrator` - will speaker box and speaker avatar disappear
-
-#### Parts
+#### Parts and goto's
 
 You can specify parts of a dialogue by numbering lines using integers.
 
@@ -281,63 +468,137 @@ Explanation: This dialogue has three parts. Part `9`, being listed first, will b
 
 Currently, there is no good use for it besides segmenting your dialogue into parts. However, this feature is put in place to pave the way for "choices" which can show a different part depending on what response a player clicks on when prompted.
 
+#### Interpolation
+
+You may interpolate student's name into the script using `{name}` which gets replaced with their Luminus names.
+
 ## Action Guide
 As we've seen, actions can be performed by various entities, such as locations, objects, bounding boxes, and even during dialogues. 
 
+
+### Action execution order
+
+If there is a listing of many actions, they are performed sequentially.
+
+
 ### Entities that can trigger actions
-| Entity | How to attach action | When action is triggered|
+| Entity | How to specify/attach action | When action is triggered|
 |:--|:--|:--|
-|Locations | One of the configurations under the location paragraph | When location is visited|
-|Objects | Point-listed actions nested under an object CSV line | When object is clicked during Explore mode |
-|BoundingBoxes |Point-listed actions nested under a boundingBox CSV line | When boundingBox is clicked during Explore mode |
-|Dialogue |Point-listed actions nested under any dialogue line | Right after dialogue line is played |
+|Locations | Nest point-listed actions under the location paragraph's `action` header | When location is visited|
+|Objects | Nest point-listed actions under an object CSV line | When object is clicked during Explore mode |
+|BoundingBoxes | Nest point-listed under a boundingBox CSV line | When boundingBox is clicked during Explore mode |
+|Dialogue | Nest point-listed actions under any line in a dialogue body | Right after dialogue line is played |
 
-### List of available actions
+### Actions API
 
-| <!-- --> |
-|:--|
-| |
-|**`update_checklist(taskId)`**|
-| Marks task with `taskId` in the checklist as accomplished <br><br>Example: `updateChecklist: talkToChieftain` <br> Explanation: When this action is executed, the task `talkToChieftain` in Objectives is marked as completed.|
-|**`update_location(locationId)`**|
-| Changes students location <br><br>Example: `changeLocation: crashsite`<br>Explanation: When this action is executed, students will be placed in the `crashsite location`|
-|**`add_item(locationId, category, itemId)`** <br>**`remove_item(locationId, category, itemId)`**|
-| Adds or removes an item with id `itemId` of categiry `category` from a location with id `locationId`<br>|
+***
 
+##### `complete_objective(taskId)`
 
-Categories are
+Marks task with `taskId` in the checklist as accomplished
 
+Example: `complete_objective(talkToChieftain)` 
 
-### Repeatability
+Explanation: When this action is executed, the task `talkToChieftain` in Objectives is marked as completed
 
-By default, actions are only performed once the first time they are triggered. Say, you want show_dialogue(hi) to keep happening when an object is clicked. You can use the asterisk symbol to mark them as repeatable `*`
+***
+
+##### `change_location(locationId)`
+
+Changes players' location on the map
+
+Example: `change_location(crashsite)`
+
+Explanation: When this action is executed, players will be placed in the `crashsite` location.
+
+***
+
+##### `add_item(locationId, category, entityId)`
+##### `remove_item(locationId, category, entityId)`
+
+Adds or removes an item with id `entityId` of category `category` from a location with id `locationId`
+
+List of possible categories and corresponding entity id.
+
+| Category | Entity Id |
+|:--|:--|
+| `objects` | objectId |
+| `talkTopics` | dialogueId |
+| `boundingBoxes` | bboxId |
+| `navigation` | locationId |
+
+***
+
+##### `change_background(locationId)`
+
+Changes the background of the scene to the background of a particular locationId as specified under main .txt's `locations` paragraph.
+
+***
+
+##### `show_dialogue(dialogueId)`
+
+Brings up the dialogue with dialogueId `dialogue` as specified under the main `dialogues` paragraph.
+
+***
+
+##### `add_mode(locationId, mode)`
+##### `remove_mode(locationId, mode)`
+
+Adds or removes a [game mode](#mode) from a location with locationId `locationId`.
+
+***
+
+##### `add_popup(objectId, position, duration)`
+
+Adds a popup showing the image of `objectId` on a position (`left`, `right`, or `middle`) for a duration of `duration` milliseconds.
+
+***
+
+##### `make_object_glow(objectId)`
+
+If an object with objectId `objectId` is visible on screen, then it will glow yellow to draw players' attention.
+
+***
+
+##### `make_object_blink(objectId)`
+
+If an object with objectId `objectId` is visible on screen, then it will blink to draw players' attention.
+
+***
+
+### Action Repeatability
+
+By default, actions are only performed once the first time they are triggered. Say, you want `show_dialogue(hi)` to occur every time an object is clicked. You can use the asterisk symbol to mark them as repeatable `*`
 
 Example: `show_dialogue*(hi)`
 
 Explanation: The action `show_dialogue*(hi)` will be performed every time object is clicked.
 
-### Conditions
+### Action Conditions
 
-Conditions are used to specify under which precondition an action can performed. They can be written right next to the actions.
+Action Conditions are used to specify under which precondition an action can performed. They can be written as if clauses right next to the actions.
 
 Example: `show_dialogue(welcome) if checklist.talkToChieftain`
 
-Explanation: The action will be the first time it's triggered and the condition is true.
+Explanation: The action will be the first time it's triggered and `talkToChieftain` is completed.
 
 Example: `show_dialogue*(welcome) if checklist.talkToChieftain`
 
 Explanation: The action will be performed every time it's triggered as long as `talkToChieftain` task has been completed.
 
+You may chain multiple conditions using the keyword `AND`
+
+Example: `show_dialogue*(welcome) if checklist.talkToChieftain AND userState.collectibles.cookie`
+
+Explanation: The action will be performed only if `talkToChieftain` task has been completed, and user has the `cookie` under his collectibles list.
+
+#### Conditions API
+
+##### `checklist.<objectiveId>`
 
 
 
-| <!-- --> |
-|:--|
-||
-|**`checklist.<objectiveId>`**|
-||
-|**`userstate.collectibles.<collectibleId>`**|
-||
+##### `userstate.collectibles.<collectibleId>`
 
 
 
@@ -345,37 +606,37 @@ Explanation: The action will be performed every time it's triggered as long as `
 
 What do we mean when we refer to...?
 
-**objective**
+### objective
 
 One of the tasks the player has to complete to finish the checkpoint
 
-**location**
+### location
 
 One of the places players can to navigate to
 
-**modes**
+### mode
 
 Choices of what activities players can do upon visiting a location.
 
 One of the following: `talk`, `explore`, `move`
 
-**dialogue**
+### dialogue
 
 A list of lines containing speaker and sequence of spoken lines. 
 
-**object**
+### object
 
 An image that is drawn in a certain location. This may or not be interactive in Explore Mode.
 
-**character**
+### character
 
 A character (avatar) present in a certain location. May also be used as speaker in the dialogue.
 
-**boundingBox**
+### boundingBox
 
 An invisible rectangle that players may possibly be able to interact with in Explore Mode.
 
-**talkTopics**
+### talkTopic
 
 One of the topics the player can talk about in Talk Mode. Specified using a dialogue.
 
