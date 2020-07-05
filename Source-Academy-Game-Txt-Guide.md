@@ -513,8 +513,8 @@ Explanation: When this action is executed, players will be placed in the `crashs
 
 ***
 
-##### `add_item(locationId, category, entityId)`
-##### `remove_item(locationId, category, entityId)`
+##### `add_item(category, locationId, entityId)`
+##### `remove_item(category, locationId, entityId)`
 
 Adds or removes an item with id `entityId` of category `category` from a location with id `locationId`
 
