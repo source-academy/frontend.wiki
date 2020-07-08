@@ -5,6 +5,7 @@ Table of Contents
 - [Getting Started](#getting-started)
 - [What's in a Checkpoint?](#whats-in-a-checkpoint)
 - [Key Concepts](#key-concepts)
+- [Txt Naming Convention](#txt-naming-convention)
 - [Txt Format Guide](#txt-format-guide)
 - [Main .txt](#main-txt)
 - [Location Guide](#location-guide)
@@ -86,7 +87,21 @@ Each entity such has its own id. Storywriters typically provide these in order t
 * Ids can have types such as **locationId**, **objectId**, etc. depending on the type of entity it is referring to.
 * Warning❗ Ids are unique across the entire checkpoint. Even though id's have different types, you cannot have a character with **characterId** of `car` and an object with **objectId** of `car` too.
 
+## Txt Naming Convention
 
+The name of .txt file is used to determine which chapter it belongs to as well as its sequence within a chapter. If the naming is wrong, we may not be able to incorporate your checkpoint into the story, so be careful!
+
+The name of .txt file should follow the format of 
+```
+chapterXX.YY
+```
+`XX` is the chapter number, and used to identify which chapter it belongs to. Note that is is **double digit**. `YY` is the checkpoint name, and will be used to determine the sequencing of the checkpoints based on alphabetical order.
+
+Below is a sample of .txt file names:
+
+- chapter01.a
+- chapter01.ab
+- chapter02.a
 
 ## Txt Format Guide
 
