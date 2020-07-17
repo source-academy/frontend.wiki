@@ -18,7 +18,7 @@ Important keywords to know as a story writer
 
 * Chapters
   * Main division of the Source Academy game
-  * Released on specified open date (can be specified in [Ground Control](http://sourceacademy.com/academy/groundcontrol))
+  * Released on specified open date (can be specified in [Ground Control](https://sourceacademy.nus.edu.sg/academy/storysimulator))
   * Comprised of several [checkpoints]()
 
 * Checkpoints
@@ -36,7 +36,7 @@ Story Simulator provides a set of tools to help writers generate the .txt file a
 * Enables you to rearrange objects, bounding boxes and background in the scene and capture their coordinates and asset paths.
 
 * How to use:
-   1. Navigate to [Story Simulator](http://sourceacademy.com/academy/storysimulator)
+   1. Navigate to [Story Simulator](https://sourceacademy.nus.edu.sg/academy/storysimulator)
    1. Click on `Object Placement` in the main menu.
 
 * Tools available
@@ -58,7 +58,7 @@ Story Simulator provides a set of tools to help writers generate the .txt file a
 * Loads your .txts in the browser and runs the .txt file using actual game engine
 
 * How to use:
-   1. Navigate to [Story Simulator](http://sourceacademy.com/academy/storysimulator)
+   1. Navigate to [Story Simulator](https://sourceacademy.nus.edu.sg/academy/storysimulator)
    1. Click on `upload .txt` button on the side panel
    1. Choose the .txt file that you want to see played by the game engine
    1. In the game screen's Main Menu, click on 'Simulate Checkpoint' and play your story.
