@@ -39,6 +39,8 @@ Writing your own checkpoint? You've come to the right place.
 
 * Refer to the following [sample checkpoint](https://github.com/source-academy/cadet-frontend/blob/game-rewrite/public/assets/sampleChapter.txt) or the following [sample checkpoints](https://github.com/source-academy/cadet-frontend/tree/sa_2021_refactor/public/assets) for reference as you read this guide.
 
+* You may download the following vs code extension to highlight your txt under the **Sa** language [Source Academy Game txt Syntax highlighter] (https://github.com/sciffany/sa-game)
+
 
 ## What's in a Checkpoint?
 
