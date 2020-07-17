@@ -37,7 +37,7 @@ Writing your own checkpoint? You've come to the right place.
 
 * Refer to [Source Academy Game Storywriter guide](https://github.com/source-academy/cadet-frontend/wiki/Source-Academy-Game-Storywriter-guide) to know more about tools to write your txt file.
 
-* Refer to the following [sample checkpoint](https://github.com/source-academy/cadet-frontend/blob/game-rewrite/public/assets/sampleChapter.txt) or the following [sample chechkpoints](https://github.com/source-academy/cadet-frontend/tree/sa_2021_refactor/public/assets) for reference as you read this guide.
+* Refer to the following [sample checkpoint](https://github.com/source-academy/cadet-frontend/blob/game-rewrite/public/assets/sampleChapter.txt) or the following [sample checkpoints](https://github.com/source-academy/cadet-frontend/tree/sa_2021_refactor/public/assets) for reference as you read this guide.
 
 
 ## What's in a Checkpoint?
