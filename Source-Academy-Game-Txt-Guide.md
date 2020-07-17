@@ -87,21 +87,16 @@ Each entity such has its own id. Storywriters typically provide these in order t
 * Ids can have types such as **locationId**, **objectId**, etc. depending on the type of entity it is referring to.
 * Warning❗ Ids are unique across the entire checkpoint. Even though id's have different types, you cannot have a character with **characterId** of `car` and an object with **objectId** of `car` too.
 
-## Txt Naming Convention
+## Default checkpoint
 
-The name of .txt file is used to determine which chapter it belongs to as well as its sequence within a chapter. If the naming is wrong, we may not be able to incorporate your checkpoint into the story, so be careful!
+All checkpoints inherit the `/stories/defaultCheckpoint.txt` in S3.
 
-The name of .txt file should follow the format of 
-```
-chapterXX.YY
-```
-`XX` is the chapter number, and used to identify which chapter it belongs to. Note that is is **double digit**. `YY` is the checkpoint name, and will be used to determine the sequencing of the checkpoints based on alphabetical order.
+https://source-academy-assets.s3-ap-southeast-1.amazonaws.com/stories/defaultCheckpoint.txt
 
-Below is a sample of .txt file names:
+This reduces the need to redeclare locations and items that are present throughout the game.
 
-- chapter01.a
-- chapter01.ab
-- chapter02.a
+You may overwrite this by uploading with the `defaultCheckpoint.txt` filename.
+
 
 ## Txt Format Guide
 
@@ -205,14 +200,14 @@ This line describes the value for a particular configuration such as the value o
 
 The following must be specified in the main outermost layer of the .txt
 
-### Configuration lines
+### Main Txt Configuration lines
 |Key|Value(s)| Requirements for value |
 |:--|:--|:--|
 |`startingLoc`| The starting location of the player upon entering the chapter | Must be an existing location id |
 
-### Paragraphs
+### Main Txt Paragraphs
 
-Paragraphs present in the outermost layer of .txt
+The following are paragraphs present in the outermost layer of .txt
 
 ***
 
