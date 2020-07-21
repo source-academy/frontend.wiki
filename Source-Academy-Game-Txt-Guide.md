@@ -13,6 +13,8 @@ Table of Contents
   - [Objects](#headerObjects)
   - [BoundingBoxes](#headerBoundingBoxes)
   - [Characters](#headerCharacters)
+  - [Bgm](#headerBgm)
+  - [Sfx](#headerSfx)
 - [Dialogue Guide](#dialogue-guide)
   - [Dialogue Header](#dialogue-header)
   - [Dialogue Body](#dialogue-body)
@@ -39,43 +41,6 @@ Writing your own checkpoint? You've come to the right place.
 
 * Refer to the following Sample Checkpoint or download some checkpoints from `Story Simulator > Simulate Checkpoint > S3` for reference as you read this guide.
 
-```
-startingLoc: normal
-
-objectives
-    talk
-
-locations
-    normal, /locations/yourRoom-dim/normal.png, Locations Your Room Dim Normal Png
-
-normal
-    modes: explore, talk
-    talkTopics: whatToDo
-    actions
-        show_dialogue(welcome)
-    objects
-        +emergency1, /objects/cmd-chair03/emergency.png, 781, 531, 318, 398
-        +chieftain2, /avatars/chieftain/chieftain.angry.png, 1400, 526, 697, 744
-    boundingBoxes
-        +bbox#0, 536, 420, 373, 402
-            show_dialogue(click)
-
-    characters
-        hartin-menz, Hartin, happy, left
-
-dialogues
-    welcome
-        Congrats on creating your scene
-    click
-        Invisible bounding box is right here
-
-    whatToDo, Are you wondering what to do, Cadet?
-        @you
-        Hmm, there's nothing to do around here.
-
-        @hartin-menz
-        There's plenty of things you can do!
-```
 
 * You may download the following [Source Academy Game Txt Syntax highlighter](https://github.com/sciffany/sa-game) vs code extension to highlight your txt under the **Sa** language 
 ## What's in a Checkpoint?
@@ -430,6 +395,47 @@ Example: `+chieftain, Chieftain, happy, left`
 
 Explanation: In the location, we display `Chieftain` with **characterId** `chieftain` that uses `/characters/chieftain` folder as source of images, with `happy.png` being his original expression and is rendered on the left side of the screen.
 
+*** 
+#### Header:`bgm`
+
+#### Body
+
+Point-listing of CSVs of [bgm](#bgm) in the location.
+
+CSV format: `bgmId, bgm asset path, volume`
+
+| Property | Meaning |
+|:--|:--|
+| bgmId | Declaration of new bgmId | 
+| asset path | The path to the background music to be used in rendering the object in the location |
+| volume | Volume of this background music |
+
+Example: `heavyHitter, /bgm/HeavyHitter.mp3, 0.5`
+
+Explanation: We declare the background music with **bgmId** `heavyHitter` that uses `/bgm/HeavyHitter.mp3` as source of background music and volume of 0.5.
+
+Note: The first background music declared is made default for the location.
+
+
+*** 
+#### Header:`sfx`
+
+#### Body
+
+Point-listing of CSVs of [sfx](#sfx) in the location.
+
+CSV format: `sfxId, sfx asset path, volume`
+
+| Property | Meaning |
+|:--|:--|
+| sfxId | Declaration of new sfxId | 
+| asset path | The path to the sound effect to be used in rendering the object in the location |
+| volume | Volume of this sound effect |
+
+Example: `card, /sfx/card.mp3, 0.5`
+
+Explanation: We declare the sound effect with **sfxId** `card` that uses `/sfx/card.mp3` as source of background music and volume of 0.5.
+
 
 ## Dialogue Guide
 
@@ -469,8 +475,8 @@ The simplest body is just a point-listing of lines to be spoken in the dialogue.
 
 You may nest point-listed actions underneath any line in the dialogue. This causes the actions to be triggered when dialogue line is spoken.
 
-❗You may not perform the following actions during a dialouge.
-* `change_location` - The workaround is to use `change_background` and `clear_objects`.
+❗You may not perform the following actions during a dialogue.
+* `change_location` - This can only be used at the end of a dialogue. The workaround is to use `change_background` and `clear_objects` during dialogue.
 * `show_dialogue` - Dialogue is already playing. Use [goto](#parts-and-gotos)'s instead.
 
 #### Speakers
@@ -613,6 +619,17 @@ If an object with objectId `objectId` is visible on screen, then it will glow ye
 If an object with objectId `objectId` is visible on screen, then it will blink to draw players' attention.
 
 ***
+
+##### `play_bgm(bgmId)`
+
+Changes background music to bgmId `bgmId`.
+
+***
+
+##### `play_sfx(sfxId)`
+
+Plays background music with sfxId `sfxId`.
+
 
 ### Action Repeatability
 
