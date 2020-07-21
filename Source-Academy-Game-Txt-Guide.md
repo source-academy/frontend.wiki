@@ -37,7 +37,7 @@ Writing your own checkpoint? You've come to the right place.
 
 * Refer to [Source Academy Game Storywriter guide](https://github.com/source-academy/cadet-frontend/wiki/Source-Academy-Game-Storywriter-guide) to know more about tools to write your txt file.
 
-* Refer to the following Sample Checkpoint or download some checkpoints from Story Simulator > Simulate Checkpoint > S3 for reference as you read this guide.
+* Refer to the following Sample Checkpoint or download some checkpoints from `Story Simulator > Simulate Checkpoint > S3` for reference as you read this guide.
 
 ```
 startingLoc: normal
