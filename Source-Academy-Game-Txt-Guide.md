@@ -37,7 +37,45 @@ Writing your own checkpoint? You've come to the right place.
 
 * Refer to [Source Academy Game Storywriter guide](https://github.com/source-academy/cadet-frontend/wiki/Source-Academy-Game-Storywriter-guide) to know more about tools to write your txt file.
 
-* Refer to the following [sample checkpoint](https://github.com/source-academy/cadet-frontend/blob/game-rewrite/public/assets/sampleChapter.txt) or the following [sample checkpoints](https://github.com/source-academy/cadet-frontend/tree/sa_2021_refactor/public/assets) for reference as you read this guide.
+* Refer to the following Sample Checkpoint or the following [sample checkpoints](https://github.com/source-academy/cadet-frontend/tree/sa_2021_refactor/public/assets) for reference as you read this guide.
+
+```
+startingLoc: normal
+
+objectives
+    talk
+
+locations
+    normal, /locations/yourRoom-dim/normal.png, Locations Your Room Dim Normal Png
+
+normal
+    modes: explore, talk
+    talkTopics: whatToDo
+    actions
+        show_dialogue(welcome)
+    objects
+        +emergency1, /objects/cmd-chair03/emergency.png, 781, 531, 318, 398
+        +chieftain2, /avatars/chieftain/chieftain.angry.png, 1400, 526, 697, 744
+    boundingBoxes
+        +bbox#0, 536, 420, 373, 402
+            show_dialogue(click)
+
+    characters
+        hartin-menz, Hartin, happy, left
+
+dialogues
+    welcome
+        Congrats on creating your scene
+    click
+        Invisible bounding box is right here
+
+    whatToDo, Are you wondering what to do, Cadet?
+        @you
+        Hmm, there's nothing to do around here.
+
+        @hartin-menz
+        There's plenty of things you can do!
+```
 
 * You may download the following [Source Academy Game Txt Syntax highlighter](https://github.com/sciffany/sa-game) vs code extension to highlight your txt under the **Sa** language 
 ## What's in a Checkpoint?
