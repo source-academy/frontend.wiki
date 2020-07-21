@@ -4,6 +4,13 @@ startingLoc: normal
 objectives
     talk
 
+startActions
+    show_dialogue*(unwelcome) if !userstate.assessments.301
+    show_dialogue(welcome) if userstate.assessments.301
+
+endActions
+    show_dialogue(done)
+
 locations
     normal, /locations/yourRoom-dim/normal.png, Locations Your Room Dim Normal Png
 
