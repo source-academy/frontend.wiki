@@ -45,18 +45,24 @@ The Parser will process the Txt file and output an object that is able to be pro
 
 ### Game Engine Architecture
 
-For simplicity, we will group managers that is not central to the game into _Other Managers_.
+For simplicity, we will group most managers beside Game Manager into _Other Managers_.
 From a bird eye view, the game engine can be seen to consist of the following notable entities:
 
 | Entity | Description |
 |--------|-------------|
 | Game Manager | Handle in game phase transition, location transition, and checkpoint transition
+| State Manager | Handle states related to the checkpoint (available interactions, actions, triggered actions, etc)
+| User State Manager | Handle states unrelated to the checkpoint (players' collectibles, achievements, etc)
 | Other Managers | Individually specialised for their own purpose
 | Location ID | ID of the current location player is at
 
 Below is a diagram on how these entities interact with one another.
 
-[WIP]
+![GameEngineArchitecture](https://user-images.githubusercontent.com/50617144/88258397-ad4edc80-ccf2-11ea-8e2f-25571c650d84.png)
+
+Within this architecture, we have single source of truth (SSOT) about the player's state, stored at `User State Manager` and `State Manager`. In order to render, the managers must make use of the given a `Location ID` to fetch the latest state and information from the state managers. 
+
+❕ This also mean that other managers must be as stateless as possible to maintain the SSOT.
 
 ### Location Based Encapsulation
 
@@ -84,7 +90,7 @@ Below is a diagram on how these entities interact with one another.
 
 ### Action Processing & Triggering
 
-We provide a diagram on how action is processed internally. Note that in actuality, 'Other Managers' may also refer to 'State Manager' if the action requires to mutate the game state.
+We provide a diagram on how action is processed internally. Note that in actuality, `Other Managers` may also refer to `State Manager` if the action requires to mutate the game state.
 
 [[https://user-images.githubusercontent.com/50617144/88255550-3e21ba00-cceb-11ea-96d0-c3f9ba245927.png]]
 
