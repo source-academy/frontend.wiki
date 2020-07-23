@@ -37,9 +37,9 @@ Table of Contents
 ## Getting Started
 Writing your own checkpoint? You've come to the right place.
 
-* Refer to [Source Academy Game Storywriter guide](https://github.com/source-academy/cadet-frontend/wiki/Source-Academy-Game-Storywriter-guide) to know more about tools to write your txt file.
+* Refer to [Source Academy Game Storywriter guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Storywriter-guide) to know more about tools to write your txt file.
 
-* Refer to the following [Sample Checkpoint](https://github.com/source-academy/cadet-frontend/wiki/Source-Academy-Game-Sample-Checkpoint) or download some deployed checkpoints from `Story Simulator > Simulate Checkpoint > S3` for reference as you read this guide.
+* Refer to the following [Sample Checkpoint](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Sample-Checkpoint) or download some deployed checkpoints from `Story Simulator > Simulate Checkpoint > S3` for reference as you read this guide.
 
 
 * You may download the following [Source Academy Game Txt Syntax highlighter](https://github.com/sciffany/sa-game) vs code extension to highlight your txt under the **Sa** language 
