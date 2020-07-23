@@ -20,7 +20,11 @@ All the development of the game engine follows **two** main constraints:
 
 #### Documentation of Other Scenes
 
-This developer guide focus primarily on the `src/features/game/scenes/gameManager/GameManager.ts`, which is the central scene that players interacts with the most. Other scenes will be discussed if it is relevant. 
+This developer guide focus primarily on the `src/features/game/scenes/gameManager/GameManager.ts`, which is the central scene that players interacts with the most. Other scenes will be discussed if it is relevant.
+
+#### Word of Caution
+
+This is a game engine, not an application. While we try our best to make it as modular as possible, there is bound to be high coupling within the game engine.
 
 ---
 
@@ -60,6 +64,8 @@ The Parser will process the Txt file and output an object that is able to be pro
 ## Architecture Overview
 
 ### Game Engine Architecture
+
+The Game Engine comprises of many managers, each trying to do their best to keep the system from crashing 😧 We will now discuss on how the managers interact with one another on a high-level.
 
 For simplicity, we will group most managers beside Game Manager into _Other Managers_.
 From a bird eye view, the game engine can be seen to consist of the following notable entities:
