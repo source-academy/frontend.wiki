@@ -64,7 +64,22 @@ Within this architecture, we have single source of truth (SSOT) about the player
 
 ❕ This also mean that other managers must be as stateless as possible to maintain the SSOT.
 
-### Location Based Encapsulation
+### Checkpoint Object : _GameMap_
+
+### Location Based Encapsulation : _GameLocation_
+
+Due to the type of game that we are working on, most information are exclusive to a location. This leads to us to group information based on which location it is stored at, hence we place great importance to `Location ID`and it acts as a key in obtaining the necessary information. Precisely, the following information are stored within a location (`GameLocation`, at `src/features/game/location/GameMapTypes.ts`):
+
+| Information | Description |
+|-------------|-------------|
+| id | the id to indentify that location
+| name | the name of the location as shown in the Move Menu
+| assetKey | the asset key for the background image of the location
+| modes | the game modes that are available in the location
+| talkTopics | the dialogue id of topics that players can talk about in Talk menu of that location
+| objects | the object id of objects rendered in the location
+| boundingBoxes | the id of the bounding boxes (invisible rectangles) in that location
+| bgmKey | the asset key of background music being played in that location
 
 ---
 
