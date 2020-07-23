@@ -41,6 +41,22 @@ The Parser will process the Txt file and output an object that is able to be pro
 
 ---
 
+## Interactions of Components
+
+#### Interaction between Game Engine, Parser, and Story Simulator
+
+[WIP]
+
+#### Interaction between Game Engine and Source Academy Front-End
+
+[WIP]
+
+#### Interaction between Game Engine and Source Academy Back-End
+
+[WIP]
+
+---
+
 ## Architecture Overview
 
 ### Game Engine Architecture
@@ -96,22 +112,6 @@ This leads to us to group information based on which location it is stored at, h
 | bgmKey | the asset key of background music being played in that location
 
 All these attributes essentially stores IDs, which we can obtain the actual object from GameMap's various mapping.
-
----
-
-## Interactions of Components
-
-#### Interaction between Game Engine, Parser, and Story Simulator
-
-[WIP]
-
-#### Interaction between Game Engine and Source Academy Front-End
-
-[WIP]
-
-#### Interaction between Game Engine and Source Academy Back-End
-
-[WIP]
 
 ---
 
