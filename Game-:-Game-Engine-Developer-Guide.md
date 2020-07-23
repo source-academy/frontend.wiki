@@ -154,6 +154,12 @@ During simulation of completed actions, we skip actions that does not mutate the
 
 ### Chapter and Checkpoint Loading and Transition 
 
+We dedicate a scene for chapter and checkpoint transition, 'CheckpointTransition`. This scene is triggered in between checkpoints/chapters. From user's perspective, it is when the in-between scene that is triggered after they completed a checkpoint.
+
+Internally, we use this scene to fully load the next checkpoint, before finally loading the next scene. We cannot load these information at the start of GameManager as it can alter the sequencing of `preload()` and `create()` in the GameManager.
+
+The sequencing of chapters and checkpoints only need to be loaded once, hence we load it within the 'Entry' scene. The sequencing of chapters and checkpoints are stored at the backend.
+
 ### User State and Game State Management
 
 Within the game engine, we differentiate two states: User State and Game State. Specifically,
