@@ -139,15 +139,42 @@ An interaction within the game can be loaded with an array of action IDs, in whi
 
 ### User Progress Loading and Saving
 
+Normally, game engine stores various game states as 'snapshot' to represent game progress. However within this game action, we are at a unique position as actions are the only way that allow for mutation on the game state (adding/removing/mutating item/state). 
+
+This allow us to make _space optimisation_ on how we represent player's progress: a series of completed action's ID.
+
+This leads to the following:
+
+| Type | Method |
+| -----------------| ---------------|
+| Progress Loading | Simulate all completed actions on the initial checkpoint object, which should bring the state to the same as last player's progress 
+| Progress Saving | Store a series of completed action ID
+
+During simulation of completed actions, we skip actions that does not mutate the state, e.g. bring up a dialogue.
+
 ### Chapter and Checkpoint Loading and Transition 
 
 ### User State and Game State Management
+
+Within the game engine, we differentiate two states: User State and Game State. Specifically,
+
+| Type | Description | Manager |
+|------|-------------|---------|
+| User State | States unrelated to the checkpoint, and exclusive to the player e.g. players' collectible and achievements | User State Manager
+| Game State | States related to the checkpoint, and exclusive to the checkpoint e.g. triggered actions, mapping between ID and properties, players' progress | State Manager 
+
+The two manager acts as single source of truth (SSOT) within the game engine.
+
+As the user state is independent of the checkpoint object and only need to be loaded in once, we load it within the `Entry` scene into the User State Manager. Meanwhile, State Manager is only loaded once checkpoint object is loaded.
+
+NOTE: In implementation, State Manager stores the GameMap directly and mutate it as checkpoint story progresses. This is because GameMap already provides the functionality needed to mutate its properties, and we do not want to replicate the functionality at the State Manager. However, having State Manager storing the GameMap causes many explanation to be difficult to get across. Hence for the sake of simplicity, the explanation within this guide will treat the GameMap and State Manager to be separate.
 
 ### Game Phase Transition Management
 
 ### Location Phase Sequencing
 
 ### Global Variables at SourceAcademyGame
+
 
 ---
 
