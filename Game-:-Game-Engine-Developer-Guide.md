@@ -54,13 +54,13 @@ From a bird eye view, the game engine can be seen to consist of the following no
 | State Manager | Handle states related to the checkpoint (available interactions, actions, triggered actions, etc)
 | User State Manager | Handle states unrelated to the checkpoint (players' collectibles, achievements, etc)
 | Other Managers | Individually specialised for their own purpose
-| Location ID | ID of the current location player is at
+| Checkpoint Object | current checkpoint being loaded
 
 Below is a diagram on how these entities interact with one another.
 
-![GameEngineArchitecture](https://user-images.githubusercontent.com/50617144/88258397-ad4edc80-ccf2-11ea-8e2f-25571c650d84.png)
+![GameEngineArchitecture](https://user-images.githubusercontent.com/50617144/88259653-4d0d6a00-ccf5-11ea-8b71-9293ddd867d8.png)
 
-Within this architecture, we have single source of truth (SSOT) about the player's state, stored at `User State Manager` and `State Manager`. In order to render, the managers must make use of the given a `Location ID` to fetch the latest state and information from the state managers. 
+Within this architecture, we have single source of truth (SSOT) about the player's state, stored at `User State Manager` and `State Manager`. Game Manager will track the current `Location ID` at all times. In order to render, the managers must make use of the given a `Location ID` to fetch the latest state and information from the state managers. 
 
 ❕ This also mean that other managers must be as stateless as possible to maintain the SSOT.
 
@@ -72,8 +72,8 @@ Due to the type of game that we are working on, most information are exclusive t
 
 | Information | Description |
 |-------------|-------------|
-| id | the id to indentify that location
-| name | the name of the location as shown in the Move Menu
+| id | the id to identify that location
+| name | the proper English name of the location e.g. 'Dining Hall'
 | assetKey | the asset key for the background image of the location
 | modes | the game modes that are available in the location
 | talkTopics | the dialogue id of topics that players can talk about in Talk menu of that location
