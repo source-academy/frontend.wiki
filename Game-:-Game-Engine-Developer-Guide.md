@@ -158,7 +158,14 @@ We dedicate a scene for chapter and checkpoint transition, 'CheckpointTransition
 
 Internally, we use this scene to fully load the next checkpoint, before finally loading the next scene. We cannot load these information at the start of GameManager as it can alter the sequencing of `preload()` and `create()` in the GameManager.
 
-The sequencing of chapters and checkpoints only need to be loaded once, hence we load it within the 'Entry' scene. The sequencing of chapters and checkpoints are stored at the backend.
+Specifically, the following information is processed:
+
+- Fetching of the checkpoint text file and default checkpoint text file
+- Parsing of the checkpoint text file and default checkpoint text file
+
+The output of the parser i.e. the checkpoint object, is passed to the next scene to be used.
+
+The sequencing of chapters and checkpoints only need to be loaded once, hence we load it within the 'Entry' scene. The sequencing of chapters and checkpoints are stored at the back end.
 
 ### User State and Game State Management
 
