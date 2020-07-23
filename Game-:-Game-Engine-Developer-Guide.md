@@ -18,6 +18,10 @@ All the development of the game engine follows **two** main constraints:
 - Story writers do not need, at all time, required to set up their own local Source Academy i.e. story writing experience must be doable without touching the game engine itself.
 - Exercise good software principles; primarily extensibility and maintainability. This is an open source project; hence all modifications should be done while keeping these in mind.
 
+#### Documentation of Other Scenes
+
+This developer guide focus primarily on the `src/features/game/scenes/gameManager/GameManager.ts`, which is the central scene that players interacts with the most. Other scenes will be discussed if it is relevant. 
+
 ---
 
 ## Story Processing Pipeline
@@ -39,6 +43,27 @@ The Parser will process the Txt file and output an object that is able to be pro
 
 ## Architecture Overview
 
+### Game Engine Architecture
+
+For simplicity, we will group managers that is not central to the game into _Other Managers_.
+From a bird eye view, the game engine can be seen to consist of the following notable entities:
+
+| Entity | Description |
+|--------|-------------|
+| Game Manager | Handle in game phase transition, location transition, and checkpoint transition
+| Global API | Expose game managers and individual managers' API for easy access
+| Action Manager | Handle action execution when it is triggered by player
+| User State Manager | Handle all states unrelated to checkpoint (e.g. players' collectibles)
+| State Manager | Handle all states related to the checkpoint (e.g. players' triggered interactions and actions)
+| Save Manager | Handle saving and loading of player progression
+| Other Managers | Individually specialised for their own purpose
+| Location | Encapsulate all available interactions at the location
+
+Below is a diagram on how these entities interact with one another.
+
+
+
+### Location Based Encapsulation
 
 ---
 
@@ -59,6 +84,8 @@ The Parser will process the Txt file and output an object that is able to be pro
 ---
 
 ## Workflows
+
+### Assets Loading
 
 ### Action Processing & Triggering
 
