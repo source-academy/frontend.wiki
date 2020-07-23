@@ -125,6 +125,10 @@ All these attributes essentially stores IDs, which we can obtain the actual obje
 
 ### Assets Loading
 
+Assets should only be loaded once, and be used throughout the game. In order to ensure this, we dedicate a separate scene, `Entry`, to load all common assets (e.g. UI assets). The scene 'Entry' is only displayed once to the player when they enter the game.
+
+NOTE: Usually, we load assets at `preload()` function. However, _Phaser_ behaviour execute `preload()` every time the scene is loaded. This leads us to have a separate scene that is only displayed once, hence only have its `preload()` executed once.
+
 ### Action Processing & Triggering
 
 We provide a diagram on how action is processed internally. Note that in actuality, `Other Managers` may also refer to `State Manager` if the action requires to mutate the game state.
