@@ -57,7 +57,7 @@ From a bird eye view, the game engine can be seen to consist of the following no
 | State Manager | Handle all states related to the checkpoint (e.g. players' triggered interactions and actions)
 | Save Manager | Handle saving and loading of player progression
 | Other Managers | Individually specialised for their own purpose
-| Location | Encapsulate all available interactions at the location
+| Location | Encapsulate all available interactions and necessary information at the location
 
 Below is a diagram on how these entities interact with one another.
 
