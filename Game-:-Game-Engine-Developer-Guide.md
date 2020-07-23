@@ -64,11 +64,25 @@ Within this architecture, we have single source of truth (SSOT) about the player
 
 ❕ This also mean that other managers must be as stateless as possible to maintain the SSOT.
 
+---
+## Checkpoint Information
+
 ### Checkpoint Object : _GameMap_
 
-### Location Based Encapsulation : _GameLocation_
+The processed form of the Txt file, which encapsulate the entire checkpoint information. GameMap stores all the informations exclusive to the checkpoint;
+i.e. image and sound assets, as well as mapping from an ID to its actual object (e.g. ItemId -> GameAction, ItemId -> Character).
 
-Due to the type of game that we are working on, most information are exclusive to a location. This leads to us to group information based on which location it is stored at, hence we place great importance to `Location ID`and it acts as a key in obtaining the necessary information. Precisely, the following information are stored within a location (`GameLocation`, at `src/features/game/location/GameMapTypes.ts`):
+The structure of GameMap is as follows:
+
+![GameMap](https://user-images.githubusercontent.com/50617144/88262102-26056700-ccfa-11ea-9c98-a63613027521.png)
+
+Instead of letting individual locations to carry the actual object, we separate the mapping and the assets and store it at the GameMap level. This is to allow for centralised storing and anticipate the (although unlikely) event that two locations share the same resource.
+
+### Actual Story of the Checkpoint: _GameLocation_
+
+GameLocation is the object that carries the actual story line within the checkpoint. Due to the type of game that we are working on, story and interactions are highly dependent on which _location_ it is triggered at. You would not want to trigger a conversation about cookies at Grand Master Hartin Menz's room, wouldn't you (Yes, you may want it; but let's just get the idea across)? That is to say, the interactions and story of a location is likely to be _exclusive_ to the location.
+
+This leads to us to group information based on which location it is stored at, hence we place great importance to `Location ID`and it acts as a key in obtaining the necessary information. Precisely, the following information are stored within a location:
 
 | Information | Description |
 |-------------|-------------|
@@ -80,6 +94,8 @@ Due to the type of game that we are working on, most information are exclusive t
 | objects | the object id of objects rendered in the location
 | boundingBoxes | the id of the bounding boxes (invisible rectangles) in that location
 | bgmKey | the asset key of background music being played in that location
+
+All these attributes essentially stores IDs, which we can obtain the actual object from GameMap's various mapping.
 
 ---
 
@@ -113,7 +129,7 @@ An interaction within the game can be loaded with an array of action IDs, in whi
 
 ### User Progress Loading and Saving
 
-### Chapter and Checkpoint Transition 
+### Chapter and Checkpoint Loading and Transition 
 
 ### User State and Game State Management
 
