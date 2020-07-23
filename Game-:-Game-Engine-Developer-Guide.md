@@ -1,1 +1,52 @@
-Game dev user guide (WIP)
+This is the developer guide for the Source Academy's Game Engine. You can use this to delve deeper to the engine inner workings, or use it for your own reference. If you want to contribute as story writers, please refer to the [Story Writer Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Storywriter-guide) and the [Txt Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide).
+
+Please familiarise with the Game Engine terms, found at the Txt Guide, [Entity](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide#entity-guide) section.
+Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally, and its documentation can be found [here](https://photonstorm.github.io/phaser3-docs/index.html).
+
+---
+## Important Notes to Know
+
+#### Source Code
+
+All the source code of the game engine can be found in `src/features/game` and `src/pages/academy/game`.
+
+#### Constraints
+
+All the development of the game engine follows **two** main constraints:
+
+- Story writers do not need, at all time, required to set up their own local Source Academy i.e. story writing experience must be doable without touching the game engine itself.
+- Exercise good software principles; primarily extensibility and maintainability. This is an open source project; hence all modifications should be done while keeping these in mind.
+
+---
+
+## Story Processing Pipeline
+
+Below is a diagram of how the Game Engine consumes a text file written by the story writers.
+
+[WIP, show a diagram game engine <- checkpoint object <- parser <- txt file <- story writer]
+
+This workflow allows story writer to only care about the [Txt Syntax](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide), and do not need to interact directly with the game engine. 
+
+The Parser will process the Txt file and output an object that is able to be processed by the game engine.
+
+---
+
+## Architecture
+
+---
+
+## Interactions of Components
+
+#### Interaction between Game Engine, Parser, and Story Simulator
+
+[WIP]
+
+#### Interaction between Game Engine and Source Academy Front-End
+
+[WIP]
+
+#### Interaction between Game Engine and Source Academy Back-End
+
+[WIP]
+
+---
