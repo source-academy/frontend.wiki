@@ -1,6 +1,6 @@
 ### Global Variables at SourceAcademyGame
 
-The game has two singletons that are considered global - `SourceAcademyGame` and `GameGlobalAPI`. These helps us references of the current phaser scene without having to painfully pass them down to small functions. Read up on Singleton pattern [here](https://en.wikipedia.org/wiki/Singleton_pattern).
+The game has two global [singletons](https://en.wikipedia.org/wiki/Singleton_pattern) - `SourceAcademyGame` and `GameGlobalAPI`
 
 ### SourceAcademyGame
 
