@@ -28,7 +28,7 @@ This developer guide focus primarily on the `src/features/game/scenes/gameManage
 
 Below is a diagram of how the Game Engine consumes a text file written by the story writers.
 
-[WIP, show a diagram game engine <- checkpoint object <- parser <- txt file <- story writer]
+[[https://user-images.githubusercontent.com/50617144/88255446-031f8680-cceb-11ea-8bf6-4ffff9b1418c.png]]
 
 This workflow allows story writer to only care about the [Txt Syntax](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide), and do not need to interact directly with the game engine. 
 
@@ -51,17 +51,12 @@ From a bird eye view, the game engine can be seen to consist of the following no
 | Entity | Description |
 |--------|-------------|
 | Game Manager | Handle in game phase transition, location transition, and checkpoint transition
-| Global API | Expose game managers and individual managers' API for easy access
-| Action Manager | Handle action execution when it is triggered by player
-| User State Manager | Handle all states unrelated to checkpoint (e.g. players' collectibles)
-| State Manager | Handle all states related to the checkpoint (e.g. players' triggered interactions and actions)
-| Save Manager | Handle saving and loading of player progression
 | Other Managers | Individually specialised for their own purpose
-| Location | Encapsulate all available interactions and necessary information at the location
+| Location ID | ID of the current location player is at
 
 Below is a diagram on how these entities interact with one another.
 
-
+[WIP]
 
 ### Location Based Encapsulation
 
@@ -88,6 +83,12 @@ Below is a diagram on how these entities interact with one another.
 ### Assets Loading
 
 ### Action Processing & Triggering
+
+We provide a diagram on how action is processed internally. Note that in actuality, 'Other Managers' may also refer to 'State Manager' if the action requires to mutate the game state.
+
+[[https://user-images.githubusercontent.com/50617144/88255550-3e21ba00-cceb-11ea-96d0-c3f9ba245927.png]]
+
+An interaction within the game can be loaded with an array of action IDs, in which will be passed to the Game Manager. The Game Manager will then pass the action IDs to Action Manager for the Action Manager to execute the actions associated with the IDs sequentially. In order to obtain the actual action associated with the ID, Action Manager must fetches the action associated with the ID from State Managers. 
 
 ### User Progress Loading and Saving
 
