@@ -1,6 +1,7 @@
 This is the developer guide for the Source Academy's Game Engine. You can use this to delve deeper to the engine inner workings, or use it for your own reference. If you want to contribute as story writers, please refer to the [Story Writer Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Storywriter-guide) and the [Txt Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide).
 
 Please familiarise with the Game Engine terms, found at the Txt Guide, [Entity](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide#entity-guide) section.
+
 Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally, and its documentation can be found [here](https://photonstorm.github.io/phaser3-docs/index.html).
 
 ---
@@ -8,7 +9,7 @@ Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally
 
 #### Source Code
 
-All the source code of the game engine can be found in `src/features/game` and `src/pages/academy/game`.
+All the source code of the game engine can be found in `src/features/game` and `src/pages/academy/game` of this repository.
 
 #### Constraints
 
@@ -29,9 +30,15 @@ This workflow allows story writer to only care about the [Txt Syntax](https://gi
 
 The Parser will process the Txt file and output an object that is able to be processed by the game engine.
 
+| Pros | Cons |
+|------|------|
+| - Obey the main constraint | - Need to create API for game engine's capabilities at parser |
+| - Separation of concern between game engine and story writing syntax | |
+
 ---
 
-## Architecture
+## Architecture Overview
+
 
 ---
 
@@ -50,3 +57,23 @@ The Parser will process the Txt file and output an object that is able to be pro
 [WIP]
 
 ---
+
+## Workflows
+
+### Action Processing & Triggering
+
+### User Progress Loading and Saving
+
+### Chapter and Checkpoint Transition 
+
+### User State and Game State Management
+
+### Game Phase Transition Management
+
+### Location Phase Sequencing
+
+### Global Variables at SourceAcademyGame
+
+---
+
+## Managers Details
