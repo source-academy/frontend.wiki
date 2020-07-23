@@ -184,6 +184,22 @@ NOTE: In implementation, State Manager stores the GameMap directly and mutate it
 
 ### Game Phase Transition Management
 
+We use Finite State Machine ([FSM](https://gamedevelopment.tutsplus.com/tutorials/finite-state-machines-theory-and-implementation--gamedev-11867)) model to manage the game phases.
+
+Phases here refers to:
+
+| Phase | In-game Description |
+|-------|---------------------|
+| Menu  | the phase when player can choose between modes, commonly `Talk`, `Explore`, or `Move` 
+| Explore | the phase when 'Explore' mode is active
+| Talk | the phase where 'Talk' mode is active
+| Move | the phase where 'Move' mode is active
+| EscapeMenu | escape screen, where player can changes their settings and return to main menu
+| AwardsMenu | award screen, where player can browse their awards
+| Sequence | other phase in game, includes bringing up notification and dialogue
+
+Internally, we keep a stack of phases to keep track the game phases. Similar to a normal stack, we can perform `pop()` and `push()`, with the additional operation of `swap()` which replace the top element of the stack with the new element.
+ 
 ### Location Phase Sequencing
 
 ### Global Variables at SourceAcademyGame
