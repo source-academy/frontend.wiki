@@ -4,26 +4,26 @@ Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally
 
 > This developer guide assumes basic familiarity with Phaser 3 structure (primarily on what is `Phaser.Scene` and `Phaser.Game`)
 ---
-## Important Notes to Know
+# Important Notes to Know
 
-#### Source Code
+### Source Code
 
 All the source code of the game engine can be found in `src/features/game` and `src/pages/academy/game` of this repository.
 
-#### Constraints
+### Constraints
 
 All the development of the game engine follows **two** main constraints:
 
 - Story writers do not need, at all time, required to set up their own local Source Academy i.e. story writing experience must be doable without touching the game engine itself.
 - Exercise good software principles; primarily extensibility and maintainability. This is an open source project; hence all modifications should be done while keeping these in mind.
 
-#### Word of Caution
+### Word of Caution
 
 This is a game engine, not an application. While we try our best to make it as modular as possible, there is bound to be high coupling within the game engine.
 
 ---
 
-## Story Processing Pipeline
+# Story Processing Pipeline
 
 Below is a diagram of how the Game Engine consumes a text file written by the story writers.
 
@@ -40,23 +40,23 @@ The Parser will process the Txt file and output an object that is able to be pro
 
 ---
 
-## Interactions of Components
+# Interactions of Components
 
-#### Interaction between Game Engine, Parser, and Story Simulator
-
-[WIP]
-
-#### Interaction between Game Engine and Source Academy Front-End
+### Interaction between Game Engine, Parser, and Story Simulator
 
 [WIP]
 
-#### Interaction between Game Engine and Source Academy Back-End
+### Interaction between Game Engine and Source Academy Front-End
+
+[WIP]
+
+### Interaction between Game Engine and Source Academy Back-End
 
 [WIP]
 
 ---
 
-## Features
+# Features
 
 ### Actions
 Actions is one of the main method that the game progresses (others being completing a mission or getting an achievement). Commonly, actions are triggered when user:
@@ -209,11 +209,17 @@ Game Objectives are not shown in-game. Rather, it should be implied by the story
 ### Pop Up
 ![image](https://user-images.githubusercontent.com/50617144/88523508-a5f93d00-d02a-11ea-9b95-e69655ee05de.png)
 
+A pop up that display an image for a duration to the user. Pop ups are able to be shown on the left/middle/right of the screen, and able to be shown in small/medium/large size. At a position (e.g. left screen), only one pop up can be shown at any one time i.e. the previous pop up at the position will be destroyed. This is to prevent multiple pop ups laying on top of one another. Story writers can use this to briefly display an object found by the player, highlighting an object, etc.
+
 ### Notification
 ![image](https://user-images.githubusercontent.com/50617144/88507211-7d634a00-d00e-11ea-9e08-aac207007a87.png)
+
+A notification that display the location name when users navigate to the location. Notification only appears if there is an update to the location since the last time users visited it e.g. new dialogue, new objects, or new characters. This is to allow users to recognise that they have made progression in the story.
+
+Notification make use similar functionality to Dialogue, in that it uses the same dialogue box as its UI component.
 ---
 
-## Scenes
+# Scenes
 
 ### Awards Hall
 ![image](https://user-images.githubusercontent.com/50617144/88511412-56f5dc80-d017-11ea-89a1-305148745c13.png)
@@ -240,7 +246,7 @@ Game Objectives are not shown in-game. Rather, it should be implied by the story
 ![image](https://user-images.githubusercontent.com/50617144/88506726-2b6df480-d00d-11ea-98a9-fb288e949cef.png)
 ---
 
-## Workflows
+# Workflows
 
 ### SSOT for States
 
