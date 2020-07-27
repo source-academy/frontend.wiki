@@ -4,11 +4,11 @@ startingLoc: normal
 objectives
     talk
 
-startActions
+gameStartActions
     show_dialogue*(unwelcome) if !userstate.assessments.301
     show_dialogue(welcome) if userstate.assessments.301
 
-endActions
+checkpointCompleteActions
     show_dialogue(done)
 
 locations
