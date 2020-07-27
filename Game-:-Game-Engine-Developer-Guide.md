@@ -18,10 +18,6 @@ All the development of the game engine follows **two** main constraints:
 - Story writers do not need, at all time, required to set up their own local Source Academy i.e. story writing experience must be doable without touching the game engine itself.
 - Exercise good software principles; primarily extensibility and maintainability. This is an open source project; hence all modifications should be done while keeping these in mind.
 
-#### Documentation of Other Scenes
-
-This developer guide focus primarily on the `src/features/game/scenes/gameManager/GameManager.ts`, which is the central scene that players interacts with the most. Other scenes will be discussed if it is relevant.
-
 #### Word of Caution
 
 This is a game engine, not an application. While we try our best to make it as modular as possible, there is bound to be high coupling within the game engine.
