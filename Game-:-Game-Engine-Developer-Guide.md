@@ -207,6 +207,7 @@ Internally, we check for objective completion at every phase transition. This is
 Game Objectives are not shown in-game. Rather, it should be implied by the story telling.
 
 ### Pop Up
+![image](https://user-images.githubusercontent.com/50617144/88523508-a5f93d00-d02a-11ea-9b95-e69655ee05de.png)
 
 ### Notification
 ![image](https://user-images.githubusercontent.com/50617144/88507211-7d634a00-d00e-11ea-9e08-aac207007a87.png)
