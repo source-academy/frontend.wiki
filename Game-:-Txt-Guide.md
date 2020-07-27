@@ -5,7 +5,7 @@ Table of Contents
 - [Getting Started](#getting-started)
 - [What's in a Checkpoint?](#whats-in-a-checkpoint)
 - [Key Concepts](#key-concepts)
-- [Txt Naming Convention](#txt-naming-convention)
+- [Default checkpoint](#default-checkpoint)
 - [Txt Format Guide](#txt-format-guide)
 - [Main .txt](#main-txt)
 - [Location Guide](#location-guide)
