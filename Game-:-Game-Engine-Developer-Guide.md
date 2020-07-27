@@ -108,10 +108,28 @@ Escape menu is managed by _Escape Manager_, and its transition is managed by _Ph
 
 ### Characters
 
+[WIP]
+
 ### Chapter and Checkpoint
+![ChapterAndCheckpoint](https://user-images.githubusercontent.com/50617144/88535694-fbd6e080-d03c-11ea-9dac-13e55284e1fb.png)
+
+A story is encapsulated within a checkpoint. A series of checkpoints makes up a chapter. A series of chapter is the entire story line. Internally, we mostly only use the term checkpoint; as that is what we are dealing most of the time. 
+
+The difference between chapter and checkpoint is only significant at `Chapter Select` scene; where chapter refers to the **first** checkpoint of the chapter. 
+
+In order to progress to the next checkpoint, the following must be fulfilled:
+1. All objectives of previous checkpoint is completed
+
+In order to progress to the next chapter, the following must be fulfilled:
+1. Previous chapter is completed
+2. Chapter has been published
+
+Due to the sequential unlocking of chapter, it is only necessary to store the last chapter completed to know the users' progress.
 
 ### Dialogue
 ![image](https://user-images.githubusercontent.com/50617144/88507301-b996aa80-d00e-11ea-9706-79478b8dc0cd.png)
+
+[WIP]
 
 ### Game Map and Game Location
 
