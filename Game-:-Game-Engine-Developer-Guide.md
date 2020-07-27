@@ -62,28 +62,40 @@ The Parser will process the Txt file and output an object that is able to be pro
 ### Actions
 
 ### Awards Menu
+![image](https://user-images.githubusercontent.com/50617144/88507429-fa8ebf00-d00e-11ea-9937-bac91f35e7dc.png)
 
 ### Escape Menu
+![image](https://user-images.githubusercontent.com/50617144/88507467-0ed2bc00-d00f-11ea-9340-a56012fa13fc.png)
 
 ### Characters
 
 ### Chapter and Checkpoint
 
 ### Dialogue
+![image](https://user-images.githubusercontent.com/50617144/88507301-b996aa80-d00e-11ea-9706-79478b8dc0cd.png)
 
 ### Map and Location
 
 ### Modes
 #### Explore
+![image](https://user-images.githubusercontent.com/50617144/88507162-60c71200-d00e-11ea-97b9-d979f4ccc1be.png)
+
 #### Menu
+![image](https://user-images.githubusercontent.com/50617144/88507106-3d9c6280-d00e-11ea-85fa-74a4ef18cdd2.png)
+
 #### Move
+![image](https://user-images.githubusercontent.com/50617144/88507124-4ab95180-d00e-11ea-94ae-f9012df0cb1d.png)
 #### Sequence
+
 #### Talk
+![image](https://user-images.githubusercontent.com/50617144/88507273-a4218080-d00e-11ea-8ee9-c466085e5e1d.png)
 
 ### Objectives
 
 ### Pop Up
 
+### Notification
+![image](https://user-images.githubusercontent.com/50617144/88507211-7d634a00-d00e-11ea-9e08-aac207007a87.png)
 ---
 
 ## Scenes
@@ -107,6 +119,7 @@ The Parser will process the Txt file and output an object that is able to be pro
 ![image](https://user-images.githubusercontent.com/50617144/88506649-f3ff4800-d00c-11ea-9646-43e05ff54631.png)
 
 ### Room Preview
+![image](https://user-images.githubusercontent.com/50617144/88507515-2d38b780-d00f-11ea-8151-22e8b499c560.png)
 
 ### Settings
 ![image](https://user-images.githubusercontent.com/50617144/88506726-2b6df480-d00d-11ea-98a9-fb288e949cef.png)
