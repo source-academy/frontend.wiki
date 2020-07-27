@@ -244,6 +244,8 @@ Notification make use similar functionality to Dialogue, in that it uses the sam
 
 # Scenes
 
+This section details the various scene that is present in the game. Scene here refers to `Phaser.Scene`, and stored exclusively under the `src/features/game/scenes/`.
+
 ### Awards Hall
 ![image](https://user-images.githubusercontent.com/50617144/88511412-56f5dc80-d017-11ea-89a1-305148745c13.png)
 
