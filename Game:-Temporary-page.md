@@ -155,10 +155,13 @@ The txt file can be highlighted by using the following extension [Source Academy
 - URLs - Anything beginning with a slash
 - Numbers - All digits
 
-### Awards Manager
-- Renders the Awards Menu, which displays assets corresponding to user's collectibles and achievements.
+## Managers
 
-### Background Manager
+Awards Manager
+- Renders the Awards Menu which displays assets corresponding to user's collectibles and achievements.
+- Implements Game UI as AwardMenu is one of the possible game phases.
+
+Background Manager
 - Renders the background image for every location
 - Performs action(s): change_location
 
@@ -171,18 +174,22 @@ Character Manager
 - Pulls state from State Manager and listens for state changes related to characters in current location.
 
 Dialogue Manager
-- Renders dialogues as specified by Dialogue Objects retrieves from State Manager
+- Renders dialogues as specified by Dialogue Objects retrieved from State Manager
 - Renders dialogues in Talk mode or when ShowDialogue action is called.
 - Performs action(s): show_dialogue
 
 Escape Manager
-- Renders the Escape Menu, which provides options for Settings and going back to Main Menu.
+- Renders the Escape Menu, which provides options for changing user settings and going back to Main Menu.
+- Implements Game UI as EscapeMenu is one of the possible game phases.
 
 Input Manager
 - Registers all keyboard and mouse event listeners, so that they can be deleted at the end of every scene. 
 
 Layer Manager
-- Places Arranges all layers in order
+- Creates all layers in order specified by `defaultLayerSequence`.
+- Manages addition of objects into specific layers.
+- Manages visibility and effects for an entire layer.
+- Performs action(s): show_object_layer
 
 Object Manager
 - Creates, renders, and manages character sprites within every location.
@@ -191,9 +198,10 @@ Object Manager
 
 Phase Manager
 - Performs state transitions by activating and deactivating modes
-- Keeps track of previous active states using a phase stack.
+- Keeps track of history of previous active states using a stack.
 
 Pop Up Manager
+- Renders popups for a specified amount of time
 - Performs actions(s): add_popup
 
 Save Manager
@@ -202,14 +210,15 @@ Save Manager
 - Saves settings to backend
 
 Sound Manager
-- Plays and pauses sounds throughout the game
+- Plays and pauses plays background music throughout the game with the volume specified in user settings
+- Plays sound effects with volume specified in user settings
 
 State Manager
-- Manages user progression throughout the game by keeping track of the game checkpoint which contain game map as well as objectives
-- Keeps track of variables such as list of triggered interactions and actions
+- Manages user progression throughout the game by keeping track  of set of triggered interactions, set of triggered state-change actions, and completed objectives
+- Also manages the game map which contains dynamic information about the objects, characters and other entities in each location.
 - Performs actions: add_item, remove_item, add_mode, remove_mode, complete_objective
 
 User State Manager
-- Manages states exclusive to the user, but not related to his progression in one particular checkpoint
+- Manages states related to the user, available regardless of which checkpoint he is at.
 - Stores achievements, collectibles, and assessments completed by the user.
 - Performs action(s): obtain_collectible
