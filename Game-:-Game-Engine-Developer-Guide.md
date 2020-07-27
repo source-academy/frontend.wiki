@@ -142,7 +142,7 @@ The structure of Game Map is as follows:
 
 ![GameMap](https://user-images.githubusercontent.com/50617144/88262102-26056700-ccfa-11ea-9c98-a63613027521.png)
 
-Instead of letting individual locations to carry the actual object, we separate the mapping and the assets and store it at the Game Map level. This is to allow for centralised storing and anticipate the (although unlikely) event that two locations share the same resource.
+Instead of letting individual locations to carry the actual object, we separate the mapping and the assets and store it at the Game Map level. This allows for centralised storing and anticipate the (although unlikely) event that two locations share the same resource. This also allows for resources to be easily moved to another location, or to exist but remain hidden (ie present in the Game Map, but its ID is not present in the location).
 
 #### Game Location
 
