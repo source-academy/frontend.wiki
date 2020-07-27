@@ -60,12 +60,47 @@ The Parser will process the Txt file and output an object that is able to be pro
 ## Features
 
 ### Actions
+Actions is one of the main method that the game progresses (others being completing a mission or getting an achievement). Commonly, actions are triggered when user:
+- Interact with an object in Explore mode
+- Converse with a character at a location
+
+That is, the actions are loaded into user interactions. Actions are powerful; they are able to mutate the state of the game (adding/deleting/mutating game state) through many ways e.g. adding a new talk topics, unlocking a new locations, etc.
+
+Actions are managed by _Action Manager_.
+
+##### Action Processing & Triggering
+
+We provide a diagram on how action is processed internally. Note that in actuality, `Other Managers` may also refer to `State Manager` if the action requires to mutate the game state.
+
+[[https://user-images.githubusercontent.com/50617144/88255550-3e21ba00-cceb-11ea-96d0-c3f9ba245927.png]]
+
+An interaction within the game can be loaded with an array of action IDs, in which will be passed to the Game Manager. The Game Manager will then pass the action IDs to Action Manager for the Action Manager to execute the actions associated with the IDs sequentially. In order to obtain the actual action associated with the ID, Action Manager must fetches the action associated with the ID from State Managers. 
+
+### Awards
+
+Awards refer to both _Collectibles_ and _Achievements_. 
+
+| Awards Type | Description |
+|-------------|-------------|
+| Collectibles | Objects collected by users in-game; found as user progresses the game story. 
+| Achievements | Source Academy achievement, commonly from outside the game; e.g. given when user complete a mission
+
+Some awards are tied to an asset and rewards student with its _asset key_, which can be used within the _Room Preview_ scene. 
+If used, the asset tied to the asset can be used by the user. The associated _asset key_ can be obtained by hovering over the award at `Awards Hall` scene, or at the Awards Menu (under the preview of the asset).
+
+Mapping between an award and the asset is stored at S3, under the name of `awardsMapping.txt`.
 
 ### Awards Menu
 ![image](https://user-images.githubusercontent.com/50617144/88507429-fa8ebf00-d00e-11ea-9937-bac91f35e7dc.png)
 
+Awards menu is an in-game menu that can be triggered by user to browse through their awards.
+Awards menu is managed by _Awards Manager_, and its transition is managed by _Phase Manager_.
+
 ### Escape Menu
 ![image](https://user-images.githubusercontent.com/50617144/88507467-0ed2bc00-d00f-11ea-9340-a56012fa13fc.png)
+
+Escape menu is an in-game menu that can be triggered by user to navigate to Main Menu, Continue, or apply a new setting to the game.
+Escape menu is managed by _Escape Manager_, and its transition is managed by _Phase Manager_.
 
 ### Characters
 
