@@ -1,7 +1,5 @@
 This is the developer guide for the Source Academy's Game Engine. You can use this to delve deeper to the engine inner workings, or use it for your own reference. If you want to contribute as story writers, please refer to the [Story Writer Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Storywriter-guide) and the [Txt Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide).
 
-Please familiarise with the Game Engine terms, found at the Txt Guide, [Entity](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide#entity-guide) section.
-
 Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally, and its documentation can be found [here](https://photonstorm.github.io/phaser3-docs/index.html).
 
 ---
