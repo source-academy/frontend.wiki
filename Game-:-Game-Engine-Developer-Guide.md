@@ -198,7 +198,13 @@ Users can choose `Talk Topics`, which is dialogue topics available for users to 
 
 All interacted talk topics are tracked by _State Manager_.
  
-### Objectives
+### Game Objectives
+
+Game Objectives are stored under `Game Map`, in the form of an Game Objective object. In order to progress from one checkpoint to the next, user must complete all objective allocated to the checkpoint. Objectives, and its completion, are defined by the story writers.
+
+Internally, we check for objective completion at every phase transition. This is done by defining the `interrupt callback` at _Phase Manager_. Additionally, it requires that the active mode to be `Menu` mode. This is to prevent checkpoint transition while the user are in other modes (e.g. in the middle of a dialogue).
+
+Game Objectives are not shown in-game. Rather, it should be implied by the story telling.
 
 ### Pop Up
 
