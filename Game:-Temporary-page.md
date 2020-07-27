@@ -18,7 +18,6 @@
 - Performs action(s): change_location
 
 
-
 ### Bounding Box Manager
 - Creates, renders, and manages bounding box sprites within every location.
 - Pulls state from State Manager and listens for state changes related to bounding boxes in current location.
@@ -29,15 +28,15 @@
 
 |Variables | Description |
 |:--|:--|
-`characterSpriteMap` | A map which mapping between character ID and sprites of Characters that are present on screen right now. We index by character ID so that when updates need to be called on certain characters, we can easily rerender/remove this character |
+`characterSpriteMap` | A map which mapping between character ID and sprites of Characters that are present on screen right now. Indexed by character ID so that when updates need to be called on certain characters, we can easily rerender/remove this character |
 
 | Game Loop Methods | Description |
 |:--|:--|
-| `renderCharacterLayerContainer` | Called by GameManager when rendering location to render the entire Character Layer. It renders each character based on specification, | 
+| `renderCharacterLayerContainer` | Called by GameManager when rendering location to render the entire Character Layer. It obtains all characters present in a location and renders each character based on Character specification | 
 
 | Helper Methods | Description |
 |:--|:--|
-| `createCharacterSprite` | Render 1 character by its character id, together with default expression and position of the character. It can also render the same character, with a different expression (based on the different asset keys stored in `Character` data type) and different position (based on `Character` constants) |
+| `createCharacterSprite` | Render 1 character by its character id, together with default expression and position of the character. It can also render characters, with a different expression (based on the different asset keys stored in `Character` data type) and different position (based on `Character` constants) |
 
 **State Observer methods implemented**: `handleAdd`, `handleDelete`, `handleMutate`
 
