@@ -57,6 +57,56 @@ The Parser will process the Txt file and output an object that is able to be pro
 
 ---
 
+## Features
+
+### Actions
+
+### Awards Menu
+
+### Escape Menu
+
+### Characters
+
+### Chapter and Checkpoint
+
+### Dialogue
+
+### Map and Location
+
+### Modes
+#### Explore
+#### Menu
+#### Move
+#### Sequence
+#### Talk
+
+### Objectives
+
+### Pop Up
+
+---
+
+## Scenes
+
+### Awards Hall
+
+### Bindings
+
+### Chapter Select
+
+### Checkpoint Transition
+
+### Entry
+
+### Game Manager
+
+### Main Menu
+
+### Room Preview
+
+### Settings
+
+---
 ## Architecture Overview
 
 ### Game Engine Architecture
@@ -204,3 +254,24 @@ Internally, we keep a stack of phases to keep track the game phases. Similar to 
 ---
 
 ## Managers Details
+
+### Awards Manager
+### Background Manager
+### Bounding Box Manager
+### Character Manager
+### Dialogue Manager
+### Escape Manager
+### Input Manager
+### Layer Manager
+### Objective Manager
+### Object Manager
+### Phase Manager
+### Pop Up Manager
+### Save Manager
+### Sound Manager
+### State Manager
+### User State Manager
+
+---
+
+## Parser
