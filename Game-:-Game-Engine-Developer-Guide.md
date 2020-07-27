@@ -2,6 +2,7 @@ This is the developer guide for the Source Academy's Game Engine. You can use th
 
 Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally, and its documentation can be found [here](https://photonstorm.github.io/phaser3-docs/index.html).
 
+> This developer guide assumes basic familiarity with Phaser 3 structure (primarily on what is `Phaser.Scene` and `Phaser.Game`)
 ---
 ## Important Notes to Know
 
@@ -62,7 +63,7 @@ Actions is one of the main method that the game progresses (others being complet
 - Interact with an object in Explore mode
 - Converse with a character at a location
 
-That is, the actions are loaded into user interactions. Actions are powerful; they are able to mutate the state of the game (adding/deleting/mutating game state) through many ways e.g. adding a new talk topics, unlocking a new locations, etc.
+That is, the actions are loaded into user interactions. Actions are powerful; they are able to mutate the state of the game (adding/deleting/mutating game state) through many ways e.g. adding a new talk topics, unlocking a new locations, etc. An interaction can be loaded with an array of action IDs, which will be executed sequentially.
 
 Actions are managed by _Action Manager_.
 
@@ -123,7 +124,17 @@ Instead of letting individual locations to carry the actual object, we separate 
 
 #### Game Location
 
-Game Location is the object that carries the actual story line within the checkpoint. Due to the type of game that we are working on, story and interactions are highly dependent on which _location_ it is triggered at. You would not want to trigger a conversation about cookies at Grand Master Hartin Menz's room, wouldn't you? (Yes, you may want it; but let's just get the idea across) That is to say, the interactions and story of a location is likely to be _exclusive_ to the location.
+![image](https://user-images.githubusercontent.com/50617144/88513260-8b1ecc80-d01a-11ea-9501-4b0e48a241d9.png)
+
+In-game, Game Location refers to places that users can navigate to. Internally, it refers to a broader meaning.
+
+In-game, upon moving into a location, the followings are triggered by _Game Manager_:
+1. Play BGM Music tied to the location, if any
+2. Render all required assets (background, objects, bounding boxes, character)
+3. Execute start actions, if required
+4. Bring up notification, if required
+
+Internally, Game Location is the object that carries the actual story line within the checkpoint. Due to the type of game that we are working on, story and interactions are highly dependent on which _location_ it is triggered at. You would not want to trigger a conversation about cookies at Grand Master Hartin Menz's room, wouldn't you? (Yes, you may want it; but let's just get the idea across) That is to say, the interactions and story of a location is likely to be _exclusive_ to the location.
 
 This leads to us to group information based on which location it is stored at, hence we place great importance to `Location ID`and it acts as a key in obtaining the necessary information. Precisely, the following information are stored within a location:
 
@@ -141,14 +152,36 @@ This leads to us to group information based on which location it is stored at, h
 All these attributes essentially stores IDs, which we can obtain the actual object from Game Map's various mapping.
 
 ### Modes
+
+Various modes that users can engage with within the game. Modes encapsulate ways user plays the game. 
+
+❗ For consistency, this should be the only way game engine developers add a new type of game play into the game instead of adding a separate, hidden game play. If you truly wish to add another game play another way, think hard and justify it carefully before adding it.
+
+❕ This is where extensibility of the game comes from.
+
+> Due to UI restriction, a location should hold at most 4 modes at any one time. Else, the UI will get cluttered.
+
 #### Explore
 ![image](https://user-images.githubusercontent.com/50617144/88507162-60c71200-d00e-11ea-97b9-d979f4ccc1be.png)
+
+Here, users can interact with object placed on the location. Interactions may trigger an action, depending on whether the object is loaded with one or not. Game cursor is set to a custom cursor during this mode. Upon hovering the cursor on interactive object, the cursor will change to alert the player of the interaction. Cursor will change based on whether the interaction has been triggered previously or not.
+
+Explore mode make use of `Activatables`, which can refer to either Objects (managed by _Object Manager_) or bounding boxes (managed by _Bounding Box Manager) and load them with required functionalities. The functionalities include the cursor change on hover/out, as well triggering the action related to the action ID assigned to the object.
+
+Upon exiting the mode, Explore mode disables these functionalities and reset the cursor back to normal. This is because interaction with objects are limited to the Explore Mode, and should not be triggered when user are in other modes.
 
 #### Menu
 ![image](https://user-images.githubusercontent.com/50617144/88507106-3d9c6280-d00e-11ea-85fa-74a4ef18cdd2.png)
 
+Users are able to choose from selection of modes available to the location. The possible modes are fetched from _State Manager_. Interaction with any of the mode button will essentially trigger a phase transition to the new mode.
+
 #### Move
 ![image](https://user-images.githubusercontent.com/50617144/88507124-4ab95180-d00e-11ea-94ae-f9012df0cb1d.png)
+
+Users are able to choose to navigate to other locations by selecting the options given. The possible navigation are fetched from _State Manager_ and used for preview. Upon hovering of any of the location button, this mode automatically sets a preview of the location on the left side. 
+
+This mode shows the location `name` instead of its `id`.
+
 #### Sequence
 
 #### Talk
