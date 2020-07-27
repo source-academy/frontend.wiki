@@ -93,7 +93,8 @@ Mapping between an award and the asset is stored at S3, under the name of `award
 ### Awards Menu
 ![image](https://user-images.githubusercontent.com/50617144/88507429-fa8ebf00-d00e-11ea-9937-bac91f35e7dc.png)
 
-Awards menu is an in-game menu that can be triggered by user to browse through their awards.
+Awards menu is an in-game menu that can be triggered by user to browse through their awards. Awards menu provides a preview of the award (the title of award, the preview of the asset, the asset key, as well as the awards description.
+
 Awards menu is managed by _Awards Manager_, and its transition is managed by _Phase Manager_.
 
 ### Escape Menu
@@ -109,7 +110,37 @@ Escape menu is managed by _Escape Manager_, and its transition is managed by _Ph
 ### Dialogue
 ![image](https://user-images.githubusercontent.com/50617144/88507301-b996aa80-d00e-11ea-9706-79478b8dc0cd.png)
 
-### Map and Location
+### Game Map and Game Location
+
+#### Game Map
+
+Encapsulate the entire checkpoint information. Game Map stores all the informations exclusive to the checkpoint;
+i.e. image and sound assets, as well as mapping from an ID to its actual object (e.g. Item Id -> Game Action, Item Id -> Character).
+
+The structure of Game Map is as follows:
+
+![GameMap](https://user-images.githubusercontent.com/50617144/88262102-26056700-ccfa-11ea-9c98-a63613027521.png)
+
+Instead of letting individual locations to carry the actual object, we separate the mapping and the assets and store it at the Game Map level. This is to allow for centralised storing and anticipate the (although unlikely) event that two locations share the same resource.
+
+#### Game Location
+
+Game Location is the object that carries the actual story line within the checkpoint. Due to the type of game that we are working on, story and interactions are highly dependent on which _location_ it is triggered at. You would not want to trigger a conversation about cookies at Grand Master Hartin Menz's room, wouldn't you? (Yes, you may want it; but let's just get the idea across) That is to say, the interactions and story of a location is likely to be _exclusive_ to the location.
+
+This leads to us to group information based on which location it is stored at, hence we place great importance to `Location ID`and it acts as a key in obtaining the necessary information. Precisely, the following information are stored within a location:
+
+| Information | Description |
+|-------------|-------------|
+| id | the id to identify that location
+| name | the proper English name of the location e.g. 'Dining Hall'
+| asset key | the asset key for the background image of the location
+| modes | the game modes that are available in the location
+| talk topics | the dialogue id of topics that players can talk about in Talk menu of that location
+| objects | the object id of objects rendered in the location
+| bounding boxes | the id of the bounding boxes (invisible rectangles) in that location
+| BGM key | the asset key of background music being played in that location
+
+All these attributes essentially stores IDs, which we can obtain the actual object from Game Map's various mapping.
 
 ### Modes
 #### Explore
@@ -185,39 +216,6 @@ Within this architecture, we have single source of truth (SSOT) about the player
 ❕ This also mean that other managers must be as stateless as possible to maintain the SSOT.
 
 ---
-## Checkpoint Information
-
-### Checkpoint Object : _GameMap_
-
-The processed form of the Txt file, which encapsulate the entire checkpoint information. GameMap stores all the informations exclusive to the checkpoint;
-i.e. image and sound assets, as well as mapping from an ID to its actual object (e.g. ItemId -> GameAction, ItemId -> Character).
-
-The structure of GameMap is as follows:
-
-![GameMap](https://user-images.githubusercontent.com/50617144/88262102-26056700-ccfa-11ea-9c98-a63613027521.png)
-
-Instead of letting individual locations to carry the actual object, we separate the mapping and the assets and store it at the GameMap level. This is to allow for centralised storing and anticipate the (although unlikely) event that two locations share the same resource.
-
-### Actual Story of the Checkpoint: _GameLocation_
-
-GameLocation is the object that carries the actual story line within the checkpoint. Due to the type of game that we are working on, story and interactions are highly dependent on which _location_ it is triggered at. You would not want to trigger a conversation about cookies at Grand Master Hartin Menz's room, wouldn't you (Yes, you may want it; but let's just get the idea across)? That is to say, the interactions and story of a location is likely to be _exclusive_ to the location.
-
-This leads to us to group information based on which location it is stored at, hence we place great importance to `Location ID`and it acts as a key in obtaining the necessary information. Precisely, the following information are stored within a location:
-
-| Information | Description |
-|-------------|-------------|
-| id | the id to identify that location
-| name | the proper English name of the location e.g. 'Dining Hall'
-| assetKey | the asset key for the background image of the location
-| modes | the game modes that are available in the location
-| talkTopics | the dialogue id of topics that players can talk about in Talk menu of that location
-| objects | the object id of objects rendered in the location
-| boundingBoxes | the id of the bounding boxes (invisible rectangles) in that location
-| bgmKey | the asset key of background music being played in that location
-
-All these attributes essentially stores IDs, which we can obtain the actual object from GameMap's various mapping.
-
----
 
 ## Workflows
 
@@ -226,14 +224,6 @@ All these attributes essentially stores IDs, which we can obtain the actual obje
 Assets should only be loaded once, and be used throughout the game. In order to ensure this, we dedicate a separate scene, `Entry`, to load all common assets (e.g. UI assets). The scene 'Entry' is only displayed once to the player when they enter the game.
 
 NOTE: Usually, we load assets at `preload()` function. However, _Phaser_ behaviour execute `preload()` every time the scene is loaded. This leads us to have a separate scene that is only displayed once, hence only have its `preload()` executed once.
-
-### Action Processing & Triggering
-
-We provide a diagram on how action is processed internally. Note that in actuality, `Other Managers` may also refer to `State Manager` if the action requires to mutate the game state.
-
-[[https://user-images.githubusercontent.com/50617144/88255550-3e21ba00-cceb-11ea-96d0-c3f9ba245927.png]]
-
-An interaction within the game can be loaded with an array of action IDs, in which will be passed to the Game Manager. The Game Manager will then pass the action IDs to Action Manager for the Action Manager to execute the actions associated with the IDs sequentially. In order to obtain the actual action associated with the ID, Action Manager must fetches the action associated with the ID from State Managers. 
 
 ### User Progress Loading and Saving
 
