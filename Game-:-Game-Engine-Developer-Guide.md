@@ -153,7 +153,7 @@ All these attributes essentially stores IDs, which we can obtain the actual obje
 
 ### Modes
 
-Various modes that users can engage with within the game. Modes encapsulate ways user plays the game. 
+Various modes that users can engage with within the game. Modes encapsulate ways user plays the game. Within the game engine, **only one mode is able to be active at any one time**.
 
 ❗ For consistency, this should be the only way game engine developers add a new type of game play into the game instead of adding a separate, hidden game play. If you truly wish to add another game play another way, think hard and justify it carefully before adding it.
 
@@ -178,11 +178,18 @@ Users are able to choose from selection of modes available to the location. The 
 #### Move
 ![image](https://user-images.githubusercontent.com/50617144/88507124-4ab95180-d00e-11ea-94ae-f9012df0cb1d.png)
 
-Users are able to choose to navigate to other locations by selecting the options given. The possible navigation are fetched from _State Manager_ and used for preview. Upon hovering of any of the location button, this mode automatically sets a preview of the location on the left side. 
+Users are able to choose to navigate to other locations by selecting the options given. The possible navigation are fetched from _State Manager_ and used for preview. Upon hovering of any of the location button, this mode automatically sets a preview of the location on the left side. This mode shows the location `name` instead of its `id`. 
 
-This mode shows the location `name` instead of its `id`.
+The preview make use of a `Phaser` mask to crop the image to fit the preview frame. In `Phaser`, masks within a container do not stack, rather they **overwrite** one another. As our _Layer Manager_ is container based, we cannot add the masks into the scene by using the _Layer Manager_. Due to this, we separately manage the tweening of the mask.
 
 #### Sequence
+
+This is a mode where dialogue and notification operates in, and transitioned to automatically whenever a dialogue or notification is triggered. This mode is meant to cater to modes that requires it for other modes to be inactive (e.g. Dialogue should not be triggered while Move mode is active).
+
+This mode essentially leverage the fact that there is only one mode that can be active at any one time; hence making it into a separate mode will allow 
+_Phase Manager_ to ensure that while `Sequence` mode is active, no other modes is active.
+
+Phase management will be explained further in _Phase Manager_.
 
 #### Talk
 ![image](https://user-images.githubusercontent.com/50617144/88507273-a4218080-d00e-11ea-8ee9-c466085e5e1d.png)
