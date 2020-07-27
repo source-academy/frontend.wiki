@@ -75,6 +75,10 @@ We provide a diagram on how action is processed internally. Note that in actuali
 
 An interaction within the game can be loaded with an array of action IDs, in which will be passed to the Game Manager. The Game Manager will then pass the action IDs to Action Manager for the Action Manager to execute the actions associated with the IDs sequentially. In order to obtain the actual action associated with the ID, Action Manager must fetches the action associated with the ID from State Managers. 
 
+### Autosave
+
+Game progression is saved automatically whenever an action is executed.
+
 ### Awards
 
 Awards refer to both _Collectibles_ and _Achievements_. 
@@ -217,6 +221,7 @@ A pop up that display an image for a duration to the user. Pop ups are able to b
 A notification that display the location name when users navigate to the location. Notification only appears if there is an update to the location since the last time users visited it e.g. new dialogue, new objects, or new characters. This is to allow users to recognise that they have made progression in the story.
 
 Notification make use similar functionality to Dialogue, in that it uses the same dialogue box as its UI component.
+
 ---
 
 # Scenes
