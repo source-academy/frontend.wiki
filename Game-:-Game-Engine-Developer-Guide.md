@@ -170,6 +170,8 @@ Explore mode make use of `Activatables`, which can refer to either Objects (mana
 
 Upon exiting the mode, Explore mode disables these functionalities and reset the cursor back to normal. This is because interaction with objects are limited to the Explore Mode, and should not be triggered when user are in other modes.
 
+All interacted objects are kept track by _StateManager_.
+
 #### Menu
 ![image](https://user-images.githubusercontent.com/50617144/88507106-3d9c6280-d00e-11ea-85fa-74a4ef18cdd2.png)
 
@@ -187,13 +189,15 @@ The preview make use of a `Phaser` mask to crop the image to fit the preview fra
 This is a mode where dialogue and notification operates in, and transitioned to automatically whenever a dialogue or notification is triggered. This mode is meant to cater to modes that requires it for other modes to be inactive (e.g. Dialogue should not be triggered while Move mode is active).
 
 This mode essentially leverage the fact that there is only one mode that can be active at any one time; hence making it into a separate mode will allow 
-_Phase Manager_ to ensure that while `Sequence` mode is active, no other modes is active.
-
-Phase management will be explained further in _Phase Manager_.
+_Phase Manager_ to ensure that while `Sequence` mode is active, no other modes is active. This allow us to display interactions that users cannot skip via interacting with other modes.
 
 #### Talk
 ![image](https://user-images.githubusercontent.com/50617144/88507273-a4218080-d00e-11ea-8ee9-c466085e5e1d.png)
 
+Users can choose `Talk Topics`, which is dialogue topics available for users to choose from. Once interacted, the game will transition to `Sequence` mode, followed by bringing up the associated dialogue. Once the dialogue is finished, it will transition back into `Talk` Mode.
+
+All interacted talk topics are tracked by _State Manager_.
+ 
 ### Objectives
 
 ### Pop Up
