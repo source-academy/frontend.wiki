@@ -89,10 +89,13 @@ The Parser will process the Txt file and output an object that is able to be pro
 ## Scenes
 
 ### Awards Hall
+![image](https://user-images.githubusercontent.com/50617144/88506800-5f491a00-d00d-11ea-87e3-3f3cc5c52908.png)
 
 ### Bindings
+![image](https://user-images.githubusercontent.com/50617144/88506765-45a7d280-d00d-11ea-8578-992319fbf563.png)
 
 ### Chapter Select
+![image](https://user-images.githubusercontent.com/50617144/88506700-17c28e00-d00d-11ea-943c-4313179a9c2a.png)
 
 ### Checkpoint Transition
 
@@ -101,11 +104,12 @@ The Parser will process the Txt file and output an object that is able to be pro
 ### Game Manager
 
 ### Main Menu
+![image](https://user-images.githubusercontent.com/50617144/88506649-f3ff4800-d00c-11ea-9646-43e05ff54631.png)
 
 ### Room Preview
 
 ### Settings
-
+![image](https://user-images.githubusercontent.com/50617144/88506726-2b6df480-d00d-11ea-98a9-fb288e949cef.png)
 ---
 ## Architecture Overview
 
