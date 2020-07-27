@@ -165,7 +165,7 @@ All these attributes essentially stores IDs, which we can obtain the actual obje
 ## Scenes
 
 ### Awards Hall
-![image](https://user-images.githubusercontent.com/50617144/88506800-5f491a00-d00d-11ea-87e3-3f3cc5c52908.png)
+![image](https://user-images.githubusercontent.com/50617144/88511412-56f5dc80-d017-11ea-89a1-305148745c13.png)
 
 ### Bindings
 ![image](https://user-images.githubusercontent.com/50617144/88506765-45a7d280-d00d-11ea-8578-992319fbf563.png)
@@ -188,11 +188,10 @@ All these attributes essentially stores IDs, which we can obtain the actual obje
 ### Settings
 ![image](https://user-images.githubusercontent.com/50617144/88506726-2b6df480-d00d-11ea-98a9-fb288e949cef.png)
 ---
-## Architecture Overview
 
-### Game Engine Architecture
+## Workflows
 
-The Game Engine comprises of many managers, each trying to do their best to keep the system from crashing 😧 We will now discuss on how the managers interact with one another on a high-level.
+### SSOT for States
 
 For simplicity, we will group most managers beside Game Manager into _Other Managers_.
 From a bird eye view, the game engine can be seen to consist of the following notable entities:
@@ -212,10 +211,6 @@ Below is a diagram on how these entities interact with one another.
 Within this architecture, we have single source of truth (SSOT) about the player's state, stored at `User State Manager` and `State Manager`. Game Manager will track the current `Location ID` at all times. In order to render, the managers must make use of the given a `Location ID` to fetch the latest state and information from the state managers. 
 
 ❕ This also mean that other managers must be as stateless as possible to maintain the SSOT.
-
----
-
-## Workflows
 
 ### Assets Loading
 
