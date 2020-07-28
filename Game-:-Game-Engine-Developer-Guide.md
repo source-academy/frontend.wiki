@@ -127,7 +127,7 @@ In order to progress to the next chapter, the following must be fulfilled:
 Due to the sequential unlocking of chapter, it is only necessary to store the last chapter completed to know the users' progress.
 
 ### Dialogue
-![image](https://user-images.githubusercontent.com/50617144/88507301-b996aa80-d00e-11ea-9706-79478b8dc0cd.png)
+![image](https://user-images.githubusercontent.com/50617144/88634046-6f81f780-d0e8-11ea-81e7-e87170a53370.png)
 
 [WIP]
 
