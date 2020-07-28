@@ -249,8 +249,19 @@ This section details the various scene that is present in the game. Scene here r
 ### Awards Hall
 ![image](https://user-images.githubusercontent.com/50617144/88511412-56f5dc80-d017-11ea-89a1-305148745c13.png)
 
+Awards Hall is a scene where users can browse through their awards. The asset associated with the award is shown as preview. On hover of an award, a pop-up detailing the title of award, the asset key associated with the award, and the description of the award is shown. Awards Hall allows scrolling (left and right) when the numbers of awards exceed the capacity of the screen. The background is required to be seamless on its horizontal edge to achieve this.
+
+Internally, Awards Hall make use of [`Phaser.GameObjects.TileSprite`](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.TileSprite.html) to allow for seamless scrolling of the background. As stated in the documentation of Tilesprite, the background image needs to have a power of two (POT) dimension in order to avoid graphics artifacts.
+
+The specification of the Awards Hall background is as follows:
+ ![image](https://user-images.githubusercontent.com/50617144/88612915-e4d8d280-d0be-11ea-9c8d-2a4b41e641a9.png)
+
+This format assumes that the screen size of the game is 1920x1080px.
+
 ### Bindings
 ![image](https://user-images.githubusercontent.com/50617144/88506765-45a7d280-d00d-11ea-8578-992319fbf563.png)
+
+Bindings scene showns the bindings used within the game. This scene is purely static.
 
 ### Chapter Select
 ![image](https://user-images.githubusercontent.com/50617144/88506700-17c28e00-d00d-11ea-943c-4313179a9c2a.png)
