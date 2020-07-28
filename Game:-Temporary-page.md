@@ -32,7 +32,7 @@ Render all rectangular bounding boxes in a Game Location onto the BBox Layer as 
 #### Properties
 |Property Name | Description | Rationale |
 |:--|:--|:--|
-`bboxes` | A map which mapping between bbox ID and activatable bounding boxes that are present on screen right now. | Indexed by bbox ID so that when updates need to be called on certain bboxes, we can easily rerender/remove this bounding box from screen. |
+`bboxes` | Mapping between bbox ID and activatable bounding boxes that are present on screen right now. | Indexed by bbox ID so that when updates need to be called on certain bboxes, we can easily rerender/remove this bounding box from screen. |
 
 #### Methods
 | Game Loop Methods | Description | Usage |
@@ -40,7 +40,7 @@ Render all rectangular bounding boxes in a Game Location onto the BBox Layer as 
 | `renderBBoxLayerContainer` | Obtains all bbox IDs present in a Game Location and renders each bbox based on BBoxProperty specification |  Called by GameManager on location render. |
 |||
 | **Helper Methods** | | |
-| `createBBox` | Render 1 bbox by its bbox id using default expression and position of the bbox. | Called by `renderBBoxLayerContainer` repeatedly to render all bboxes individually |
+| `createBBox` | Render 1 rectangular bbox by its bbox id specifications provided by BBoxProperty | Called by `renderBBoxLayerContainer` repeatedly to render all bboxes individually |
 |||
 | **State Observer Methods** |||
 | `handleAdd` | Renders 1 bbox | Called by State Manager on `add_item` action |
@@ -55,7 +55,7 @@ Render all characters in a Game Location onto the Character Layer as specified b
 #### Properties
 |Property Name | Description | Rationale |
 |:--|:--|:--|
-`characterSpriteMap` | A map which mapping between character ID and sprites of Characters that are present on screen right now. | Indexed by character ID so that when updates need to be called on certain characters, we can easily rerender/remove this character |
+`characterSpriteMap` | Mapping between character ID and sprites of Characters that are present on screen right now. | Indexed by character ID so that when updates need to be called on certain characters, we can easily rerender/remove this character |
 
 #### Methods
 | Game Loop Methods | Description | Usage |
@@ -69,7 +69,7 @@ Render all characters in a Game Location onto the Character Layer as specified b
 | **State Observer Methods** |||
 | `handleAdd` | Renders 1 character| Called by State Manager on `add_item` action |
 |`handleDelete` |Deletes 1 on-screen character sprite |Called by State Manager on `remove_item` action |
-|`handleMutate`|Replaces 1 on-screen character sprite with the same character with another property | Called by State Manager on `move_character` and `update_character` action|
+|`handleMutate`|Replaces 1 on-screen character sprite with the same character id but with another property | Called by State Manager on `move_character` and `update_character` action|
 
 
 ### Dialogue Manager
@@ -108,9 +108,30 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 - Performs action(s): show_object_layer
 
 ### Object Manager
-- Creates, renders, and manages character sprites within every location.
-- It pulls state from State Manager and listens for state changes related to objects in current location.
-- Performs action(s): make_object_blink, make_object_glow
+
+#### Description
+Render all sprites of objects in a Game Location onto the Objects Layer as specified by ObjectProperty in State Manager's game map 
+
+#### Properties
+|Property Name | Description | Rationale |
+|:--|:--|:--|
+`objects` | Mapping between object ID and activatable objects that are present on screen right now. | Indexed by object ID so that when updates need to be called on certain objects, we can easily rerender/remove this object from screen. |
+
+#### Methods
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+| `renderObjectsLayerContainer` | Obtains all object IDs present in a Game Location and renders each object based on ObjectProperty specification |  Called by GameManager on location render. |
+|||
+| **Helper Methods** | | |
+| `createObject` | Render 1 object image sprite by its object id ObjectProperty. | Called by `renderObjectsLayerContainer` repeatedly to render all objects individually |
+|||
+| **State Observer Methods** |||
+| `handleAdd` | Renders 1 object | Called by State Manager on `add_item` action |
+|`handleDelete` |Deletes 1 on-screen object sprite |Called by State Manager on `remove_item` action |
+|`handleMutate`|Replaces 1 on-screen object sprite with another property | Called by State Manager on `setObjProperty` action|
+| **Action Methods** |||
+| `makeObjectGlow` | Makes one object glow by calling the Glowing Image's `glow` functions, which makes a yellow tint overlay blink | Called on `make_object_glow` action |
+|`makeObjectBlink` |Makes one object blink by calling the Glowing Image's `blink` functions, which makes the image blink | Called  on `make_object_blink` action |
 
 ### Phase Manager
 - Performs state transitions by activating and deactivating modes
