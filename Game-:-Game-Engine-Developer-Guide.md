@@ -323,6 +323,8 @@ Users can navigate to other scene from here. This scene should be where we perfo
 ### Room Preview
 ![image](https://user-images.githubusercontent.com/50617144/88507515-2d38b780-d00f-11ea-8151-22e8b499c560.png)
 
+This scene uses the students code and display its output on the screen. Complete workflow is described under `Customise My Room (CMR)` section.
+
 ### Settings
 ![image](https://user-images.githubusercontent.com/50617144/88506726-2b6df480-d00d-11ea-98a9-fb288e949cef.png)
 
@@ -631,4 +633,8 @@ The txt file can be highlighted by using the following extension [Source Academy
 - CharacterIds - Anything beginning with @symbol
 - URLs - Anything beginning with a slash
 - Numbers - All digits
+
+---
+
+### Customise My Room (CMR)
 
