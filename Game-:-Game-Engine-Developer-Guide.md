@@ -371,10 +371,6 @@ Within this architecture, we have single source of truth (SSOT) about the player
 
 ❕ This also mean that other managers must be as stateless as possible to maintain the SSOT.
 
-### Assets Loading
-
-Refer to `Entry` scene.
-
 ### User Progress Loading and Saving
 
 Normally, game engine stores various game states as 'snapshot' to represent game progress. However within this game action, we are at a unique position as actions are the only way that allow for mutation on the game state (adding/removing/mutating item/state). 
@@ -423,13 +419,11 @@ Phases here refers to:
 
 Internally, we keep a stack of phases to keep track the game phases. Similar to a normal stack, we can perform `pop()` and `push()`, with the additional operation of `swap()` which replace the top element of the stack with the new element.
  
-### Location Phase Sequencing
-
-### Global Variables at SourceAcademyGame
+### Global Singletons
 
 The game has two global [singletons](https://en.wikipedia.org/wiki/Singleton_pattern) - `SourceAcademyGame` and `GameGlobalAPI`
 
-### SourceAcademyGame
+#### SourceAcademyGame
 
 SourceAcademyGame is a `Phaser.Game` instance, meaning it is persistent across different `Phaser.Scene`s.
 Here, we store managers and variables that persist across scenes - such as sounds and user data.
@@ -455,7 +449,7 @@ The following are some global variables and what they do.
 | ssChapterSimFilenames | List of checkpoint files that you want to simulate in Chapter Simulator |
 | isUsingMock | When testing out engine, use this to use mock .txts or actual .txts that are specified by Story writers |
 
-### GameGlobalAPI
+#### GameGlobalAPI
 
 Is only usable when the scene is `GameManager` scene. 
 
