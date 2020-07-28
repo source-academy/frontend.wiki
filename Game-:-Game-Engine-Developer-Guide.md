@@ -4,6 +4,19 @@ Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally
 
 > This developer guide assumes basic familiarity with Phaser 3 structure (primarily on what is `Phaser.Scene` and `Phaser.Game`)
 ---
+# Table of Content
+
+1. [Important Notes to know](#important-notes-to-know)
+2. [Story Processing Pipeline](#story-processing-pipeline)
+3. [Interactions of Components](#interactions-of-components)
+4. [Features](#features)
+5. [Scenes](#scenes)
+6. [Workflows](#workflows)
+7. [Managers](#managers)
+8. [Parser](#parser)
+9. [Customise My Room (CMR)](#customise-my-room-cmr)
+
+---
 # Important Notes to Know
 
 ### Source Code
