@@ -641,7 +641,31 @@ The txt file can be highlighted by using the following extension [Source Academy
 
 ## Customise My Room (CMR)
 
-CMR is an extension to the Game, where we allow student to customise their room layout using Source. This section details the complete workflow of CMR.
+CMR is an extension to the Game, where we allow student to customise their room layout using Source. This section details the complete workflow of CMR. We provide a diagram to explain the overall flow of CMR.
+
+[WIP]
+
+### Assets Loading
+
+We face similar issue to `Checkpoint Transition` and `Entry`, where informations that is loaded without using `this.load` method by _Phaser_ is not awaited in `preload()`. As the assets loading comes from students' code which require evaluation of  students code in JS-slang (thus not using `this.load`), we perform manual assets loading within `create()`.
+
+All the `load_` function provided to the students e.g. `load_image`, `load_spritesheet`, simply populate a map to store all the assets to be loaded later. We then make use of this map to load the required assets during `create()`.
+
+### Awards Display
+
+Within the CMR, students can display the assets associated with the award rewarded to them. Some award is associated with an asset key, which can be fed into `create_award` function at the `game.js`. If the given asset key is valid, a verification tag will be added onto the award asset when user hover over the award.
+
+#### Awards Verification
+![image](https://user-images.githubusercontent.com/50617144/88631642-0d73c300-d0e5-11ea-844f-977242daf6c2.png)
+
+We provide a way to verify that an award comes from `create_award` function and not uploaded manually via `load_image` and `create_image` function. On hover, a verified tag should pop up to indicate that the asset comes from `create_award`. The award verification tag should be difficult, or impossible, to be replicated by the students in order to guarantee (to an extent) the authenticity of the award. The same idea is found in money forgery, where a feature that is difficult to be duplicated is used to distinguish between the real and the fake.
+
+The rationale of adding verification is due to the flexibility of `create_image` function and the possible future feature of being able to visit others' room. 
+
+1. Students can easily discover the URL of the asset being used (although a public secret, we will not state here), and simply create a fake award using the `create_image` function. 
+2. Once the possible feature of being able visiting others' room is implemented, there can be greater temptation for students to forge their own awards. 
+
+As we do not want to discount students who has the integrity of attaining the awards, we provide a way to check for authenticity of awards.
 
 ### Students' Code Storing and Fetching
 
@@ -654,6 +678,10 @@ For CMR, the following constraints must be fulfilled for the storing and fetchin
 We realise that Source Academy's mission (or internally known as assessment) fulfills all of the required conditions. Hence, we make use of the Mission system within Source Academy to provide a platform where student can write the code for CMR. This allow students to code in a familiar environment (assessment workspace).
 
 CMR will then fetch the code from the mission to be used to render the `Room Preview` scene. The CMR code is fetched at the `Entry` scene. This means that in order **to reflect the users' code output in CMR require users to refresh their game**.
+
+### Future Improvements: Visiting Others' Room
+
+This idea is meant to improve on the social aspect of the game, where students can visit each others' room. The current `CMR` workflow provides, to a degree, support for this. Internally, we propose that visiting another room can be translated to simply fetching another student's code and executing it in the place of the original code.  
 
 ### Game API in Source
 
@@ -673,31 +701,3 @@ We make use of `runInContext` function, provided by JS-slang, to run the student
 #### Students' code requirement
 
 Internally, we execute `preload()`, `create()`, and `update()` function at the corresponding _Phaser_ life cycle functions. Hence, there should be a `preload()`, `create()`, and `update()` function present at the students code. Removing or lacking any of the 3 functions from the code will lead to errors.
-
-### Assets Loading
-
-We face similar issue to `Checkpoint Transition` and `Entry`, where informations that is loaded without using `this.load` method by _Phaser_ is not awaited in `preload()`. As the assets loading comes from students' code which require evaluation of  students code in JS-slang (thus not using `this.load`), we perform manual assets loading within `create()`.
-
-All the `load_` function provided to the students e.g. `load_image`, `load_spritesheet`, simply populate a map to store all the assets to be loaded later. We then make use of this map to load the required assets during `create()`.
-
-### Scene Loading Workflow
-
-### Awards Display
-
-Within the CMR, students can display the assets associated with the award rewarded to them. Some award is associated with an asset key, which can be fed into `create_award` function at the `game.js`. If the given asset key is valid, a verification tag will be added onto the award asset when user hover over the award.
-
-#### Awards Verification
-![image](https://user-images.githubusercontent.com/50617144/88631642-0d73c300-d0e5-11ea-844f-977242daf6c2.png)
-
-We provide a way to verify that an award comes from `create_award` function and not uploaded manually via `load_image` and `create_image` function. On hover, a verified tag should pop up to indicate that the asset comes from `create_award`. The award verification tag should be difficult, or impossible, to be replicated by the students in order to guarantee (to an extent) the authenticity of the award. The same idea is found in money forgery, where a feature that is difficult to be duplicated is used to distinguish between the real and the fake.
-
-The rationale of adding verification is due to the flexibility of `create_image` function and the possible future feature of being able to visit others' room. 
-
-1. Students can easily discover the URL of the asset being used (although a public secret, we will not state here), and simply create a fake award using the `create_image` function. 
-2. Once the possible feature of being able visiting others' room is implemented, there can be greater temptation for students to forge their own awards. 
-
-As we do not want to discount students who has the integrity of attaining the awards, we provide a way to check for authenticity of awards.
-
-### Future Improvements: Visiting Others' Room
-
-This idea is meant to improve on the social aspect of the game, where students can visit each others' room. The current `CMR` workflow provides, to a degree, support for this. Internally, we propose that visiting another room can be translated to simply fetching another student's code and executing it in the place of the original code.  
