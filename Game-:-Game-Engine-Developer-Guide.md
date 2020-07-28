@@ -326,7 +326,7 @@ Users can navigate to other scene from here. This scene should be where we perfo
 ### Room Preview
 ![image](https://user-images.githubusercontent.com/50617144/88507515-2d38b780-d00f-11ea-8151-22e8b499c560.png)
 
-This scene uses the students code and display its output on the screen. Complete workflow is described under `Customise My Room (CMR)` section.
+This scene uses the students code and display its output on the screen. Complete workflow is described under `Customise My Room (CMR)` section. Apart from `Game Manager`, this is the only scene that incroporate `Award Menu` and `Escape Menu` feature.
 
 ### Settings
 ![image](https://user-images.githubusercontent.com/50617144/88506726-2b6df480-d00d-11ea-98a9-fb288e949cef.png)
@@ -701,3 +701,9 @@ We make use of `runInContext` function, provided by JS-slang, to run the student
 #### Students' code requirement
 
 Internally, we execute `preload()`, `create()`, and `update()` function at the corresponding _Phaser_ life cycle functions. Hence, there should be a `preload()`, `create()`, and `update()` function present at the students code. Removing or lacking any of the 3 functions from the code will lead to errors.
+
+### Manager Construction
+
+Unlike other scenes, we do not construct the managers at the `init()` or `preload()`. This is primarily to ensure that the `Layer Manager` sits in **front** of the students' program. Else, whatever added to the `Layer Manager` will be covered by objects added to the student. Afterwards, we construct other managers that dependent on `Layer Manager`.
+
+> `Layer Manager` internally works with containers. However, many of _Phaser_ capabilities do not work well once integrated with containers (e.g. mask or animations), which limits the students' capability in customising their room. This leads to student code to not be integrated with `Layer Manager`i.e. added manually into the scene.
