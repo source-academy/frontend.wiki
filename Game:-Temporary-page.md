@@ -15,30 +15,52 @@
 #### Description
 Render the background in a Game Location onto Background Layer as specified by assetKey of the Location in State Manager's game map 
 
+#### Methods
 | Game Loop Methods | Description | Usage |
 |:--|:--|:--|
 | `renderBackgroundLayerContainer` | Obtains all asset key for a location and renders background image on entire screen |  Called by GameManager on location render, and on `change_background` action |
 |||
 | **Helper Methods** | | |
-| `renderBackgroundImage` | Render background image based on asset key | Called by `renderBackgroundLayerContainer` to render GameLocation's background image |
+| `renderBackgroundImage` | Render background image based on asset given key | Called by `renderBackgroundLayerContainer` to render GameLocation's background image |
 
 
 ### Bounding Box Manager
-- Creates, renders, and manages bounding box sprites within every location.
-- Pulls state from State Manager and listens for state changes related to bounding boxes in current location.
+
+#### Description
+Render all rectangular bounding boxes in a Game Location onto the BBox Layer as specified by BBoxProperty in State Manager's game map 
+
+#### Properties
+|Property Name | Description | Rationale |
+|:--|:--|:--|
+`bboxes` | A map which mapping between bbox ID and activatable bounding boxes that are present on screen right now. | Indexed by bbox ID so that when updates need to be called on certain bboxes, we can easily rerender/remove this bounding box from screen. |
+
+#### Methods
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+| `renderBBoxLayerContainer` | Obtains all bbox IDs present in a Game Location and renders each bbox based on BBoxProperty specification |  Called by GameManager on location render. |
+|||
+| **Helper Methods** | | |
+| `createBBox` | Render 1 bbox by its bbox id using default expression and position of the bbox. | Called by `renderBBoxLayerContainer` repeatedly to render all bboxes individually |
+|||
+| **State Observer Methods** |||
+| `handleAdd` | Renders 1 bbox | Called by State Manager on `add_item` action |
+|`handleDelete` |Deletes 1 on-screen bbox sprite |Called by State Manager on `remove_item` action |
+|`handleMutate`|Replaces 1 on-screen bbox sprite with the same character with another property | Called by State Manager on `setBBoxProperty` action|
 
 ### Character Manager
 
 #### Description
 Render all characters in a Game Location onto the Character Layer as specified by Character object in State Manager's game map 
 
-|Variables | Description | Rationale |
+#### Properties
+|Property Name | Description | Rationale |
 |:--|:--|:--|
 `characterSpriteMap` | A map which mapping between character ID and sprites of Characters that are present on screen right now. | Indexed by character ID so that when updates need to be called on certain characters, we can easily rerender/remove this character |
 
+#### Methods
 | Game Loop Methods | Description | Usage |
 |:--|:--|:--|
-| `renderCharacterLayerContainer` | Obtains all character IDs present in a location and renders each character based on Character specification |  Called by GameManager on location render. |
+| `renderCharacterLayerContainer` | Obtains all character IDs present in a Game Location and renders each character based on Character specification |  Called by GameManager on location render. |
 |||
 | **Helper Methods** | | |
 | `createCharacterSprite(id)` | Render 1 character by its character id using default expression and position of the character. | Called by `renderCharacterLayerContainer` repeatedly to render all characters individually |
