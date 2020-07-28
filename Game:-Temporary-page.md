@@ -11,11 +11,16 @@
 - Given the Awards Mapping (from StateManager), and the list of awards obtained (from UserStateManager), be able to render the award, the keys, and the 
 
 ### Background Manager
-- Renders the background image for every location
-- Specification
 
+#### Description
+Render the background in a Game Location onto Background Layer as specified by assetKey of the Location in State Manager's game map 
 
-- Performs action(s): change_location
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+| `renderBackgroundLayerContainer` | Obtains all asset key for a location and renders background image on entire screen |  Called by GameManager on location render, and on `change_background` action |
+|||
+| **Helper Methods** | | |
+| `renderBackgroundImage` | Render background image based on asset key | Called by `renderBackgroundLayerContainer` to render GameLocation's background image |
 
 
 ### Bounding Box Manager
@@ -25,7 +30,7 @@
 ### Character Manager
 
 #### Description
-Render all characters in a specific location onto the Character Layer as specified by Character object in State Manager's game map 
+Render all characters in a Game Location onto the Character Layer as specified by Character object in State Manager's game map 
 
 |Variables | Description | Rationale |
 |:--|:--|:--|
@@ -33,7 +38,7 @@ Render all characters in a specific location onto the Character Layer as specifi
 
 | Game Loop Methods | Description | Usage |
 |:--|:--|:--|
-| `renderCharacterLayerContainer` | Obtains all character IDs present in a location and renders each character based on Character specification |  Called by GameManager when rendering location to render the entire Character Layer. |
+| `renderCharacterLayerContainer` | Obtains all character IDs present in a location and renders each character based on Character specification |  Called by GameManager on location render. |
 |||
 | **Helper Methods** | | |
 | `createCharacterSprite(id)` | Render 1 character by its character id using default expression and position of the character. | Called by `renderCharacterLayerContainer` repeatedly to render all characters individually |
