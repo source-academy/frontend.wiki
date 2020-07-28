@@ -323,7 +323,7 @@ Specifically, the following information and data are processed within `Entry`:
 - Users' code for CMR
 - Awards asset loading
 
-> Only `this.load` functions are awaited at _Phaser_ `preload()`. This means additional information that is fetched from the back end/S3 (thus without using `this.load`) is not awaited. Manually converting `preload()` to async and awaiting these information cause the order of `preload()` and `create()` to be executed in no clear order (`create() can finish first before `preload()`), thus messing up the scene loading. Hence, we load these additional information at `create()` instead.
+> Only `this.load` functions are awaited at _Phaser_ `preload()`. This means additional information that is fetched from the back end/S3 (thus without using `this.load`) is not awaited. Manually converting `preload()` to async and awaiting these information cause the order of `preload()` and `create()` to be executed in no clear order (`create()` can finish first before `preload()`), thus messing up the scene loading. Hence, we load these additional information at `create()` instead.
 
 ### Game Manager
 
