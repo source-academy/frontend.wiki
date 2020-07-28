@@ -266,7 +266,7 @@ Bindings scene showns the bindings used within the game. This scene is purely st
 ### Chapter Select
 ![image](https://user-images.githubusercontent.com/50617144/88506700-17c28e00-d00d-11ea-943c-4313179a9c2a.png)
 
-This scene allows user to select the chapter to play. There are two options possible to be done on each chapter:
+This scene allows user to select the chapter to play. Upon entering the scene, we auto-scroll to the latest, biggest numbered chapter that student is able to play. There are two options possible to be done on each chapter:
 
 1. Play/Continue - Starts the chapter, resuming from the last checkpoint that user was in. If there is no checkpoint progress on this chapter, the chapter will start from the first checkpoint.
 2. Reset progress - Restarts the chapter i.e. start from the first checkpoint.
@@ -276,7 +276,7 @@ Within the scene, for disabled chapters, a black tint will be overlaid on top of
 1. Previous chapter is completed
 2. Chapter has been published 
 
-Upon entering the scene, we auto-scroll to the latest, biggest numbered chapter that student is able to play.
+`Chapter Select` obtains the chapter details (title and image preview) from the back end.
 
 ### Checkpoint Transition
 
