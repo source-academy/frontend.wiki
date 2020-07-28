@@ -307,6 +307,7 @@ Specifically, the following information and data are processed within `Entry`:
 - Users' progress/save state
 - Users' user state
 - Users' settings & apply it
+- Users' code for CMR
 - Awards asset loading
 
 > Only `this.load` functions are awaited at _Phaser_ `preload()`. This means additional information that is fetched from the back end/S3 (thus without using `this.load`) is not awaited. Manually converting `preload()` to async and awaiting these information cause the order of `preload()` and `create()` to be executed in no clear order (`create() can finish first before `preload()`), thus messing up the scene loading. Hence, we load these additional information at `create()` instead.
@@ -652,7 +653,7 @@ For CMR, the following constraints must be fulfilled for the storing and fetchin
 
 We realise that Source Academy's mission (or internally known as assessment) fulfills all of the required conditions. Hence, we make use of the Mission system within Source Academy to provide a platform where student can write the code for CMR. This allow students to code in a familiar environment (assessment workspace).
 
-CMR will then fetch the code from the mission to be used to render the `Room Preview` scene.
+CMR will then fetch the code from the mission to be used to render the `Room Preview` scene. The CMR code is fetched at the `Entry` scene. This means that in order **to reflect the users' code output in CMR require users to refresh their game**.
 
 ### Game API in Source
 
@@ -672,6 +673,12 @@ We make use of `runInContext` function, provided by JS-slang, to run the student
 #### Students' code requirement
 
 Internally, we execute `preload()`, `create()`, and `update()` function at the corresponding _Phaser_ life cycle functions. Hence, there should be a `preload()`, `create()`, and `update()` function present at the students code. Removing or lacking any of the 3 functions from the code will lead to errors.
+
+### Assets Loading
+
+We face similar issue to `Checkpoint Transition` and `Entry`, where informations that is loaded without using `this.load` method by _Phaser_ is not awaited in `preload()`. As the assets loading comes from students' code which require evaluation of  students code in JS-slang (thus not using `this.load`), we perform manual assets loading within `create()`.
+
+All the `load_` function provided to the students e.g. `load_image`, `load_spritesheet`, simply populate a map to store all the assets to be loaded later. We then make use of this map to load the required assets during `create()`.
 
 ### Scene Loading Workflow
 
