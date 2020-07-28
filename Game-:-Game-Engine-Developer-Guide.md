@@ -640,6 +640,7 @@ The txt file can be highlighted by using the following extension [Source Academy
 ---
 
 ## Customise My Room (CMR)
+![image](https://user-images.githubusercontent.com/50617144/88507515-2d38b780-d00f-11ea-8151-22e8b499c560.png)
 
 CMR is an extension to the Game, where we allow student to customise their room layout using Source. This section details the complete workflow of CMR. We provide a diagram to explain the overall flow of CMR.
 
