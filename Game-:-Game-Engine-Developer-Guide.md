@@ -309,9 +309,11 @@ Specifically, the following information and data are processed within `Entry`:
 - Users' settings & apply it
 - Awards asset loading
 
-> Only `this.load` functions are awaited at _Phaser_ `preload()`. This means additional information that is fetched from the back end/S3 (thus without using `this.load`) is not awaited. Manually converting `preload()` to async and awaiting these information cause the order of `preload()` and `create()` to be non-sequentially, thus messing up the scene loading. Hence, we load these additional information at `create()` instead.
+> Only `this.load` functions are awaited at _Phaser_ `preload()`. This means additional information that is fetched from the back end/S3 (thus without using `this.load`) is not awaited. Manually converting `preload()` to async and awaiting these information cause the order of `preload()` and `create()` to be executed in no clear order (`create() can finish first before `preload()`), thus messing up the scene loading. Hence, we load these additional information at `create()` instead.
 
 ### Game Manager
+
+[WIP]
 
 ### Main Menu
 ![image](https://user-images.githubusercontent.com/50617144/88506649-f3ff4800-d00c-11ea-9646-43e05ff54631.png)
@@ -636,5 +638,46 @@ The txt file can be highlighted by using the following extension [Source Academy
 
 ---
 
-### Customise My Room (CMR)
+## Customise My Room (CMR)
+
+CMR is an extension to the Game, where we allow student to customise their room layout using Source. This section details the complete workflow of CMR.
+
+### Students' Code Storing and Fetching
+
+For CMR, the following constraints must be fulfilled for the storing and fetching of the code:
+1. Code ownership must be clear i.e. code must be able to be associated with a unique student ID
+2. Code must be readily fetch-able from any machine i.e. should not depend on local cache
+3. Code must easily be stored
+4. Student must be able to resume their code writing i.e. need not to write the code from scratch every time
+
+We realise that Source Academy's mission (or internally known as assessment) fulfills all of the required conditions. Hence, we make use of the Mission system within Source Academy to provide a platform where student can write the code for CMR. This allow students to code in a familiar environment (assessment workspace).
+
+CMR will then fetch the code from the mission to be used to render the `Room Preview` scene.
+
+### Game API in Source
+
+The Source API for game functionalities are at `game.js` at [modules repo](https://github.com/source-academy/modules/tree/master/lib). In order to use it within the code, simply import the necessary functions to be used.
+
+```
+import { .... } from 'game';
+
+// Your Code
+```
+#### Providing `game.js` parameters with context
+
+The `game.js` require parameters to run with, which is provided through JS-slang context created by the `Room Preview` scene. We pass all necessary information, such as reference to the scene, constants, and utilities through the context.
+
+We make use of `runInContext` function, provided by JS-slang, to run the student code and the library with the required context. Notably, `runInContext` also update the context everytime it is run.
+
+#### Students' code requirement
+
+Internally, we execute `preload()`, `create()`, and `update()` function at the corresponding _Phaser_ life cycle functions. Hence, there should be a `preload()`, `create()`, and `update()` function present at the students code. Removing any of the 3 functions from the code will lead to errors.
+
+### Scene Loading Workflow
+
+### Awards Display
+
+#### Awards Verification
+
+### Future Improvements: Visiting Others' Room
 
