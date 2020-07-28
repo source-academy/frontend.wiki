@@ -306,7 +306,7 @@ Specifically, the following information and data are processed within `Entry`:
 - Chapters information
 - Users' progress/save state
 - Users' user state
-- Users' settings
+- Users' settings & apply it
 - Awards asset loading
 
 > Only `this.load` functions are awaited at _Phaser_ `preload()`. This means additional information that is fetched from the back end/S3 (thus without using `this.load`) is not awaited. Manually converting `preload()` to async and awaiting these information cause the order of `preload()` and `create()` to be non-sequentially, thus messing up the scene loading. Hence, we load these additional information at `create()` instead.
@@ -316,11 +316,18 @@ Specifically, the following information and data are processed within `Entry`:
 ### Main Menu
 ![image](https://user-images.githubusercontent.com/50617144/88506649-f3ff4800-d00c-11ea-9646-43e05ff54631.png)
 
+Users can navigate to other scene from here. This scene should be where we perform `unlock()` on the WebAudioSoundManager. Explanation of the method can be found [here](https://photonstorm.github.io/phaser3-docs/Phaser.Sound.WebAudioSoundManager.html#unlock__anchor). TLDR; `unlock()` allows us to play sound without waiting for the first user input.
+
+> Whether we perform `unlock()` is always up to debate, and can simply be changed whenever the decision changes.
+
 ### Room Preview
 ![image](https://user-images.githubusercontent.com/50617144/88507515-2d38b780-d00f-11ea-8151-22e8b499c560.png)
 
 ### Settings
 ![image](https://user-images.githubusercontent.com/50617144/88506726-2b6df480-d00d-11ea-98a9-fb288e949cef.png)
+
+Users can set up the game settings from here. Settings are only applied when users click the `Apply Settings` button. Internally, `Settings` contact `Save Manager` to save users settings and necessary managers to apply the settings.
+
 ---
 
 # Workflows
