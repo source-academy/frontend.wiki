@@ -14,9 +14,13 @@ Process all actions given the list of action Ids, which means execute the action
 | **Helper Methods** |||
 | `processGameAction` |  Executes 1 action if the condition to execute them is satisfied. | Called by `processGameActions` repeatedly to process all actions |
 |`checkCanPlayAction` | Determines whether an action can play. Firstly, the action conditions have to all be satisfied. Secondly, the action has to be either triggered for the first time, or a repeatable action | Called by `processGameAction` |
-|`ActionConditionChecker.checkAllConditionsSatisfied`| Checks all the condition objects if each condition is satisfied | Called by  `checkCanPlayAction`|
-|`ActionConditionChecker.checkConditionSatisfied`| Checks whether 1 condition is satisfied. If the condition is on userstate, then it can be stubbed by story writers. If the condition is on game state, then we look into the Checkpoint Objectives to see if they are satisfied. | Called by `ActionConditionChecker.checkAllConditionsSatisfied` repeatedly to check if all conditions are satisfied |
-|`GameActionExecuter.executeGameAction`| Plays 1 action by calling the correct manager | Called by  `fastForwardGameActions` and `processGameActions` |
+|||
+| **Condition Methods** |||
+|`checkAllConditionsSatisfied`| Checks all the condition objects if each condition is satisfied | Called by  `checkCanPlayAction`|
+|`checkConditionSatisfied`| Checks whether 1 condition is satisfied. If the condition is on userstate, then it can be stubbed by story writers. If the condition is on game state, then we look into the Checkpoint Objectives to see if they are satisfied. | Called by `ActionConditionChecker.checkAllConditionsSatisfied` repeatedly to check if all conditions are satisfied |
+|||
+| **Execute Action Methods** |||
+|`executeGameAction`| Plays 1 action by checking the action type to call the correct manager and passing in the action params | Called by  `fastForwardGameActions` and `processGameActions` |
 
 
 
