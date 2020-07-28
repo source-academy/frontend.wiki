@@ -668,18 +668,6 @@ The rationale of adding verification is due to the flexibility of `create_image`
 
 As we do not want to discount students who has the integrity of attaining the awards, we provide a way to check for authenticity of awards.
 
-### Students' Code Storing and Fetching
-
-For CMR, the following constraints must be fulfilled for the storing and fetching of the code:
-1. Code ownership must be clear i.e. code must be able to be associated with a unique student ID
-2. Code must be readily fetch-able from any machine i.e. should not depend on local cache
-3. Code must easily be stored
-4. Student must be able to resume their code writing i.e. need not to write the code from scratch every time
-
-We realise that Source Academy's mission (or internally known as assessment) fulfills all of the required conditions. Hence, we make use of the Mission system within Source Academy to provide a platform where student can write the code for CMR. This allow students to code in a familiar environment (assessment workspace).
-
-CMR will then fetch the code from the mission to be used to render the `Room Preview` scene. The CMR code is fetched at the `Entry` scene. This means that in order **to reflect the users' code output in CMR require users to refresh their game**.
-
 ### Future Improvements: Visiting Others' Room
 
 This idea is meant to improve on the social aspect of the game, where students can visit each others' room. The current `CMR` workflow provides, to a degree, support for this. Internally, we propose that visiting another room can be translated to simply fetching another student's code and executing it in the place of the original code.  
@@ -697,6 +685,8 @@ import { .... } from 'game';
 
 The `game.js` require parameters to run with, which is provided through JS-slang context created by the `Room Preview` scene. We pass all necessary information, such as reference to the scene, constants, and utilities through the context.
 
+#### Students' code evaluation in JS-slang
+
 We make use of `runInContext` function, provided by JS-slang, to run the student code and the library with the required context. Notably, `runInContext` also update the context everytime it is run.
 
 #### Students' code requirement
@@ -708,3 +698,15 @@ Internally, we execute `preload()`, `create()`, and `update()` function at the c
 Unlike other scenes, we do not construct the managers at the `init()` or `preload()`. This is primarily to ensure that the `Layer Manager` sits in **front** of the students' program. Else, whatever added to the `Layer Manager` will be covered by objects added to the student. Afterwards, we construct other managers that dependent on `Layer Manager`.
 
 > `Layer Manager` internally works with containers. However, many of _Phaser_ capabilities do not work well once integrated with containers (e.g. mask or animations), which limits the students' capability in customising their room. This leads to student code to not be integrated with `Layer Manager`i.e. added manually into the scene.
+
+### Students' Code Storing and Fetching
+
+For CMR, the following constraints must be fulfilled for the storing and fetching of the code:
+1. Code ownership must be clear i.e. code must be able to be associated with a unique student ID
+2. Code must be readily fetch-able from any machine i.e. should not depend on local cache
+3. Code must easily be stored
+4. Student must be able to resume their code writing i.e. need not to write the code from scratch every time
+
+We realise that Source Academy's mission (or internally known as assessment) fulfills all of the required conditions. Hence, we make use of the Mission system within Source Academy to provide a platform where student can write the code for CMR. This allow students to code in a familiar environment (assessment workspace).
+
+CMR will then fetch the code from the mission to be used to render the `Room Preview` scene. The CMR code is fetched at the `Entry` scene. This means that in order **to reflect the users' code output in CMR require users to refresh their game**.
