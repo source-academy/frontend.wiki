@@ -644,7 +644,7 @@ The txt file can be highlighted by using the following extension [Source Academy
 
 CMR is an extension to the Game, where we allow student to customise their room layout using Source. This section details the complete workflow of CMR. We provide a diagram to explain the overall flow of CMR.
 
-[WIP]
+![CMR](https://user-images.githubusercontent.com/50617144/88640428-8b899700-d0f0-11ea-93f5-2a56dc6d8b90.png)
 
 ### Assets Loading
 
