@@ -1,7 +1,24 @@
 ## Managers
 
 ### Action Manager
-- Manages
+
+#### Description
+Process all actions given the list of action Ids, which means execute the actions corresponding to the ID's if their conditional is satisfied.
+
+#### Methods
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+| `fastForwardGameActions` | Executes all actions in order of action ids. |  Called by GameManager at the start to replay all State-Change that occurred when student last played this game. |
+| `processGameActions` | Executes all actions if the condition to execute them is satisfied, and saves the game afterwards. | Called by GameManager to play Game Start Actions, Checkpoint Complete Actions, and Location Actions; called by Dialogue Manager to play in-dialogue actions; and called by Explore mode to have Object/ Bounding Box actions. |
+|||
+| **Helper Methods** |||
+| `processGameAction` |  Executes 1 action if the condition to execute them is satisfied. | Called by `processGameActions` repeatedly to process all actions |
+|`checkCanPlayAction` | Determines whether an action can play. Firstly, the action conditions have to all be satisfied. Secondly, the action has to be either triggered for the first time, or a repeatable action | Called by `processGameAction` |
+|`ActionConditionChecker.checkAllConditionsSatisfied`| Checks all the condition objects if each condition is satisfied | Called by  `checkCanPlayAction`|
+|`ActionConditionChecker.checkConditionSatisfied`| Checks whether 1 condition is satisfied. If the condition is on userstate, then it can be stubbed by story writers. If the condition is on game state, then we look into the Checkpoint Objectives to see if they are satisfied. | Called by `ActionConditionChecker.checkAllConditionsSatisfied` repeatedly to check if all conditions are satisfied |
+|`GameActionExecuter.executeGameAction`| Plays 1 action by calling the correct manager | Called by  `fastForwardGameActions` and `processGameActions` |
+
+
 
 ### Awards Manager
 - Renders the Awards Menu which displays assets corresponding to user's collectibles and achievements.
