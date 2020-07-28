@@ -254,7 +254,8 @@ Awards Hall is a scene where users can browse through their awards. The asset as
 Internally, Awards Hall make use of [`Phaser.GameObjects.TileSprite`](https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.TileSprite.html) to allow for seamless scrolling of the background. As stated in the documentation of Tilesprite, the background image needs to have a power of two (POT) dimension in order to avoid graphics artifacts.
 
 The specification of the Awards Hall background is as follows:
- ![image](https://user-images.githubusercontent.com/50617144/88612915-e4d8d280-d0be-11ea-9c8d-2a4b41e641a9.png)
+
+![awardsHallExpl](https://user-images.githubusercontent.com/50617144/88617991-8c0f3700-d0ca-11ea-8e59-6d4cc60e7bd3.png)
 
 This format assumes that the screen size of the game is 1920x1080px.
 
@@ -296,6 +297,20 @@ The sequencing of chapters and checkpoints only need to be loaded once, hence we
 
 ### Entry
 
+`Entry` is triggered only once, when users' first load the game. It automatically leads to the `Main Menu` afterwards, and it is not accessible from any other scenes.
+
+Commonly, assets are loaded within the `preload()` of the scene. However, _Phaser_ behaviour execute `preload()` every time the scene is loaded. That is, if we load information and data within a scene `preload()`, we will unnecessarily repeat it as often as the number of time that the scene is loaded. `Entry` which is only loaded once provide us the opportunity for us to load all information and data that only needs to be done once throughout the game. 
+
+Specifically, the following information and data are processed within `Entry`:
+- Assets used throughout the game (e.g. UI asset, sound effects, and fonts)
+- Chapters information
+- Users' progress/save state
+- Users' user state
+- Users' settings
+- Awards asset loading
+
+> Only `this.load` functions are awaited at _Phaser_ `preload()`. This means additional information that is fetched from the back end/S3 (thus without using `this.load`) is not awaited. Manually converting `preload()` to async and awaiting these information cause the order of `preload()` and `create()` to be non-sequentially, thus messing up the scene loading. Hence, we load these additional information at `create()` instead.
+
 ### Game Manager
 
 ### Main Menu
@@ -333,9 +348,7 @@ Within this architecture, we have single source of truth (SSOT) about the player
 
 ### Assets Loading
 
-Assets should only be loaded once, and be used throughout the game. In order to ensure this, we dedicate a separate scene, `Entry`, to load all common assets (e.g. UI assets). The scene 'Entry' is only displayed once to the player when they enter the game.
-
-NOTE: Usually, we load assets at `preload()` function. However, _Phaser_ behaviour execute `preload()` every time the scene is loaded. This leads us to have a separate scene that is only displayed once, hence only have its `preload()` executed once.
+Refer to `Entry` scene.
 
 ### User Progress Loading and Saving
 
