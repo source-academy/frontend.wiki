@@ -256,9 +256,27 @@ Loads user data at the start of entire game, saves game data and saves settings 
 
 **Manager Type**: State Manager
 
-- Manages user progression throughout the game by keeping track  of set of triggered interactions, set of triggered state-change actions, and completed objectives
-- Also manages the game map which contains dynamic information about the objects, characters and other entities in each location.
-- Performs actions: add_item, remove_item, add_mode, remove_mode, complete_objective
+#### Description
+Manages user progression throughout the game by keeping track (1) game map which contains dynamic information about the objects, characters and other entities in each location, (2) game objectives completed (3) triggered interactions - set of triggered interactions, array of triggered state-change actions
+
+#### Properties
+|Property Name | Description | Rationale |
+|:--|:--|:--|
+| `checkpointObjective`| List of objectives in the game, mapped to a boolean of whether or not they've been completed by user. | Keep track of how far user has completed all the objectives for the checkpoint. |
+| `gameMap` | Contains dynamic information about entities (objects, characters, modes, etc.) in each location. ![GameMap](https://user-images.githubusercontent.com/50617144/88262102-26056700-ccfa-11ea-9c98-a63613027521.png) | Keep track of game map as single source of truth about entities the game |
+| `subscribers` | Mapping between game item type ID and manager that handles this item. | Be able to easily contact the managers to rerender particular objects on `add_item`, `remove_item` or mutate actions. |
+| `triggeredInteractions` | Map of interactions and whether or not they have been triggered | Marks talk topics, objects, etc items as having been interacted with, so we can show the check mark on them. |
+| `triggeredStateChangeActions` | Ordered array of state-change actions. State-Change actions are those that change the state of the game map. | Keep track of entire list of state-change actions user has triggered so that whenever we load the game, we can replay these actions and fast-forward the state of the game map. |
+| `updatedLocations` | Set of locations which need to have the notification because they have updates. All locations have notifications at start of game. | To be able to show the location's name as a notification if player has updated the location. |
+
+
+#### State Updating
+This is how state-change actions occur in the game.
+
+![State-Change actions (2)](https://user-images.githubusercontent.com/10327456/88768896-4d52ad00-d1ae-11ea-94d1-c7cbec50286b.png)
+
+
+
 
 ### User State Manager
 
