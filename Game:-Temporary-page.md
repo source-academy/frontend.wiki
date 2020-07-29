@@ -25,13 +25,32 @@ Process all actions given the list of action Ids, which means execute the action
 |`executeGameAction`| Plays 1 action by checking the action type to call the correct manager and passing in the action params | Called by  `fastForwardGameActions` and `processGameActions` |
 
 
-
 ### Awards Manager
 
 **Manager Type**: IGameUI
 
 #### Description
 Given the Awards Mapping from Source Academy Game's Award Mapping object, and the list of awards obtained from User State Manager, be able to render the award, the keys, and the descriptions of each award. 
+
+#### Methods
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+| `fastForwardGameActions` | Executes all actions in order of action ids. |  Called by GameManager at the start to replay all State-Change that occurred when student last played this game. |
+| `processGameActions` | Executes all actions if the condition to execute them is satisfied, and saves the game afterwards. | Called by GameManager to play Game Start Actions, Checkpoint Complete Actions, and Location Actions; called by Dialogue Manager to play in-dialogue actions; and called by Explore mode to have Object/ Bounding Box actions. |
+|||
+| **Helper Methods** |||
+| `processGameAction` |  Executes 1 action if the condition to execute them is satisfied. | Called by `processGameActions` repeatedly to process all actions |
+|`checkCanPlayAction` | Determines whether an action can play. Firstly, the action conditions have to all be satisfied. Secondly, the action has to be either triggered for the first time, or a repeatable action | Called by `processGameAction` |
+|||
+| **Condition Methods** |||
+|`checkAllConditionsSatisfied`| Checks all the condition objects if each condition is satisfied | Called by  `checkCanPlayAction`|
+|`checkConditionSatisfied`| Checks whether 1 condition is satisfied. If the condition is on userstate, then it can be stubbed by story writers. If the condition is on game state, then we look into the Checkpoint Objectives to see if they are satisfied. | Called by `ActionConditionChecker.checkAllConditionsSatisfied` repeatedly to check if all conditions are satisfied |
+|||
+| **Execute Action Methods** |||
+|`executeGameAction`| Plays 1 action by checking the action type to call the correct manager and passing in the action params | Called by  `fastForwardGameActions` and `processGameActions` |
+
+
+
 
 ### Background Manager
 
@@ -210,9 +229,21 @@ Render all sprites of objects in a Game Location onto the Objects Layer as speci
 
 **Manager Type**: Global
 
-- Loads user data at the start of entire game
-- Saves game data every start of checkpoint and every time a series of actions is performed.
-- Saves settings to backend
+#### Description
+Loads user data at the start of entire game, saves game data and saves settings to backend
+
+#### Interaction Diagram
+
+![Save Manager](https://user-images.githubusercontent.com/10327456/88764436-889dad80-d1a7-11ea-88e5-08761cf3b8d9.png)
+
+#### Methods
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+| `loadLastSaveState` | Loads the last save state from backend into Save Manager's fullSaveState | Called by Entry Scene at start of game |
+| `saveGame` | Updates the fullSaveState with information from State Managers and Game Managers, and then sends fullSaveState over to backend. |  Called by Action Manager after series of actions are performed. |
+| `saveSettings` | Updates the settings in fullSaveState, and sends the fullSaveState over to backend |  Called by GameManager on location render. |
+| `saveChapterComplete` | Updates fullSaveState's biggestChapterCompleted, and then sends the fullSaveState over to backend |  Called by Checkpoint Tranisition to mark that a player has completed a chapter. |
+| getter methods | Obtains a particular field in fullSaveState | Called throughout game to retrieve information from last save state |
 
 ### Sound Manager
 
