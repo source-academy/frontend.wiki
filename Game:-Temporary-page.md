@@ -5,7 +5,7 @@
 **Manager Type**: Special
 
 #### Description
-Process all actions given the list of action Ids, which means execute the actions corresponding to the ID's if their conditional is satisfied.
+Process all actions given the list of action Ids, which means (1) Retrieve the corresponding GameAction object from State Manager (2) determine whether or not condition to play those actions are satisfied. (3) If all satisfied, execute these actions. The manager also saves the game after a series of actions are executed.
 
 #### Methods
 | Game Loop Methods | Description | Usage |
@@ -40,9 +40,9 @@ private uiContainer: Phaser.GameObjects.Container | undefined;
 #### Properties
 |Property Name | Description | Rationale |
 |:--|:--|:--|
-|`activePageNumber` | |  |
-|`currActivePage` | |  |
-|`itemsContainer` | |  |
+|`activePageNumber` | The page number that is active for each type of Award page | Keep track of active page for each type of Award page (collectible/achievement) |
+|`currActivePage` | Either the Collectible page or Achievement page |  |
+|`itemsContainer` |  |  |
 |`pageChosenContainer` | |  |
 |`previewContainer` | |  |
 |`scene` | Reference to the phaser scene since different scenes can call this | Access the scene's base managers - input, phase, layer manager |
@@ -339,6 +339,7 @@ Lastly, because we have triggered a state-change action, we have to note the act
 
 **Manager Type**: Global, State Manager
 
-- Manages states related to the user, available regardless of which checkpoint he is at.
-- Stores achievements, collectibles, and assessments completed by the user.
-- Performs action(s): obtain_collectible
+#### Description
+Manages states related to the player, available regardless of which checkpoint player is at. Stores achievements, collectibles, and assessments completed by the user.
+
+
