@@ -346,6 +346,12 @@ This scene uses the students code and display its output on the screen. Complete
 
 Users can set up the game settings from here. Settings are only applied when users click the `Apply Settings` button. Internally, `Settings` contact `Save Manager` to save users settings and necessary managers to apply the settings.
 
+#### Internal Interactions
+
+Below is the architecture and graph of a checkpoint object. This shows how data is encapsulated within the GameCheckpoint type.
+
+![Checkpoint](https://user-images.githubusercontent.com/10327456/88758467-1aeb8480-d19b-11ea-8da2-b7e6f79ceef1.png)
+
 ---
 
 # Workflows
