@@ -462,10 +462,6 @@ Process all actions given the list of action Ids
 Given the Awards Mapping from Source Academy Game's Award Mapping object, and the list of awards obtained from User State Manager, be able to render the award, the keys, and the descriptions of each award. 
 
 
-private uiContainer: Phaser.GameObjects.Container | undefined;
-  private previewContainer: Phaser.GameObjects.Container | undefined;
- 
-
 #### Properties
 |Property Name | Description | Rationale |
 |:--|:--|:--|
