@@ -2,6 +2,8 @@
 
 ### Action Manager
 
+**Manager Type**: Special
+
 #### Description
 Process all actions given the list of action Ids, which means execute the actions corresponding to the ID's if their conditional is satisfied.
 
@@ -25,13 +27,15 @@ Process all actions given the list of action Ids, which means execute the action
 
 
 ### Awards Manager
-- Renders the Awards Menu which displays assets corresponding to user's collectibles and achievements.
-- Implements Game UI as AwardMenu is one of the possible game phases.
 
-**Specification**
-- Given the Awards Mapping (from StateManager), and the list of awards obtained (from UserStateManager), be able to render the award, the keys, and the 
+**Manager Type**: IGameUI
+
+#### Description
+Given the Awards Mapping from Source Academy Game's Award Mapping object, and the list of awards obtained from User State Manager, be able to render the award, the keys, and the descriptions of each award. 
 
 ### Background Manager
+
+**Manager Type**: Layer Renderer
 
 #### Description
 Render the background in a Game Location onto Background Layer as specified by assetKey of the Location in State Manager's game map 
@@ -46,6 +50,8 @@ Render the background in a Game Location onto Background Layer as specified by a
 
 
 ### Bounding Box Manager
+
+**Manager Type**: Layer Renderer, State Observer
 
 #### Description
 Render all rectangular bounding boxes in a Game Location onto the BBox Layer as specified by BBoxProperty in State Manager's game map 
@@ -69,6 +75,8 @@ Render all rectangular bounding boxes in a Game Location onto the BBox Layer as 
 |`handleMutate`|Replaces 1 on-screen bbox sprite with the same character with another property | Called by State Manager on `setBBoxProperty` action|
 
 ### Character Manager
+
+**Manager Type**: Layer Renderer, State Observer
 
 #### Description
 Render all characters in a Game Location onto the Character Layer as specified by Character object in State Manager's game map 
@@ -95,6 +103,8 @@ Render all characters in a Game Location onto the Character Layer as specified b
 
 ### Dialogue Manager
 
+**Manager Type**: Special
+
 #### Description
 
 Renders dialogues as specified by Dialogue object retrieved from State Manager's game map
@@ -117,14 +127,21 @@ Properties
 
 
 ### Escape Manager
+
+**Manager Type**: IGameUI
+
 - Renders the Escape Menu, which provides options for changing user settings and going back to Main Menu.
 - Implements Game UI as EscapeMenu is one of the possible game phases.
 
 ### Input Manager
+
+**Manager Type**: Scene Manager
+
 - Registers all keyboard and mouse event listeners, so that they can be deleted at the end of every scene. 
 
 ### Layer Manager
 
+**Manager Type**: Scene Manager
 
 #### Description
 Keeps a default ordering of layers (e.g Background > ... > Objects > BBox > Characters > ... Effects), and corresponding Phaser Container for each layer. This enables other managers to add game objects to their desired layer. 
@@ -148,6 +165,8 @@ Properties
 | `hideLayer` | Makes layer invisible| |
 
 ### Object Manager
+
+**Manager Type**: Layer Renderer, State Observer
 
 #### Description
 Render all sprites of objects in a Game Location onto the Objects Layer as specified by ObjectProperty in State Manager's game map 
@@ -174,28 +193,46 @@ Render all sprites of objects in a Game Location onto the Objects Layer as speci
 |`makeObjectBlink` |Makes one object blink by calling the Glowing Image's `blink` functions, which makes the image blink | Called  on `make_object_blink` action |
 
 ### Phase Manager
+
+**Manager Type**: Scene Manager
+
 - Performs state transitions by activating and deactivating modes
 - Keeps track of history of previous active states using a stack.
 
 ### Pop Up Manager
+
+**Manager Type**: Layer Renderer
+
 - Renders popups for a specified amount of time
 - Performs actions(s): add_popup
 
 ### Save Manager
+
+**Manager Type**: Global
+
 - Loads user data at the start of entire game
 - Saves game data every start of checkpoint and every time a series of actions is performed.
 - Saves settings to backend
 
 ### Sound Manager
+
+**Manager Type**: Global
+
 - Plays and pauses plays background music throughout the game with the volume specified in user settings
 - Plays sound effects with volume specified in user settings
 
 ### State Manager
+
+**Manager Type**: State Manager
+
 - Manages user progression throughout the game by keeping track  of set of triggered interactions, set of triggered state-change actions, and completed objectives
 - Also manages the game map which contains dynamic information about the objects, characters and other entities in each location.
 - Performs actions: add_item, remove_item, add_mode, remove_mode, complete_objective
 
 ### User State Manager
+
+**Manager Type**: State Manager
+
 - Manages states related to the user, available regardless of which checkpoint he is at.
 - Stores achievements, collectibles, and assessments completed by the user.
 - Performs action(s): obtain_collectible
