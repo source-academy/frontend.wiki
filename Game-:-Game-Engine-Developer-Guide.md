@@ -421,12 +421,12 @@ It contains all API's of gameManager's managers. We apply the Service Locator pa
 **Manager Type**: Special
 
 #### Description
-Process all actions given the list of action Ids, which means (1) Retrieve the corresponding GameAction object from State Manager (2) determine whether or not condition to play those actions are satisfied. (3) If all satisfied, execute these actions. The manager also saves the game after a series of actions are executed.
+Process all actions given the list of action Ids, which means (1) For a given action Id, retrieve the corresponding GameAction object from State Manager (2) determine whether or not condition to play those actions are satisfied. (3) If all conditions are satisfied, execute this actions. (4) Repeat (1-3) for all action Ids given (5) Save the game after series actions are executed.
 
 #### Methods
 | Game Loop Methods | Description | Usage |
 |:--|:--|:--|
-| `fastForwardGameActions` | Executes all actions in order of action ids. |  Called by GameManager at the start to replay all State-Change that occurred when student last played this game. |
+| `fastForwardGameActions` | Executes all actions in order of action ids. |  Called by GameManager at the start to replay all state-change that occurred when student last played this game, so that state of game can reflect students. |
 | `processGameActions` | Executes all actions if the condition to execute them is satisfied, and saves the game afterwards. | Called by GameManager to play Game Start Actions, Checkpoint Complete Actions, and Location Actions; called by Dialogue Manager to play in-dialogue actions; and called by Explore mode to have Object/ Bounding Box actions. |
 |||
 | **Helper Methods** |||
