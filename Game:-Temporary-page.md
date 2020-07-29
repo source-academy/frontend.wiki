@@ -99,7 +99,8 @@ Render all characters in a Game Location onto the Character Layer as specified b
 
 Renders dialogues as specified by Dialogue object retrieved from State Manager's game map
 
-|Variables | Description | Usage |
+Properties
+|Property Name | Description | Usage |
 |:--|:--|:--|
 |`dialogueGenerator`| Class which holds a pointer to the current part and line in the `Dialogue` object, it keeps track of the lines that should play next | Called by `Dialogue Manager` on line change |
 |`dialogueRenderer`| Renderer that displays the green box and flashes text using the typewriter effect | Called by `Dialogue Manager` on line change
@@ -123,10 +124,28 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 - Registers all keyboard and mouse event listeners, so that they can be deleted at the end of every scene. 
 
 ### Layer Manager
-- Creates all layers in order specified by `defaultLayerSequence`.
-- Manages addition of objects into specific layers.
-- Manages visibility and effects for an entire layer.
-- Performs action(s): show_object_layer
+
+
+#### Description
+Keeps a default ordering of layers (e.g Background > ... > Objects > BBox > Characters > ... Effects), and corresponding Phaser Container for each layer. This enables other managers to add game objects to their desired layer. 
+
+Properties
+|Property Name | Description | Usage |
+|:--|:--|:--|
+|`layers`| Mapping between layer name and layer container | We store layers by ID so that other managers can easily put game objects to chosen layer |
+
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+| `addToLayer` | Adds a game object to a specific layer specified by layer name. | Called by many managers to add desired object into specific layer by name. | 
+| `clearLayerContents` | Clears all game objects in 1 layer | Called by many managers to clear a layer so that they can add new game objects to that layer. | 
+| `clearSeveralLayers` | Clears all game objects in several layer | Called by managers to clear several layers at once | 
+| `clearSeveralLayers` | Clears all game objects in all layers | Used to cleanup the scene | 
+|||
+| **Extra Methods** | | |
+| `fadeInLayer` | Fades a layer in| |
+| `fadeOutLayer` | Fades a layer out| |
+| `showLayer` | Makes layer visible| |
+| `hideLayer` | Makes layer invisible| |
 
 ### Object Manager
 
