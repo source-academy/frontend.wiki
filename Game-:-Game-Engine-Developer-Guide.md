@@ -801,6 +801,10 @@ If on the other hand, the state-change involves a location other than the curren
 
 Lastly, because we have triggered a state-change action, we have to note the action id down, so that these actions can be replayed whenever player revisits this checkpoint.
 
+#### How State Observer Responds
+
+<img src="https://user-images.githubusercontent.com/10327456/88821171-ea383900-d1f4-11ea-8ccb-c2439d857778.png" width="400px"/>
+
 
 ### User State Manager (WIP)
 
