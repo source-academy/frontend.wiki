@@ -25,7 +25,7 @@ Process all actions given the list of action Ids, which means execute the action
 |`executeGameAction`| Plays 1 action by checking the action type to call the correct manager and passing in the action params | Called by  `fastForwardGameActions` and `processGameActions` |
 
 
-### Awards Manager
+### Awards Manager (WIP)
 
 **Manager Type**: IGameUI
 
@@ -48,8 +48,6 @@ Given the Awards Mapping from Source Academy Game's Award Mapping object, and th
 |||
 | **Execute Action Methods** |||
 |`executeGameAction`| Plays 1 action by checking the action type to call the correct manager and passing in the action params | Called by  `fastForwardGameActions` and `processGameActions` |
-
-
 
 
 ### Background Manager
@@ -145,14 +143,14 @@ Properties
 |`showNextLine` | Renders one dialogue line, by generating line using `dialogueGenerator`, rendering the text using `dialogueRenderer`, changing the speaker using `speakerRenderer` and processing actions using Action Manager's `processActions`. If no more lines, it resolves the promise and ends the dialogue. | Called by `playWholeDialogue` on start of dialogue and whenever dialogue box is clicked
 
 
-### Escape Manager
+### Escape Manager (WIP)
 
 **Manager Type**: IGameUI
 
 - Renders the Escape Menu, which provides options for changing user settings and going back to Main Menu.
 - Implements Game UI as EscapeMenu is one of the possible game phases.
 
-### Input Manager
+### Input Manager (WIP)
 
 **Manager Type**: Scene Manager
 
@@ -234,7 +232,7 @@ Loads user data at the start of entire game, saves game data and saves settings 
 
 #### Interaction Diagram
 
-![Save Manager](https://user-images.githubusercontent.com/10327456/88764436-889dad80-d1a7-11ea-88e5-08761cf3b8d9.png)
+![Save Manager](https://user-images.githubusercontent.com/10327456/88772376-48442c80-d1b3-11ea-86bc-d99d3287eeef.png)
 
 #### Methods
 | Game Loop Methods | Description | Usage |
@@ -245,7 +243,7 @@ Loads user data at the start of entire game, saves game data and saves settings 
 | `saveChapterComplete` | Updates fullSaveState's biggestChapterCompleted, and then sends the fullSaveState over to backend |  Called by Checkpoint Tranisition to mark that a player has completed a chapter. |
 | getter methods | Obtains a particular field in fullSaveState | Called throughout game to retrieve information from last save state |
 
-### Sound Manager
+### Sound Manager (WIP)
 
 **Manager Type**: Global
 
@@ -286,7 +284,7 @@ If on the other hand, the state-change involves a location other than the curren
 Lastly, because we have triggered a state-change action, we have to note the action id down, so that these actions can be replayed whenever player revisits this checkpoint.
 
 
-### User State Manager
+### User State Manager (WIP)
 
 **Manager Type**: State Manager
 
