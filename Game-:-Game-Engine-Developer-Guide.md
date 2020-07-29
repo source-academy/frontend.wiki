@@ -414,14 +414,27 @@ Is only usable when the scene is `GameManager` scene.
 It contains all API's of gameManager's managers. We apply the Service Locator pattern, where one global class is called to provide services from other classes onto dependencies.
 
 ## Managers
-## Managers
 
 ### Action Manager
 
 **Manager Type**: Special
 
 #### Description
-Process all actions given the list of action Ids, which means (1) For a given action Id, retrieve the corresponding GameAction object from State Manager (2) determine whether or not condition to play those actions are satisfied. (3) If all conditions are satisfied, execute this actions. (4) Repeat (1-3) for all action Ids given (5) Save the game after series actions are executed.
+Process all actions given the list of action Ids
+
+#### Processing Game Actions
+
+(1) For a given action Id, retrieve the corresponding GameAction object from State Manager
+
+(2) Check that action has never been triggered based on `triggeredInteractions`, or action is repeatable. If so proceed to (3)
+
+(3) Check if all conditions to perform this action are satisfied. If so, proceed to (4)
+
+(4) Execute this action.
+
+(5) Repeat (1-4) for all action Ids that need to be processed.
+
+(6) Save the game after series of actions is executed.
 
 #### Methods
 | Game Loop Methods | Description | Usage |
