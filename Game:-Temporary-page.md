@@ -120,7 +120,7 @@ Render all characters in a Game Location onto the Character Layer as specified b
 
 ### Dialogue Manager
 
-**Manager Type**: Special
+**Manager Type**: Layer Renderer
 
 #### Description
 
@@ -286,7 +286,7 @@ Lastly, because we have triggered a state-change action, we have to note the act
 
 ### User State Manager (WIP)
 
-**Manager Type**: State Manager
+**Manager Type**: Global, State Manager
 
 - Manages states related to the user, available regardless of which checkpoint he is at.
 - Stores achievements, collectibles, and assessments completed by the user.
