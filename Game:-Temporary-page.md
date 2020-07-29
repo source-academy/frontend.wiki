@@ -32,23 +32,29 @@ Process all actions given the list of action Ids, which means execute the action
 #### Description
 Given the Awards Mapping from Source Academy Game's Award Mapping object, and the list of awards obtained from User State Manager, be able to render the award, the keys, and the descriptions of each award. 
 
-#### Methods
-| Game Loop Methods | Description | Usage |
-|:--|:--|:--|
-| `fastForwardGameActions` | Executes all actions in order of action ids. |  Called by GameManager at the start to replay all State-Change that occurred when student last played this game. |
-| `processGameActions` | Executes all actions if the condition to execute them is satisfied, and saves the game afterwards. | Called by GameManager to play Game Start Actions, Checkpoint Complete Actions, and Location Actions; called by Dialogue Manager to play in-dialogue actions; and called by Explore mode to have Object/ Bounding Box actions. |
-|||
-| **Helper Methods** |||
-| `processGameAction` |  Executes 1 action if the condition to execute them is satisfied. | Called by `processGameActions` repeatedly to process all actions |
-|`checkCanPlayAction` | Determines whether an action can play. Firstly, the action conditions have to all be satisfied. Secondly, the action has to be either triggered for the first time, or a repeatable action | Called by `processGameAction` |
-|||
-| **Condition Methods** |||
-|`checkAllConditionsSatisfied`| Checks all the condition objects if each condition is satisfied | Called by  `checkCanPlayAction`|
-|`checkConditionSatisfied`| Checks whether 1 condition is satisfied. If the condition is on userstate, then it can be stubbed by story writers. If the condition is on game state, then we look into the Checkpoint Objectives to see if they are satisfied. | Called by `ActionConditionChecker.checkAllConditionsSatisfied` repeatedly to check if all conditions are satisfied |
-|||
-| **Execute Action Methods** |||
-|`executeGameAction`| Plays 1 action by checking the action type to call the correct manager and passing in the action params | Called by  `fastForwardGameActions` and `processGameActions` |
 
+private uiContainer: Phaser.GameObjects.Container | undefined;
+  private previewContainer: Phaser.GameObjects.Container | undefined;
+ 
+
+#### Properties
+|Property Name | Description | Rationale |
+|:--|:--|:--|
+|`activePageNumber` | |  |
+|`currActivePage` | |  |
+|`itemsContainer` | |  |
+|`pageChosenContainer` | |  |
+|`previewContainer` | |  |
+|`scene` | Reference to the phaser scene since different scenes can call this | Access the scene's base managers - input, phase, layer manager |
+|`uiContainer` | |  |
+
+
+
+#### Methods
+| UI Methods | Description | Usage |
+|:--|:--|:--|
+| `activateUI` | Activates the award Menu. |  Called by scenes when `Tab` key is pressed. |
+| `deactivateUI` | Deactivates the award Menu. | Called by scenes when `Tab` key is pressed again. |
 
 ### Background Manager
 
@@ -126,14 +132,14 @@ Render all characters in a Game Location onto the Character Layer as specified b
 
 Renders dialogues as specified by Dialogue object retrieved from State Manager's game map
 
-Properties
+#### Properties
 |Property Name | Description | Usage |
 |:--|:--|:--|
 |`dialogueGenerator`| Class which holds a pointer to the current part and line in the `Dialogue` object, it keeps track of the lines that should play next | Called by `Dialogue Manager` on line change |
 |`dialogueRenderer`| Renderer that displays the green box and flashes text using the typewriter effect | Called by `Dialogue Manager` on line change
 |`speakerRenderer` | Manager which renders the speaker box speaker avatar | Called by `Dialogue Manager` on line change
 
-
+#### Methods
 | Game Loop Methods | Description | Usage |
 |:--|:--|:--|
 | `showDialogue` | Plays out an entire dialogue, orchestrating the change in speakers, lines and in-dialogue actions. | Called in Talk mode and during `show_dialogue` action. | 
@@ -147,18 +153,52 @@ Properties
 
 **Manager Type**: IGameUI
 
+#### Description
+
 - Renders the Escape Menu, which provides options for changing user settings and going back to Main Menu.
 - Implements Game UI as EscapeMenu is one of the possible game phases.
 
-### Input Manager (WIP)
+#### Properties
+|Property Name | Description | Rationale |
+|:--|:--|:--|
+|`bgmVolumeRadioButtons` | |  |
+|`scene` | Reference to the phaser scene since different scenes can call this IGameUI | Access the scene's base managers - input, phase, layer manager |
+|`sfxVolumeRadioButtons` | |  | 
 
-**Manager Type**: Scene Manager
+#### Methods
+| UI Methods | Description | Usage |
+|:--|:--|:--|
+| `activateUI` | Activates the Escape Menu in the scene. |  Called by scenes when `Esc` key is pressed. |
+| `deactivateUI` | Deactivates the Escape Menu in the scene. | Called by scenes when `Esc` key is pressed again. |
 
-- Registers all keyboard and mouse event listeners, so that they can be deleted at the end of every scene. 
+### Input Manager
+
+**Manager Type**: Base Scene Manager
+
+#### Description
+Manages all listeners in the scene. Activates/deactivates these listeners during phase transitions, and destroys all of them at the end of each scene.
+
+#### Properties
+|Property Name | Description | Rationale |
+|:--|:--|:--|
+|`eventListeners` | List of all mouse event listeners | So that all mouse listeners can be temporarily deactivated during transition, and destroyed when scene is done. |
+| `keyboardListeners` | List of all mouse keyboard listeners | So that all keyboard listeners can be temporarily deactivated during transition, and destroyed when scene is done. |
+|`scene` | Reference to the phaser scene to access the scene's input property | Access different Phaser.Scene's input property |
+
+
+#### Methods
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+|`clearListeners` | List of all mouse event listeners | So that all mouse listeners can be temporarily deactivated during transition, and destroyed when scene is done. |
+| `enableKeyboardInput` | List of all mouse keyboard listeners | So that all keyboard listeners can be temporarily deactivated during transition, and destroyed when scene is done. |
+|`enableMouseInput` | List of all mouse event listeners | So that all mouse listeners can be temporarily deactivated during transition, and destroyed when scene is done. |
+|`registerEventListener` | Reference to the phaser scene to access the scene's input property | Access different Phaser.Scene's input property |
+|`registerKeyboardListener` | Reference to the phaser scene to access the scene's input property | Access different Phaser.Scene's input property |
+
 
 ### Layer Manager
 
-**Manager Type**: Scene Manager
+**Manager Type**: Base Scene Manager
 
 #### Description
 Keeps a default ordering of layers (e.g Background > ... > Objects > BBox > Characters > ... Effects), and corresponding Phaser Container for each layer. This enables other managers to add game objects to their desired layer. 
@@ -176,10 +216,10 @@ Properties
 | `clearSeveralLayers` | Clears all game objects in all layers | Used to cleanup the scene | 
 |||
 | **Extra Methods** | | |
-| `fadeInLayer` | Fades a layer in| |
-| `fadeOutLayer` | Fades a layer out| |
-| `showLayer` | Makes layer visible| |
-| `hideLayer` | Makes layer invisible| |
+| `fadeInLayer` | Fades a layer in| As and when effect is needed |
+| `fadeOutLayer` | Fades a layer out| As and when effect is needed |
+| `showLayer` | Makes layer visible|As and when effect is needed  |
+| `hideLayer` | Makes layer invisible| As and when effect is needed |
 
 ### Object Manager
 
@@ -205,23 +245,34 @@ Render all sprites of objects in a Game Location onto the Objects Layer as speci
 | `handleAdd` | Renders 1 object | Called by State Manager on `add_item` action |
 |`handleDelete` |Deletes 1 on-screen object sprite |Called by State Manager on `remove_item` action |
 |`handleMutate`|Replaces 1 on-screen object sprite with another property | Called by State Manager on `setObjProperty` action|
+|||
 | **Action Methods** |||
 | `makeObjectGlow` | Makes one object glow by calling the Glowing Image's `glow` functions, which makes a yellow tint overlay blink | Called on `make_object_glow` action |
 |`makeObjectBlink` |Makes one object blink by calling the Glowing Image's `blink` functions, which makes the image blink | Called  on `make_object_blink` action |
 
-### Phase Manager
+### Phase Manager (WIP)
 
-**Manager Type**: Scene Manager
+**Manager Type**: Base Scene Manager
 
-- Performs state transitions by activating and deactivating modes
-- Keeps track of history of previous active states using a stack.
+#### Description
+Performs state transitions by activating and deactivating modes. Also keeps track of history of previous active states using a stack, so that we can revisit previous active states if needed.
+
 
 ### Pop Up Manager
 
 **Manager Type**: Layer Renderer
 
-- Renders popups for a specified amount of time
-- Performs actions(s): add_popup
+#### Description
+Renders popups for a specified amount of time
+
+#### Methods
+| Game Loop Methods | Description | Usage |
+|:--|:--|:--|
+| `displayPopup` |  Display a popup image on the screen, given an object ID, position, duration and size. |
+|||
+| **Helper Methods** | | |
+| `destroyPopUp` | Destroys the current popup | Called by `renderBackgroundLayerContainer` to render GameLocation's background image |
+
 
 ### Save Manager
 
