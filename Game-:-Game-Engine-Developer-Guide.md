@@ -439,8 +439,8 @@ Process all actions given the list of action Ids
 #### Methods
 | Game Loop Methods | Description | Usage |
 |:--|:--|:--|
-| `fastForwardGameActions` | Executes all actions in order of action ids. |  Called by GameManager at the start to replay all state-change that occurred when student last played this game, so that state of game can reflect students. |
-| `processGameActions` | Executes all actions if the condition to execute them is satisfied, and saves the game afterwards. | Called by GameManager to play Game Start Actions, Checkpoint Complete Actions, and Location Actions; called by Dialogue Manager to play in-dialogue actions; and called by Explore mode to have Object/ Bounding Box actions. |
+| `fastForwardGameActions` | Executes all actions in order of action ids. |  Called by GameManager at the start to replay all state-change that occurred when student last played this game to bring the state to the same as last player's progress  |
+| `processGameActions` | Executes all actions if the condition to execute them is satisfied, and saves the game afterwards. | Called every time actions are triggered - Game Start Actions, Checkpoint Complete Actions, and Location Actions; in-dialogue actions; Object/ Bounding Box actions |
 |||
 | **Helper Methods** |||
 | `processGameAction` |  Executes 1 action if the condition to execute them is satisfied. | Called by `processGameActions` repeatedly to process all actions |
@@ -491,10 +491,13 @@ Render the background in a Game Location onto Background Layer as specified by a
 #### Methods
 | Game Loop Methods | Description | Usage |
 |:--|:--|:--|
-| `renderBackgroundLayerContainer` | Obtains all asset key for a location and renders background image on entire screen |  Called by GameManager on location render, and on `change_background` action |
+| `renderBackgroundLayerContainer` | Obtains all asset key for a location and renders background image on entire screen |  Called by GameManager on location render |
 |||
 | **Helper Methods** | | |
 | `renderBackgroundImage` | Render background image based on asset given key | Called by `renderBackgroundLayerContainer` to render GameLocation's background image |
+|||
+| **Action Methods** | | |
+| `renderBackgroundLayerContainer` | Obtains all asset key for a location and renders background image on entire screen |  On `change_background` action |
 
 
 ### Bounding Box Manager
@@ -502,7 +505,7 @@ Render the background in a Game Location onto Background Layer as specified by a
 **Manager Type**: Layer Renderer, State Observer
 
 #### Description
-Render all rectangular bounding boxes in a Game Location onto the BBox Layer as specified by BBoxProperty in State Manager's game map 
+Renders all rectangular bounding boxes in a Game Location onto the BBox Layer as specified by BBoxProperty in State Manager's game map, and manages the sprites of all bounding boxes.
 
 #### Properties
 |Property Name | Description | Rationale |
@@ -527,7 +530,7 @@ Render all rectangular bounding boxes in a Game Location onto the BBox Layer as 
 **Manager Type**: Layer Renderer, State Observer
 
 #### Description
-Render all characters in a Game Location onto the Character Layer as specified by Character object in State Manager's game map 
+Render all characters in a Game Location onto the Character Layer as specified by Character object in State Manager's game map, and manages the sprites of all characters.
 
 #### Properties
 |Property Name | Description | Rationale |
@@ -651,7 +654,7 @@ Properties
 **Manager Type**: Layer Renderer, State Observer
 
 #### Description
-Render all sprites of objects in a Game Location onto the Objects Layer as specified by ObjectProperty in State Manager's game map 
+Render all sprites of objects in a Game Location onto the Objects Layer as specified by ObjectProperty in State Manager's game map, and manages the sprites of all objects.
 
 #### Properties
 |Property Name | Description | Rationale |
