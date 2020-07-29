@@ -250,13 +250,32 @@ Render all sprites of objects in a Game Location onto the Objects Layer as speci
 | `makeObjectGlow` | Makes one object glow by calling the Glowing Image's `glow` functions, which makes a yellow tint overlay blink | Called on `make_object_glow` action |
 |`makeObjectBlink` |Makes one object blink by calling the Glowing Image's `blink` functions, which makes the image blink | Called  on `make_object_blink` action |
 
-### Phase Manager (WIP)
+### Phase Manager
 
 **Manager Type**: Base Scene Manager
 
 #### Description
 Performs state transitions by activating and deactivating modes. Also keeps track of history of previous active states using a stack, so that we can revisit previous active states if needed.
 
+
+#### Game Phase Transition Management
+
+We use Finite State Machine ([FSM](https://gamedevelopment.tutsplus.com/tutorials/finite-state-machines-theory-and-implementation--gamedev-11867)) model to manage the game phases.
+
+Phases here refers to:
+
+| Phase | In-game Description |
+|-------|---------------------|
+| Menu  | the phase when player can choose between modes, commonly `Talk`, `Explore`, or `Move` 
+| Explore | the phase when 'Explore' mode is active
+| Talk | the phase where 'Talk' mode is active
+| Move | the phase where 'Move' mode is active
+| EscapeMenu | escape screen, where player can changes their settings and return to main menu
+| AwardsMenu | award screen, where player can browse their awards
+| Sequence | other phase in game, includes bringing up notification and dialogue
+
+Internally, we keep a stack of phases to keep track the game phases. Similar to a normal stack, we can perform `pop()` and `push()`, with the additional operation of `swap()` which replace the top element of the stack with the new element.
+ 
 
 ### Pop Up Manager
 
@@ -281,7 +300,27 @@ Renders popups for a specified amount of time
 #### Description
 Loads user data at the start of entire game, saves game data and saves settings to backend
 
+
+
+#### User Progress Loading and Saving
+
+Normally, game engine stores various game states as 'snapshot' to represent game progress. However within this game action, we are at a unique position as actions are the only way that allow for mutation on the game state (adding/removing/mutating item/state). 
+
+This allow us to make _space optimisation_ on how we represent player's progress: a series of completed action's ID.
+
+This leads to the following:
+
+| Type | Method |
+| -----------------| ---------------|
+| Progress Loading | Simulate all completed actions on the initial checkpoint object, which should bring the state to the same as last player's progress 
+| Progress Saving | Store a series of completed action ID
+
+During simulation of completed actions, we skip actions that does not mutate the state, e.g. bring up a dialogue.
+
+
 #### Interaction Diagram
+
+The following is a diagram of when and how loading and saving occurs.
 
 ![Save Manager](https://user-images.githubusercontent.com/10327456/88772376-48442c80-d1b3-11ea-86bc-d99d3287eeef.png)
 
@@ -342,4 +381,18 @@ Lastly, because we have triggered a state-change action, we have to note the act
 #### Description
 Manages states related to the player, available regardless of which checkpoint player is at. Stores achievements, collectibles, and assessments completed by the user.
 
+#### User State and Game State Management
+
+Within the game engine, we differentiate two states: User State and Game State. Specifically,
+
+| Type | Description | Manager |
+|------|-------------|---------|
+| User State | States unrelated to the checkpoint, and exclusive to the player e.g. players' collectible and achievements | User State Manager
+| Game State | States related to the checkpoint, and exclusive to the checkpoint e.g. triggered actions, mapping between ID and properties, players' progress | State Manager 
+
+The two manager acts as single source of truth (SSOT) within the game engine.
+
+As the user state is independent of the checkpoint object and only need to be loaded in once, we load it within the `Entry` scene into the User State Manager. Meanwhile, State Manager is only loaded once checkpoint object is loaded.
+
+NOTE: In implementation, State Manager stores the GameMap directly and mutate it as checkpoint story progresses. This is because GameMap already provides the functionality needed to mutate its properties, and we do not want to replicate the functionality at the State Manager. However, having State Manager storing the GameMap causes many explanation to be difficult to get across. Hence for the sake of simplicity, the explanation within this guide will treat the GameMap and State Manager to be separate.
 
