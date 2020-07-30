@@ -212,8 +212,6 @@ The following must be specified in the main outermost layer of the .txt
 
 The following are paragraphs present in the outermost layer of .txt
 
-***
-
 #### Header:`objectives`
 
 #### Body
@@ -230,6 +228,41 @@ objectives
 Explanation: We define that players must accomplish the tasks `talkToHartin` and `solveThePuzzle` to proceed to next checkpoint.
 
 ***
+
+#### Header:`gameStartActions`
+
+#### Body
+
+Point-listing of actions that whenever student revisits the checkpoint.
+
+Example:
+```
+gameStartActions
+    show_dialogue*(welcomeBack)
+```
+
+Explanation: Whenever the student comes back to play this game, he is shown the `welcomeBack` message.
+
+
+***
+
+#### Header:`checkpointCompleteActions`
+
+#### Body
+
+Point-listing of actions that once student has completed the checkpoint.
+
+Example:
+```
+checkpointCompleteActions
+    show_dialogue(wellDone)
+```
+
+Explanation: When the student has completed the checkpoint, he is shown the `welcomeBack` message.
+
+
+***
+
 
 #### Header: `locations`
 
@@ -565,6 +598,8 @@ Example: `change_location(crashsite)`
 
 Explanation: When this action is executed, players will be placed in the `crashsite` location.
 
+❗Warning: Once you change location, no further dialogues or actions can play after that.
+
 ***
 
 ##### `add_item(category, locationId, entityId)`
@@ -577,7 +612,7 @@ List of possible categories and corresponding entity id.
 | Category | Entity Id |
 |:--|:--|
 | `objects` | objectId |
-| `talkTopics` | dialogueId |
+| `dialogues` | dialogueId |
 | `boundingBoxes` | bboxId |
 | `navigation` | locationId |
 
@@ -586,6 +621,12 @@ List of possible categories and corresponding entity id.
 ##### `change_background(locationId)`
 
 Changes the background of the scene to the background of a particular locationId as specified under main .txt's `locations` paragraph.
+
+***
+
+##### `show_object_layer(show?)`
+
+Shows or hides the object layer depending on whether show is 'true' or 'false'. Usually used to accompany `change_background` to create an effect.
 
 ***
 
@@ -602,21 +643,21 @@ Adds or removes a [game mode](#mode) from a location with locationId `locationId
 
 ***
 
-##### `add_popup(objectId, position, duration)`
+##### `add_popup(objectId, position, duration?, size?)` 
 
-Adds a popup showing the image of `objectId` on a position (`left`, `right`, or `middle`) for a duration of `duration` milliseconds.
-
-***
-
-##### `make_object_glow(objectId)`
-
-If an object with objectId `objectId` is visible on screen, then it will glow yellow to draw players' attention.
+Adds a popup showing the image of `objectId` on a position (`left`, `right`, or `middle`) for an optional duration of `duration` milliseconds with an optional size (`small`, `medium`, or `large`)
 
 ***
 
-##### `make_object_blink(objectId)`
+##### `make_object_glow(objectId, turnOn?)`
 
-If an object with objectId `objectId` is visible on screen, then it will blink to draw players' attention.
+If an object with objectId `objectId` is visible on screen, then it will glow yellow to draw players' attention. Optional parameter `turnOn` can either be true or false to turn on or turn off the glow respectively.
+
+***
+
+##### `make_object_blink(objectId, turnOn?)`
+
+If an object with objectId `objectId` is visible on screen, then it will blink to draw players' attention. Optional parameter `turnOn` can either be true or false to turn on or turn off the glow respectively.
 
 ***
 
