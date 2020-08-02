@@ -14,7 +14,8 @@ Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally
 6. [Workflows](#workflows)
 7. [Managers](#managers)
 8. [Parser](#parser)
-9. [Customise My Room (CMR)](#customise-my-room-cmr)
+9. [Game Manager](#game-manager)
+10. [Customise My Room (CMR)](#customise-my-room-cmr)
 
 ---
 # Important Notes to Know
@@ -327,7 +328,7 @@ Specifically, the following information and data are processed within `Entry`:
 
 ### Game Manager
 
-[WIP]
+The scene that play interact with the most; this is where all the game play occurs. There is no screenshot given because most of the [Features](#features) screenshot is from the `Game Manager` scene. `Game Manager` is responsible of orchestrating the entire game play, location change, etc. The details of which will be discussed under [Game Manager](#game-manager) section.
 
 ### Main Menu
 ![image](https://user-images.githubusercontent.com/50617144/88506649-f3ff4800-d00c-11ea-9646-43e05ff54631.png)
@@ -339,7 +340,7 @@ Users can navigate to other scene from here. This scene should be where we perfo
 ### Room Preview
 ![image](https://user-images.githubusercontent.com/50617144/88507515-2d38b780-d00f-11ea-8151-22e8b499c560.png)
 
-This scene uses the students code and display its output on the screen. Complete workflow is described under `Customise My Room (CMR)` section. Apart from `Game Manager`, this is the only scene that incroporate `Award Menu` and `Escape Menu` feature.
+This scene uses the students code and display its output on the screen. Complete workflow is described under [Customise My Room (CMR)](#customise-my-room-cmr) section. Apart from `Game Manager`, this is the only scene that incroporate `Award Menu` and `Escape Menu` feature.
 
 ### Settings
 ![image](https://user-images.githubusercontent.com/50617144/88506726-2b6df480-d00d-11ea-98a9-fb288e949cef.png)
@@ -950,8 +951,11 @@ The txt file can be highlighted by using the following extension [Source Academy
 - Numbers - All digits
 
 ---
+# Game Manager
 
-## Customise My Room (CMR)
+---
+
+# Customise My Room (CMR)
 ![image](https://user-images.githubusercontent.com/50617144/88507515-2d38b780-d00f-11ea-8151-22e8b499c560.png)
 
 CMR is an extension to the Game, where we allow student to customise their room layout using Source. This section details the complete workflow of CMR. We provide a diagram to explain the overall flow of CMR.
