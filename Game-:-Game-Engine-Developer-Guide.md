@@ -14,7 +14,7 @@ Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally
 6. [Workflows](#workflows)
 7. [Managers](#managers)
 8. [Parser](#parser)
-9. [Game Manager](#game-manager)
+9. [Game Manager](#game-manager-1)
 10. [Customise My Room (CMR)](#customise-my-room-cmr)
 
 ---
@@ -328,7 +328,7 @@ Specifically, the following information and data are processed within `Entry`:
 
 ### Game Manager
 
-The scene that play interact with the most; this is where all the game play occurs. There is no screenshot given because most of the [Features](#features) screenshot is from the `Game Manager` scene. `Game Manager` is responsible of orchestrating the entire game play, location change, etc. The details of which will be discussed under [Game Manager](#game-manager) section.
+The scene that play interact with the most; this is where all the game play occurs. There is no screenshot given because most of the [Features](#features) screenshot is from the `Game Manager` scene. `Game Manager` is responsible of orchestrating the entire game play, location change, etc. The details of which will be discussed under [Game Manager](#game-manager-1) section.
 
 ### Main Menu
 ![image](https://user-images.githubusercontent.com/50617144/88506649-f3ff4800-d00c-11ea-9646-43e05ff54631.png)
