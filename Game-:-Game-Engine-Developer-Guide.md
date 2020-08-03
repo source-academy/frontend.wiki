@@ -67,7 +67,9 @@ Story Simulator accepts the uploading of Txt file, and fed them into the normal 
 
 ### Interaction between Game Engine and Source Academy Front-End
 
-[WIP]
+![InteractionFE](https://user-images.githubusercontent.com/50617144/89149539-5a491500-d58f-11ea-94fa-7f82ea4725a0.png)
+
+Game Engine requires the two information from Front End in order to function. Achievements is used for the `Awards Hall` and `Award Menu`, while Session ID is used to fetch and store student's exclusive information e.g. assessments, game progression, collectibles
 
 ### Interaction between Game Engine and Source Academy Back-End
 
