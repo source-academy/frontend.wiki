@@ -362,6 +362,7 @@ Within the scene, for disabled chapters, a black tint will be overlaid on top of
 2. Chapter has been published
 
 `Chapter Select` obtains the chapter details (title and image preview) from the back end.
+The preview image dimension is **500x700px**. The preview image will be resized to this dimension, so any other ratio will lead to warped chapter preview.
 
 ### Checkpoint Transition
 
