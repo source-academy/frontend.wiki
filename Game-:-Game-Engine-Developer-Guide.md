@@ -61,7 +61,9 @@ The Parser will process the Txt file and output an object that is able to be pro
 
 ### Interaction between Game Engine, Parser, and Story Simulator
 
-[WIP]
+![InteractionStorySim](https://user-images.githubusercontent.com/50617144/89149309-b7909680-d58e-11ea-856e-31eedf77d922.png)
+
+Story Simulator accepts the uploading of Txt file, and fed them into the normal workflow in order to simulate the checkpoint.
 
 ### Interaction between Game Engine and Source Academy Front-End
 
