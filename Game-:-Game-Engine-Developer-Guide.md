@@ -1004,7 +1004,7 @@ Progression to next checkpoint is handled as an interrupt callback in the `Phase
 
 ### Showing/Hiding Character Layer
 
-Character Layer is only shown when it is `Menu Mode`. Other than that, the character layer will be hidden.
+Character Layer is handled as a transition callback in the `Phase Manager`. Character Layer is only shown when it is `Menu Mode`. Other than that, the character layer will be hidden.
 
 ---
 
