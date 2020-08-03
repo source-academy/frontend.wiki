@@ -129,16 +129,17 @@ Awards menu is an in-game menu that can be triggered by user to browse through t
 
 Awards menu is managed by _Awards Manager_, and its transition is managed by _Phase Manager_.
 
-### Escape Menu
-
-![image](https://user-images.githubusercontent.com/50617144/88507467-0ed2bc00-d00f-11ea-9340-a56012fa13fc.png)
-
-Escape menu is an in-game menu that can be triggered by user to navigate to Main Menu, Continue, or apply a new setting to the game.
-Escape menu is managed by _Escape Manager_, and its transition is managed by _Phase Manager_.
-
 ### Characters
 
-[WIP]
+![image](https://user-images.githubusercontent.com/50617144/89146698-0a665000-d587-11ea-9e9e-6fd754df3399.png)
+
+Characters adds an extra depth to the story. The y coordinate of the character is automatically tailored such that the bottom of the sprite touches the bottom edge of the screen. The character sprite is also automatically resized such that its width is fixed.
+
+Character can be placed at different positions (left/middle/right), as well as shows different expressions. Characters shown on the `Menu Mode` will take on the default expression tied to the character.
+
+Characters shows up when user is in `Menu Mode`, or during a dialogue. The characters being shown during `Menu Mode` is stored at Game Location, where as the characters being shown during a dialogue is written along the dialogue script. It is up to the writers whether the two characters (the one that appears in `Menu Mode` and dialogues at the location) are the same character or not.
+
+Characters are managed by [Character Manager](#character-manager). Its transition outside dialogue is managed by [Game Manager](#game-manager-1), while transition within a dialogue is managed by [Dialogue Manager](#dialogue-manager).
 
 ### Chapter and Checkpoint
 
@@ -163,7 +164,18 @@ Due to the sequential unlocking of chapter, it is only necessary to store the la
 
 ![image](https://user-images.githubusercontent.com/50617144/88634046-6f81f780-d0e8-11ea-81e7-e87170a53370.png)
 
-[WIP]
+The primary method to tell the story. Internally, dialogue is a sequence of promises that resolves when user interacts with the dialogue box. Automatically apply the typewriter effect on to the dialogue lines, as well format and position the speaker name in the speaker box.
+
+Whenever `@you` is used within the script, we will make use of the display name of the student, attained from the `name` stored at the Account Information.
+
+Managed by [Dialogue Manager](#dialogue-manager), and its internal working will be explained further under the [Dialogue Manager](#dialogue-manager) section.
+
+### Escape Menu
+
+![image](https://user-images.githubusercontent.com/50617144/88507467-0ed2bc00-d00f-11ea-9340-a56012fa13fc.png)
+
+Escape menu is an in-game menu that can be triggered by user to navigate to Main Menu, Continue, or apply a new setting to the game.
+Escape menu is managed by _Escape Manager_, and its transition is managed by _Phase Manager_.
 
 ### Game Checkpoint, Game Map, Game Location
 
@@ -171,7 +183,7 @@ Game Checkpoint stores Game Map, and Game Map stores Game Locations.
 
 ##### Game Checkpoint
 
-Game Checkpoint stores the starting location of the checkpoint when user first starts the checkpoint. If the checkpoint has been played before i.e. there is a progress stored for this checkpoint, we will not user the starting location, instead we use the last place visited by the user.
+Game Checkpoint stores the starting location of the checkpoint when user first starts the checkpoint. If the checkpoint has been played before i.e. there is a progress stored for this checkpoint, we will not use the starting location, instead we use the last place visited by the user.
 
 Additionally, it also stores the Objectives of the checkpoint.
 
