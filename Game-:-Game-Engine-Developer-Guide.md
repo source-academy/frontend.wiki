@@ -63,7 +63,9 @@ The Parser will process the Txt file and output an object that is able to be pro
 
 ![InteractionStorySim](https://user-images.githubusercontent.com/50617144/89149309-b7909680-d58e-11ea-856e-31eedf77d922.png)
 
-Story Simulator accepts the uploading of Txt file, and fed them into the normal workflow in order to simulate the checkpoint.
+Story Simulator accepts the uploading of Txt file, and fed them into the normal workflow in order to simulate the checkpoint. Note that in the diagram above, the Story Simulator does not upload the Txt file into the AWS S3 server; it is stored locally for story simulation.
+
+Only when assets and Txt files are uploaded through `Asset Uploader` in Story Simulator that the Story Simulator will upload to the AWS S3 server.
 
 ### Interaction between Game Engine and Source Academy Front-End
 
