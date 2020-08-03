@@ -406,9 +406,7 @@ The scene that play interact with the most; this is where all the game play occu
 
 ![image](https://user-images.githubusercontent.com/50617144/88506649-f3ff4800-d00c-11ea-9646-43e05ff54631.png)
 
-Users can navigate to other scene from here. This scene should be where we perform `unlock()` on the WebAudioSoundManager. Explanation of the method can be found [here](https://photonstorm.github.io/phaser3-docs/Phaser.Sound.WebAudioSoundManager.html#unlock__anchor). TLDR; `unlock()` allows us to play sound without waiting for the first user input.
-
-> Whether we perform `unlock()` is always up to debate, and can simply be changed whenever the decision changes.
+Users can navigate to other scene from here.
 
 ### Room Preview
 
