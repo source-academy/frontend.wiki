@@ -89,6 +89,14 @@ We provide a diagram on how action is processed internally. Note that in actuali
 
 An interaction within the game can be loaded with an array of action IDs, in which will be passed to the Game Manager. The Game Manager will then pass the action IDs to Action Manager for the Action Manager to execute the actions associated with the IDs sequentially. In order to obtain the actual action associated with the ID, Action Manager must fetches the action associated with the ID from State Managers. 
 
+##### Fast Forward Actions
+
+This is related to how the game state is stored; based on the completed actions. We can generally divide actions into two types:
+1. **State Changing Action**: Actions that mutate the state of the game e.g. adding a new mode to a location, removing a character from a location, etc.
+2. **Non-state Changing Action**: Actions that does not mutate the state of the game e.g. bring up a dialogue, bring up a notification
+
+Fast forward actions are those that are under _State Changing Action_, and the completed _State Changing Action_ are stored to represent the game state. When the game initialises, the fast forward actions can be executed sequentially to update the initial game state all the way to the latest played state.
+
 ### Autosave
 
 Game progression is saved automatically whenever an action is executed.
@@ -347,11 +355,19 @@ This scene uses the students code and display its output on the screen. Complete
 
 Users can set up the game settings from here. Settings are only applied when users click the `Apply Settings` button. Internally, `Settings` contact `Save Manager` to save users settings and necessary managers to apply the settings.
 
-#### Internal Interactions
+### Internal Interactions
 
 Below is the architecture and graph of a checkpoint object. This shows how data is encapsulated within the GameCheckpoint type.
 
 ![Checkpoint](https://user-images.githubusercontent.com/10327456/88758467-1aeb8480-d19b-11ea-8da2-b7e6f79ceef1.png)
+
+### Start Actions
+
+[WIP]
+
+### Story Complete Actions
+
+[WIP]
 
 ---
 
@@ -454,14 +470,12 @@ Process all actions given the list of action Ids
 | **Execute Action Methods** |||
 |`executeGameAction`| Plays 1 action by checking the action type to call the correct manager and passing in the action params | Called by  `fastForwardGameActions` and `processGameActions` |
 
-
 ### Awards Manager (WIP)
 
 **Manager Type**: IGameUI
 
 #### Description
 Given the Awards Mapping from Source Academy Game's Award Mapping object, and the list of awards obtained from User State Manager, be able to render the award, the keys, and the descriptions of each award. 
-
 
 #### Properties
 |Property Name | Description | Rationale |
@@ -473,8 +487,6 @@ Given the Awards Mapping from Source Academy Game's Award Mapping object, and th
 |`previewContainer` | |  |
 |`scene` | Reference to the phaser scene since different scenes can call this | Access the scene's base managers - input, phase, layer manager |
 |`uiContainer` | |  |
-
-
 
 #### Methods
 | UI Methods | Description | Usage |
@@ -499,7 +511,6 @@ Render the background in a Game Location onto Background Layer as specified by a
 |||
 | **Action Methods** | | |
 | `renderBackgroundLayerContainer` | Obtains all asset key for a location and renders background image on entire screen |  On `change_background` action |
-
 
 ### Bounding Box Manager
 
@@ -552,7 +563,6 @@ Render all characters in a Game Location onto the Character Layer as specified b
 |`handleDelete` |Deletes 1 on-screen character sprite |Called by State Manager on `remove_item` action |
 |`handleMutate`|Replaces 1 on-screen character sprite with the same character id but with another property | Called by State Manager on `move_character` and `update_character` action|
 
-
 ### Dialogue Manager
 
 **Manager Type**: Layer Renderer
@@ -576,7 +586,6 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 | **Helper Methods** | | |
 | `playWholeDialogue` | Starts a promise to play the entire dialogue. Attaches listener to green dialogue box, so that when clicked, it can show the next line. | Main function called by `showDialogue`
 |`showNextLine` | Renders one dialogue line, by generating line using `dialogueGenerator`, rendering the text using `dialogueRenderer`, changing the speaker using `speakerRenderer` and processing actions using Action Manager's `processActions`. If no more lines, it resolves the promise and ends the dialogue. | Called by `playWholeDialogue` on start of dialogue and whenever dialogue box is clicked
-
 
 ### Escape Manager (WIP)
 
@@ -614,7 +623,6 @@ Manages all listeners in the scene. Activates/deactivates these listeners during
 | `keyboardListeners` | List of all mouse keyboard listeners | So that all keyboard listeners can be temporarily deactivated during transition, and destroyed when scene is done. |
 |`scene` | Reference to the phaser scene to access the scene's input property | Access different Phaser.Scene's input property |
 
-
 #### Methods
 | Game Loop Methods | Description | Usage |
 |:--|:--|:--|
@@ -623,7 +631,6 @@ Manages all listeners in the scene. Activates/deactivates these listeners during
 |`enableMouseInput` | List of all mouse event listeners | So that all mouse listeners can be temporarily deactivated during transition, and destroyed when scene is done. |
 |`registerEventListener` | Reference to the phaser scene to access the scene's input property | Access different Phaser.Scene's input property |
 |`registerKeyboardListener` | Reference to the phaser scene to access the scene's input property | Access different Phaser.Scene's input property |
-
 
 ### Layer Manager
 
@@ -705,7 +712,6 @@ Phases here refers to:
 
 Internally, we keep a stack of phases to keep track the game phases. Similar to a normal stack, we can perform `pop()` and `push()`, with the additional operation of `swap()` which replace the top element of the stack with the new element.
  
-
 ### Pop Up Manager
 
 **Manager Type**: Layer Renderer
@@ -720,7 +726,6 @@ Renders popups for a specified amount of time
 |||
 | **Helper Methods** | | |
 | `destroyPopUp` | Destroys the current popup | Called by `renderBackgroundLayerContainer` to render GameLocation's background image |
-
 
 ### Save Manager
 
@@ -952,6 +957,54 @@ The txt file can be highlighted by using the following extension [Source Academy
 
 ---
 # Game Manager
+![image](https://user-images.githubusercontent.com/50617144/89139505-6f16b000-d571-11ea-8dac-7e8f57ff56f3.png)
+
+Game Manager is where the entire game play happens. Many of the managers are entirely dependent on Game Manager, and thus exclusive to the `Game Manager` scene. In general, Game Manager is responsible for the following:
+
+- Dictate condition for showing/hiding character layers 
+- Dictate condition for progressing to the next checkpoint
+- Manages location change, as well as prompting rendering of necessary objects
+- Executes fast forward actions to bring starting game state to last played state
+- Executes start action and story complete action
+- Bring up Location Notification
+
+These duties are helped by the respective managers that are under Game Manager.
+
+### Location Rendering
+
+Game Manager manages the rendering of a location when user navigates to the location. In particular, it does the following:
+
+- Play the BGM of the current location. Even if there is no BGM key attached, will stop the previous BGM.
+- Render the background, objects, bounding boxes, and character layers of the location. These layers are available irregardless of the current `Mode` that user is in, hence needs to be rendered beforehand.
+- Execute fast forward actions, if required
+- Execute start action of chapter, if required
+- Bring up notification, if required
+- Swap phase to Menu Mode
+
+From users' perspective, normal game play starts after phase swap to Menu Mode is done; hence it must be done last.
+
+Fast forward actions and start action is done within location rendering instead of `create()` due to the following reason:
+- Fast forward actions & start action may display something on the screen. If we perform this at `create()`, thus before the location is rendered, the results of the actions will be rendered on top of un-rendered location i.e. black screen. 
+
+### Fast Forward Actions
+
+We sequentially execute fast forward actions to bring the initial game state to the latest played game state. This is only done on the **first** location render i.e. triggered from the `create()` function. This ensures that we do not execute fast forward actions every time.
+
+### Start Action of Chapter
+
+We perform start action of chapter on the **first** location render i.e. triggered from the `create()` action. This obey the definition of start action, where it is only executed when the chapter is loaded.
+
+### Location Notification
+
+Notification is only triggered if the location has a notification update. Notification update is added to the location if there is a recent change to the location (e.g. addition/removal of mode, addition/removal of items) since last visit.
+
+### Progression to Next Checkpoint
+
+Progression to next checkpoint is handled as an interrupt callback in the `Phase Manager`. In other words, we check whether user can progress to the next checkpoint during every phase transition.
+
+### Showing/Hiding Character Layer
+
+Character Layer is only shown when it is `Menu Mode`. Other than that, the character layer will be hidden.
 
 ---
 
