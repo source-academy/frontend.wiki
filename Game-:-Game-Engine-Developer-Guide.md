@@ -73,7 +73,9 @@ Game Engine requires the two information from Front End in order to function. Ac
 
 ### Interaction between Game Engine and Source Academy Back-End
 
-[WIP]
+![InteractionS3BE](https://user-images.githubusercontent.com/50617144/89150651-9ed5b000-d591-11ea-9e8c-ff42eed4cfa5.png)
+
+We use an AWS S3 server to store and fetch assets from. Meanwhile, game progression is stored and fetched from backend. The game progression is stored based on the account information.
 
 ---
 
