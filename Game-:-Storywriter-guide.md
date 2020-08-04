@@ -35,7 +35,7 @@ In order to author a story, the steps are typically the following:
 1. Use [Object Placement](#object-placement) to design a scene, print the generated text file from the console log
 2. Add dialogues and actions onto your checkpoint text file by following the [Txt Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide)
 3. Try out your checkpoint using [Checkpoint Simulator](#checkpoint-simulator)
-4. Upload your text as an asset on S3 (and possibly make PR to bit bucket Repo?) 
+4. Upload your text as an asset on S3 using [Asset Uploader](#asset-uploader) (and possibly make PR to bit bucket Repo?) 
 5. Publish your chapter using [Chapter Simulator](#chapter-simulator) (providing title, open dates, publish status, and component checkpoint files)
 
 ## Story Simulator
