@@ -47,7 +47,7 @@ In the config, we use `Phaser.CANVAS` instead of `Phaser.WEBGL` for our game. Ce
 
 ❗ So do not be surprised if you find some features to not work. 
 
-This decision is made because iOS performance drops when it interacts with _webGL_us, which leads to heavy RAM consumption (double the consumption). Hence, we use `Phaser.CANVAS`.
+This decision is made because iOS performance drops when it interacts with _webGL_, which leads to heavy RAM consumption (double the consumption). Hence, we use `Phaser.CANVAS`.
 
 ### Issues, Bugs, and Progress
 
