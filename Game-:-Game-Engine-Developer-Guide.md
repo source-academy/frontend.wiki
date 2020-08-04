@@ -18,6 +18,7 @@ Source Academy Game Engine uses [Phaser 3](https://phaser.io/phaser3) internally
 8. [Parser](#parser)
 9. [Game Manager](#game-manager-1)
 10. [Customise My Room (CMR)](#customise-my-room-cmr)
+11. [Testing Checklist](#testing-checklist)
 
 ---
 
@@ -1165,4 +1166,8 @@ For CMR, the following constraints must be fulfilled for the storing and fetchin
 
 We realise that Source Academy's mission (or internally known as assessment) fulfills all of the required conditions. Hence, we make use of the Mission system within Source Academy to provide a platform where student can write the code for CMR. This allow students to code in a familiar environment (assessment workspace).
 
-CMR will then fetch the code from the mission to be used to render the `Room Preview` scene. The CMR code is fetched at the `Entry` scene. This means that in order **to reflect the users' code output in CMR require users to refresh their game**.
+CMR will then fetch the code from the mission to be used to render the `Room Preview` scene. The CMR code is fetched at the `Entry` scene. This means that in order **to reflect the users' code output in CMR, users must refresh their game**.
+
+---
+
+# Testing Checklist
