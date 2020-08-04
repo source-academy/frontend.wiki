@@ -671,6 +671,20 @@ Changes background music to bgmId `bgmId`.
 Plays background music with sfxId `sfxId`.
 
 
+***
+
+##### `move_character(characterId, locationId, position?)`
+
+Moves a character from its original location to a new location. You may also change its default position (left, right, center)
+
+***
+
+##### `update_character(characterId, expression)`
+
+Changes the default expression of a character.
+
+***
+
 ### Action Repeatability
 
 By default, actions are only performed once the first time they are triggered. Say, you want `show_dialogue(hi)` to occur every time an object is clicked. You can use the asterisk symbol to mark them as repeatable `*`
