@@ -1171,3 +1171,28 @@ CMR will then fetch the code from the mission to be used to render the `Room Pre
 ---
 
 # Testing Checklist
+
+Until automated testing is in place, please ensure that the following test passes.
+
+### Adding New Feature
+- [ ] If a new feature is added & exposed to story writers, include it in the `mockChapter0.txt` for future testing
+
+### Award Menu
+- [ ] Should be functional at both CMR and normal gameplay.
+- [ ] Can be transitioned into and out smoothly during Start Action and Story Complete Action
+- [ ] Locked achievements/collectibles should have their asset keys hidden
+
+### Escape Manager
+- [ ] Should be functional at both CMR and normal gameplay.
+- [ ] Can be transitioned into and out smoothly during Start Action and Story Complete Action
+- [ ] Apply setting button should functional i.e. apply the settings
+
+### General Test
+- [ ] Trigger all the actions at `mockChapter0.txt` and ensure they are all working properly.
+
+### Sound Manager
+- [ ] BGM transition from one location to another. The previous BGM should fade out.
+- [ ] BGM transition from Main Menu to in-game. The previous BGM should fade out.
+- [ ] While 'Entry' scene is loading, navigate away from `/academy/game`. BGM should not play.
+- [ ] Navigate to another URL, say `/playground`. BGM should stop.
+- [ ] Navigate to another URL and back to the game. BGM should start normally.
