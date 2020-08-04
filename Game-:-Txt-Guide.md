@@ -509,7 +509,6 @@ The simplest body is just a point-listing of lines to be spoken in the dialogue.
 You may nest point-listed actions underneath any line in the dialogue. This causes the actions to be triggered when dialogue line is spoken.
 
 ❗You may not perform the following actions during a dialogue.
-* `change_location` - This can only be used at the end of a dialogue. The workaround is to use `change_background` and `clear_objects` during dialogue.
 * `show_dialogue` - Dialogue is already playing. Use [goto](#parts-and-gotos)'s instead.
 
 #### Speakers
@@ -590,15 +589,15 @@ Explanation: When this action is executed, the task `talkToChieftain` in Objecti
 
 ***
 
-##### `change_location(locationId)`
+##### `preview_location(locationId)`
 
-Changes players' location on the map
+Previews a different location on the map
 
-Example: `change_location(crashsite)`
+Example: `preview_location(crashsite)`
 
-Explanation: When this action is executed, players will be placed in the `crashsite` location.
+Explanation: When this action is executed, players will be shown the background and objects inside the `crashsite` location.
 
-❗Warning: Once you change location, no further dialogues or actions can play after that.
+❗Warning: This is only a preview used for effect purposes. Internally, the player still is inside the original location.
 
 ***
 
