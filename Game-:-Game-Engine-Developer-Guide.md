@@ -39,6 +39,20 @@ All the development of the game engine follows **two** main constraints:
 
 This is a game engine, not an application. While we try our best to make it as modular as possible, there is bound to be high coupling within the game engine.
 
+### Game Engine Locked Features and Limitation
+
+In the config, we use `Phaser.CANVAS` instead of `Phaser.WEBGL` for our game. Certain _Phaser_ features does not work in this configuration, namely:
+- Masks
+- Tint
+
+❗ So do not be surprised if you find some features to not work. 
+
+This decision is made because iOS performance drops when it interacts with _webGL_us, which leads to heavy RAM consumption (double the consumption). Hence, we use `Phaser.CANVAS`.
+
+### Issues, Bugs, and Progress
+
+Issues and bugs report should be reported normally through Github Issues. Please tag the issue with `game` label so the team can identify it easily. For progress on the game development, we dedicate a GitHub [project board](https://github.com/source-academy/cadet-frontend/projects/9) to track progress of development of the game.
+
 ---
 
 # Story Processing Pipeline
