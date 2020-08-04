@@ -463,7 +463,7 @@ Within this architecture, we have single source of truth (SSOT) about the player
 
 ### Global Singletons
 
-The game has two global [singletons](https://en.wikipedia.org/wiki/Singleton_pattern) - `SourceAcademyGame` and `GameGlobalAPI`
+The game has two global [singletons](https://en.wikipedia.org/wiki/Singleton_pattern) - `SourceAcademyGame` and `GameGlobalAPI`. We use singletons to create global state for variables/managers shared across different scenes. This makes global variables easily accessible to managers, without having to pass data down through function parameters.
 
 #### SourceAcademyGame
 
@@ -495,7 +495,7 @@ The following are some global variables and what they do.
 
 Is only usable when the scene is `GameManager` scene.
 
-It contains all API's of gameManager's managers. We apply the Service Locator pattern, where one global class is called to provide services from other classes onto dependencies.
+It contains all API's of gameManager's managers. We apply the Service Locator pattern, where one global class is called to make services and functions easily accessible to other managers.
 
 # Managers
 
@@ -539,7 +539,7 @@ Process all actions given the list of action Ids
 | **Execute Action Methods**    |                                                                                                                                                                                                                                  |                                                                                                                                                                         |
 | `executeGameAction`           | Plays 1 action by checking the action type to call the correct manager and passing in the action params                                                                                                                          | Called by `fastForwardGameActions` and `processGameActions`                                                                                                             |
 
-### Awards Manager (WIP)
+### Awards Manager
 
 ##### Manager Type: IGameUI
 
@@ -551,13 +551,13 @@ Given the Awards Mapping from Source Academy Game's Award Mapping object, and th
 
 | Property Name         | Description                                                        | Rationale                                                                       |
 | :-------------------- | :----------------------------------------------------------------- | :------------------------------------------------------------------------------ |
-| `activePageNumber`    | The page number that is active for each type of Award page         | Keep track of active page for each type of Award page (collectible/achievement) |
-| `currActivePage`      | Either the Collectible page or Achievement page                    |                                                                                 |
-| `itemsContainer`      |                                                                    |                                                                                 |
-| `pageChosenContainer` |                                                                    |                                                                                 |
-| `previewContainer`    |                                                                    |                                                                                 |
+| `activePageNumber`    | The page number that is active for each type of Award page         | Keep track of page number for each type of Award page (collectible/achievement) |
+| `currActivePage`      | Either the Collectible page or Achievement page                    | Keep track of whether the active page is Achievements or Collectibles                                                                                |
+| `itemsContainer`      | A container to hold all the award assets inside the UI container                 |Component of `uiContainer`  We keep track of this to easily destroy this container when unused |                                                                          |
+| `pageChosenContainer` |   A container to the sprite for the "page-chosen" banners at the side of the menu.                                                              |  Component of `uiContainer` We keep track of this to easily destroy this container when unused.            
+| `previewContainer`    |  A container to preview the awards                                                     |  Component of `uiContainer` We keep track of this to easily destroy this container when unused                                                                               |
 | `scene`               | Reference to the phaser scene since different scenes can call this | Access the scene's base managers - input, phase, layer manager                  |
-| `uiContainer`         |                                                                    |                                                                                 |
+| `uiContainer`         |  Holds the entire user interface for Awards                               |   We keep track of this in order to be able to activate and deactivate this container when awards phase is entered. |
 
 ##### Methods
 
