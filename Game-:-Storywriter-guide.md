@@ -15,28 +15,27 @@ Important keywords to know as a story writer
 
 * Source Academy Game
   * Interactive visual novel representing students' CS1101S journey
-  * Comprised of [chapters]()
+  * Comprised of [chapters](#chapters)
 
 * Chapters
   * Main division of the Source Academy game
-  * Released on specified open date (can be specified in [Ground Control](https://sourceacademy.nus.edu.sg/academy/storysimulator))
-  * Comprised of several [checkpoints]()
+  * Released on specified open date (can be specified in [Chapter Simulator](https://sourceacademy.nus.edu.sg/academy/storysimulator))
+  * Comprised of several [checkpoints](#checkpoints)
 
 * Checkpoints
   * Within a chapter, checkpoints are played in progression as previous checkpoint is completed.
   * Basic 'programmable' unit of Source Academy story; every checkpoint is specified using a text-based CSV
-  * Checkpoints are played in order based filename e.g. `chapter0.0txt` > `chapter0.1txt >` > `chapter0.2txt`
   * Checkpoint is a storywriter's tool to place the student in an entirely new scenario within the course of a single chapter.
   * Enables writers to provide students with different set of objectives and also a new map with a different set of locations/objects/dialogues to interact with.
 
 ## Authoring Workflow
 
-In order to author a story, the steps are typically the following:
+These are the steps in authoring a story:
 1. Use [Object Placement](#object-placement) to design a scene, print the generated text file from the console log
 2. Add dialogues and actions onto your checkpoint text file by following the [Txt Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide)
 3. Try out your checkpoint using [Checkpoint Simulator](#checkpoint-simulator)
-4. Upload your text as an asset on S3 using [Asset Uploader](#asset-uploader) (and possibly make PR to bit bucket Repo?) 
-5. Publish your chapter using [Chapter Simulator](#chapter-simulator) (providing title, open dates, publish status, and component checkpoint files)
+4. When you're happy with your checkpoint text, upload your checkpoint text as an asset on S3 using [Asset Uploader](#asset-uploader) (and possibly make PR to bit bucket Repo?) 
+5. After making 1 or more checkpoint text files, you may wrap and publish your chapter by providing title, open date, publish status, and component checkpoint files through the using [Chapter Simulator](#chapter-simulator).
 
 ## Story Simulator
 Story Simulator provides a set of tools to help writers generate the .txt file and simulate a single checkpoint, which they can then upload.
@@ -102,6 +101,6 @@ A place to control and simulate stories which are published to students.
 1. Give a title for chapter
 1. Choose open date for chapter
 1. Choose a background image for the chapter
-1. Choose the checkpoint text files that should make up that chapter
+1. Choose and order the checkpoint text files that should make up that chapter (Possibly give your full chapter a go?)
 1. Adjust whether or not this story should be published.
 1. Hit Save to make changes to your chapter.
