@@ -27,7 +27,7 @@ The information of the raw code, external libraries used, context (among other t
 
 The most up-to-date definition of `debuggerContext` is defined at `src/commons/workspace/WorkspaceTypes.ts`.
 
-```
+```typescript
 export type DebuggerContext = {
   result: any;
   lastDebuggerResult: any;
@@ -41,7 +41,7 @@ By default, all integrated module tab will receive a `props.workspaceLocation` a
 
 Below is an example of how to access the `debuggerContext`.
 
-```
+```typescript
 const SideContentSampleTab = (props: any) => {
   let workspaces = useSelector((state: OverallState) => state.workspaces);
 
@@ -66,7 +66,7 @@ const SideContentSampleTab = (props: any) => {
 We provide sample code as a template. Below, the module tab is spawned when program output is `sample`, and despawned when program output is `unsample`. It simply outputs the program output as its content.
 
 At `SideContentSampleTab.ts`:
-```
+```typescript
 ////////////////////////
 //   React Component  //
 ////////////////////////
@@ -94,7 +94,7 @@ const SideContentSampleTab = (props: any) => {
   );
 };
 ```
-```
+```typescript
 ////////////////////////
 // Spawning Behaviour //
 ////////////////////////
@@ -108,7 +108,7 @@ const toSpawnSampleTab = (debuggerContext: DebuggerContext) => {
   return isToSpawn;
 };
 ```
-```
+```typescript
 ////////////////////////
 //       Package      //
 ////////////////////////
@@ -124,7 +124,7 @@ export default SideContentSampleTab;
 ```
 
 At `SideContentHelper.ts`:
-```
+```typescript
 ...
 const potentialTabs: SideContentTab[] = [sampleTab];
 ...
@@ -180,7 +180,7 @@ On every program run, the `debuggerContext` will be updated automatically. Side 
 
 We pass the `workSpaceLocation` as props into the module tab by directly modifying the JSX element (`body` attribute in `SideContentTab`).
 
-```
+```typescript
 const tabBody: JSX.Element = workspaceLocation
   ? {
       ...tab.body,
