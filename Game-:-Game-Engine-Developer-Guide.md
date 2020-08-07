@@ -569,7 +569,7 @@ Below is the sample text file:
     /locations/deathCube_ext/shields-down.png
 ```
 
-> Assessment's ID can be 
+> Assessment's ID can be obtained by looking at the URL of the assessment itself.
 
 # Managers
 
