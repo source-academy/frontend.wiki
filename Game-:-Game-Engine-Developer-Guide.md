@@ -32,7 +32,7 @@ All the source code of the game engine can be found in `src/features/game` and `
 
 All the development of the game engine follows **two** main constraints:
 
-- Story writers do not need, at all time, required to set up their own local Source Academy i.e. story writing experience must be doable without touching the game engine itself.
+- Story writers **do not need**, at any time, required to set up their own local Source Academy i.e. story writing experience must be doable without touching the game engine itself.
 - Exercise good software principles; primarily extensibility and maintainability. This is an open source project; hence all modifications should be done while keeping these in mind.
 
 ### Word of Caution
@@ -45,13 +45,17 @@ In the config, we use `Phaser.CANVAS` instead of `Phaser.WEBGL` for our game. Ce
 - Masks
 - Tint
 
-❗ So do not be surprised if you find some features to not work. 
+❗ Do not be surprised if you find some features to not work. 
 
-This decision is made because iOS performance drops when it interacts with _webGL_, which leads to heavy RAM consumption (double the consumption). Hence, we use `Phaser.CANVAS`.
+This decision is made because *macOS* **performance drops** when it interacts with _webGL_, which leads to heavy RAM consumption (double the consumption). Hence, we use `Phaser.CANVAS`.
 
-### Issues, Bugs, and Progress
+### Issues, Bugs, Progress, and Reach Goals
 
-Issues and bugs report should be reported normally through Github Issues. Please tag the issue with `game` label so the team can identify it easily. For progress on the game development, we dedicate a GitHub [project board](https://github.com/source-academy/cadet-frontend/projects/9) to track progress of development of the game.
+Issues and bugs report should be reported normally through Github Issues. Please tag the issue with `game` label so the team can identify it easily. 
+
+For progress on the game development, we dedicate a GitHub [project board](https://github.com/source-academy/cadet-frontend/projects/9) to track progress of development of the game.
+
+Reach goals are also documented within the [project board](https://github.com/source-academy/cadet-frontend/projects/9), and titled as **Reach goals**. 
 
 ---
 
@@ -59,7 +63,7 @@ Issues and bugs report should be reported normally through Github Issues. Please
 
 Below is a diagram of how the Game Engine consumes a text file written by the story writers.
 
-[[https://user-images.githubusercontent.com/50617144/88255446-031f8680-cceb-11ea-8bf6-4ffff9b1418c.png]]
+![image](https://user-images.githubusercontent.com/50617144/88255446-031f8680-cceb-11ea-8bf6-4ffff9b1418c.png)
 
 This workflow allows story writer to only care about the [Txt Syntax](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide), and do not need to interact directly with the game engine.
 
@@ -86,13 +90,17 @@ Only when assets and Txt files are uploaded through `Asset Uploader` in Story Si
 
 ![InteractionFE](https://user-images.githubusercontent.com/50617144/89149539-5a491500-d58f-11ea-94fa-7f82ea4725a0.png)
 
-Game Engine requires the two information from Front End in order to function. Achievements is used for the `Awards Hall` and `Award Menu`, while Session ID is used to fetch and store student's exclusive information e.g. assessments, game progression, collectibles
+Game Engine requires the two information from Front End in order to function. Achievements is used for the `Awards Hall` and `Award Menu`, while Session ID is used to fetch and store student's exclusive information e.g. assessments, game progression, collectibles.
+
+Achievements here refer to both the achievements and goals, dependeing on the current architecture of the achievement.
 
 ### Interaction between Game Engine and Source Academy Back-End
 
 ![InteractionS3BE](https://user-images.githubusercontent.com/50617144/89150651-9ed5b000-d591-11ea-9e8c-ff42eed4cfa5.png)
 
 We use an AWS S3 server to store and fetch assets from. Meanwhile, game progression is stored and fetched from backend. The game progression is stored based on the account information.
+
+Assets at AWS S3 server is fetched based on the link to the asset.
 
 ---
 
@@ -109,7 +117,7 @@ That is, the actions are loaded into user interactions. Actions are powerful; th
 
 Actions are managed by _Action Manager_.
 
-##### Action Processing & Triggering
+#### Action Processing & Triggering
 
 We provide a diagram on how action is processed internally. Note that in actuality, `Other Managers` may also refer to `State Manager` if the action requires to mutate the game state.
 
@@ -117,7 +125,7 @@ We provide a diagram on how action is processed internally. Note that in actuali
 
 An interaction within the game can be loaded with an array of action IDs, in which will be passed to the Game Manager. The Game Manager will then pass the action IDs to Action Manager for the Action Manager to execute the actions associated with the IDs sequentially. In order to obtain the actual action associated with the ID, Action Manager must fetches the action associated with the ID from State Managers.
 
-##### Fast Forward Actions
+#### Fast Forward Actions
 
 This is related to how the game state is stored; based on the completed actions. We can generally divide actions into two types:
 
@@ -142,23 +150,23 @@ Awards refer to both _Collectibles_ and _Achievements_.
 Some awards are tied to an asset and rewards student with its _asset key_, which can be used within the _Room Preview_ scene.
 If used, the asset tied to the asset can be used by the user. The associated _asset key_ can be obtained by hovering over the award at `Awards Hall` scene, or at the Awards Menu (under the preview of the asset).
 
-Mapping between an award and the asset is stored at S3, under the name of `awardsMapping.txt`.
+Mapping between an award and the asset is stored at S3, under the name of `awardsMapping.txt`. Please refer to [Text Mapping](#text-mapping) for details on how the `awardsMapping.txt` is written.
 
 ### Awards Menu
 
 ![image](https://user-images.githubusercontent.com/50617144/88507429-fa8ebf00-d00e-11ea-9937-bac91f35e7dc.png)
 
-Awards menu is an in-game menu that can be triggered by user to browse through their awards. Awards menu provides a preview of the award (the title of award, the preview of the asset, the asset key, as well as the awards description.
+Awards menu is an in-game menu that can be triggered by user to browse through their awards. Awards menu provides a preview of the award (the title of award, the preview of the asset, the asset key, as well as the awards description. On hover of the asset key, explanation of the asset key usage will be shown with a pop up.
 
-Awards menu is managed by _Awards Manager_, and its transition is managed by _Phase Manager_.
+Awards menu is managed by [Awards Manager](#awards-manager), and its transition is managed by [Phase Manager](#phase-manager).
 
 ### Characters
 
 ![image](https://user-images.githubusercontent.com/50617144/89146698-0a665000-d587-11ea-9e9e-6fd754df3399.png)
 
-Characters adds an extra depth to the story. The y coordinate of the character is automatically tailored such that the bottom of the sprite touches the bottom edge of the screen. The character sprite is also automatically resized such that its width is fixed.
+Characters adds an extra depth to the story. The y coordinate of the character is automatically tailored such that the bottom of the sprite touches the bottom edge of the screen. The character sprite is also automatically resized based on the scale specified by the story writer.
 
-Character can be placed at different positions (left/middle/right), as well as shows different expressions. Characters shown on the `Menu Mode` will take on the default expression tied to the character.
+Character can be placed at different positions (left/middle/right), as well as shows different expressions. Characters shown on the `Menu Mode` will **take on the default expression** tied to the character.
 
 Characters shows up when user is in `Menu Mode`, or during a dialogue. The characters being shown during `Menu Mode` is stored at Game Location, where as the characters being shown during a dialogue is written along the dialogue script. It is up to the writers whether the two characters (the one that appears in `Menu Mode` and dialogues at the location) are the same character or not.
 
@@ -198,13 +206,13 @@ Managed by [Dialogue Manager](#dialogue-manager), and its internal working will 
 ![image](https://user-images.githubusercontent.com/50617144/88507467-0ed2bc00-d00f-11ea-9340-a56012fa13fc.png)
 
 Escape menu is an in-game menu that can be triggered by user to navigate to Main Menu, Continue, or apply a new setting to the game.
-Escape menu is managed by _Escape Manager_, and its transition is managed by _Phase Manager_.
+Escape menu is managed by [Escape Manager](#escape-manager-wip), and its transition is managed by [Phase Manager](#phase-manager).
 
 ### Game Checkpoint, Game Map, Game Location
 
 Game Checkpoint stores Game Map, and Game Map stores Game Locations.
 
-##### Game Checkpoint
+#### Game Checkpoint
 
 Game Checkpoint stores the starting location of the checkpoint when user first starts the checkpoint. If the checkpoint has been played before i.e. there is a progress stored for this checkpoint, we will not use the starting location, instead we use the last place visited by the user.
 
@@ -214,7 +222,7 @@ Below is the architecture and graph of a checkpoint object. This shows how data 
 
 ![Checkpoint](https://user-images.githubusercontent.com/10327456/88758467-1aeb8480-d19b-11ea-8da2-b7e6f79ceef1.png)
 
-##### Game Map
+#### Game Map
 
 Encapsulate the entire checkpoint information. Game Map stores all the informations exclusive to the checkpoint;
 i.e. image and sound assets, as well as mapping from an ID to its actual object (e.g. Item Id -> Game Action, Item Id -> Character).
@@ -225,7 +233,7 @@ The structure of Game Map is as follows:
 
 Instead of letting individual locations to carry the actual object, we separate the mapping and the assets and store it at the Game Map level. This allows for centralised storing and anticipate the (although unlikely) event that two locations share the same resource. This also allows for resources to be easily moved to another location, or to exist but remain hidden (ie present in the Game Map, but its ID is not present in the location).
 
-##### Game Location
+#### Game Location
 
 ![image](https://user-images.githubusercontent.com/50617144/88513260-8b1ecc80-d01a-11ea-9501-4b0e48a241d9.png)
 
@@ -279,32 +287,31 @@ Various modes that users can engage with within the game. Modes encapsulate ways
 
 Here, users can interact with object placed on the location. Interactions may trigger an action, depending on whether the object is loaded with one or not. Game cursor is set to a custom cursor during this mode. Upon hovering the cursor on interactive object, the cursor will change to alert the player of the interaction. Cursor will change based on whether the interaction has been triggered previously or not.
 
-Explore mode make use of `Activatables`, which can refer to either Objects (managed by _Object Manager_) or bounding boxes (managed by \_Bounding Box Manager) and load them with required functionalities. The functionalities include the cursor change on hover/out, as well triggering the action related to the action ID assigned to the object.
+Explore mode make use of `Activatables`, which can refer to either Objects (managed by [Object Manager](#object-manager)) or bounding boxes (managed by [Bounding Box Manager](#bounding-box-manager)) and load them with required functionalities. The functionalities include the cursor change on hover/out, as well triggering the action related to the action ID assigned to the object.
+
+On interact, any effect of the `Activatables` will be triggered e.g glowing effect.
 
 Upon exiting the mode, Explore mode disables these functionalities and reset the cursor back to normal. This is because interaction with objects are limited to the Explore Mode, and should not be triggered when user are in other modes.
 
-All interacted objects are kept track by _StateManager_.
+All interacted objects are kept track by [StateManager](#state-manager).
 
 #### Menu
 
 ![image](https://user-images.githubusercontent.com/50617144/88507106-3d9c6280-d00e-11ea-85fa-74a4ef18cdd2.png)
 
-Users are able to choose from selection of modes available to the location. The possible modes are fetched from _State Manager_. Interaction with any of the mode button will essentially trigger a phase transition to the new mode.
+Users are able to choose from selection of modes available to the location. The possible modes are fetched from [State Manager](#state-manager). Interaction with any of the mode button will essentially trigger a phase transition to the new mode.
 
 #### Move
 
 ![image](https://user-images.githubusercontent.com/50617144/88507124-4ab95180-d00e-11ea-94ae-f9012df0cb1d.png)
 
-Users are able to choose to navigate to other locations by selecting the options given. The possible navigation are fetched from _State Manager_ and used for preview. Upon hovering of any of the location button, this mode automatically sets a preview of the location on the left side. This mode shows the location `name` instead of its `id`.
-
-The preview make use of a `Phaser` mask to crop the image to fit the preview frame. In `Phaser`, masks within a container do not stack, rather they **overwrite** one another. As our _Layer Manager_ is container based, we cannot add the masks into the scene by using the _Layer Manager_. Due to this, we separately manage the tweening of the mask.
+Users are able to choose to navigate to other locations by selecting the options given. The possible navigation are fetched from [State Manager](#state-manager) and used for preview. Upon hovering of any of the location button, this mode automatically sets a preview of the location on the left side. This mode shows the location `name` instead of its `id`.
 
 #### Sequence
 
 This is a mode where dialogue and notification operates in, and transitioned to automatically whenever a dialogue or notification is triggered. This mode is meant to cater to modes that requires it for other modes to be inactive (e.g. Dialogue should not be triggered while Move mode is active).
 
-This mode essentially leverage the fact that there is only one mode that can be active at any one time; hence making it into a separate mode will allow
-_Phase Manager_ to ensure that while `Sequence` mode is active, no other modes is active. This allow us to display interactions that users cannot skip via interacting with other modes.
+This mode essentially leverage the fact that there is only one mode that can be active at any one time; hence making it into a separate mode will allow [Phase Manager](#phase-manager) to ensure that while `Sequence` mode is active, no other modes is active. This allow us to display interactions that users cannot skip (e.g. skipping via interacting with other modes).
 
 #### Talk
 
@@ -312,13 +319,15 @@ _Phase Manager_ to ensure that while `Sequence` mode is active, no other modes i
 
 Users can choose `Talk Topics`, which is dialogue topics available for users to choose from. Once interacted, the game will transition to `Sequence` mode, followed by bringing up the associated dialogue. Once the dialogue is finished, it will transition back into `Talk` Mode.
 
-All interacted talk topics are tracked by _State Manager_.
+All interacted talk topics are tracked by [State Manager](#state-manager).
 
 ### Notification
 
 ![image](https://user-images.githubusercontent.com/50617144/88507211-7d634a00-d00e-11ea-9e08-aac207007a87.png)
 
-A notification that display the location name when users navigate to the location. Notification only appears if there is an update to the location since the last time users visited it e.g. new dialogue, new objects, or new characters. This is to allow users to recognise that they have made progression in the story.
+A notification that display a message on top of the screen. It resides within the [Sequence](#sequence) mode, hence other modes UI will be deactivated before transitioning to the notification. 
+
+In game, notification is used to display location name when users navigate to the location. Notification only appears if there is an update to the location since the last time users visited it e.g. new dialogue, new objects, or new characters. This is to allow users to recognise that they have made progression in the story.
 
 Notification make use similar functionality to Dialogue, in that it uses the same dialogue box as its UI component.
 
@@ -328,9 +337,15 @@ Notification make use similar functionality to Dialogue, in that it uses the sam
 
 A pop up that display an image for a duration to the user. Pop ups are able to be shown on the left/middle/right of the screen, and able to be shown in small/medium/large size. At a position (e.g. left screen), only one pop up can be shown at any one time i.e. the previous pop up at the position will be destroyed. This is to prevent multiple pop ups laying on top of one another. Story writers can use this to briefly display an object found by the player, highlighting an object, etc.
 
+### Prompt
+
+Prompt is another type of pop up that appear on the side of the screen. The main difference between prompt and Pop Up is that, prompt offer **choices** to the user. When the user clicks on one of the options, the Prompt will return the index of the selected option.
+
+In game, prompt is used to asks whether user wants to navigate to the assessment page or not. If 'Yes', then a new window tab with the assessment URL will be opened. If 'No', then nothing will happen. 
+
 ### Start Actions
 
-Start Actions are executed **once** when the game first initialises. In other words, Start Actions are executed when the game first loads, regardless of the location or the state that the game is in. Story writers can use this feature to highlight/inquire facts that is relevant throughout the checkpoint.
+Start Actions are executed **once** when the checkpoint first initialises. In other words, Start Actions are executed when the checkpoint first loads, regardless of the location or the state that the game is in. Story writers can use this feature to highlight/inquire facts that is relevant throughout the checkpoint.
 
 ### Story Complete Actions
 
@@ -377,6 +392,7 @@ Within the scene, for disabled chapters, a black tint will be overlaid on top of
 2. Chapter has been published
 
 `Chapter Select` obtains the chapter details (title and image preview) from the back end.
+
 The preview image dimension is **500x700px**. The preview image will be resized to this dimension, so any other ratio will lead to warped chapter preview.
 
 ### Checkpoint Transition
@@ -497,17 +513,75 @@ Is only usable when the scene is `GameManager` scene.
 
 It contains all API's of gameManager's managers. We apply the Service Locator pattern, where one global class is called to make services and functions easily accessible to other managers.
 
+### Text Mapping
+
+The game engine depends on certain mapping. In order to keep it flexible and not hard-coded within the code, we save the mapping within S3, where staff/writers can freely update the text file to include/remove mappings.
+All mappings are stored under the `stories/` directory under S3.
+
+#### awardsMapping.txt
+
+Awards Mapping is determined based on the content of `awardsMapping.txt`. It has the following format:
+
+```
+collectibles
+    <award id>
+        <asset key>, <asset URL>, <award title>, <award description>
+
+achievements
+    <award id>
+        <asset key>, <asset URL>, <award title>, <award description>
+```
+
+The award needs to be assigned to an award type i.e. collectibles or achievements. Below is the sample text file:
+
+```
+collectibles
+    cookies
+        cookies-award, /images/cookies.png, Cookies, Cookies are delicious!
+    computer
+        computer-award, /objects/cmd-monitor03/normal.png, Computer, Computer is advanced technology
+
+achievements
+    1
+        place-award, /images/2d-2018-1st-place.png, Rune Master, This is an award you get for obtaining rune master
+    2
+        popular-award, /images/2d-2018-1st-popular.png, Popular, Wow, Mr. Popular! :)
+```
+
+> For achievement's award ID, the ID is assigned by the Source Academy's Achievement System. The mapping must make use of the said ID.
+ 
+#### roomPreviewMapping.txt
+
+The CMR default background make use of the mapping to determine the default background to be used. It has the following format:
+
+```
+<assessment ID>
+    <asset URL>
+```
+
+Below is the sample text file:
+
+```
+405
+    /locations/yourRoom-dim/normal.png
+
+404
+    /locations/deathCube_ext/shields-down.png
+```
+
+> Assessment's ID can be 
+
 # Managers
 
 ### Action Manager
 
-##### Manager Type: Special
+#### Manager Type: Special
 
-##### Description
+#### Description
 
 Process all actions given the list of action Ids
 
-##### Processing Game Actions
+#### Processing Game Actions
 
 (1) For a given action Id, retrieve the corresponding GameAction object from State Manager
 
@@ -521,7 +595,7 @@ Process all actions given the list of action Ids
 
 (6) Save the game after series of actions is executed.
 
-##### Methods
+#### Methods
 
 | Game Loop Methods             | Description                                                                                                                                                                                                                      | Usage                                                                                                                                                                   |
 | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -541,25 +615,25 @@ Process all actions given the list of action Ids
 
 ### Awards Manager
 
-##### Manager Type: IGameUI
+#### Manager Type: IGameUI
 
-##### Description
+#### Description
 
 Given the Awards Mapping from Source Academy Game's Award Mapping object, and the list of awards obtained from User State Manager, be able to render the award, the keys, and the descriptions of each award.
 
-##### Properties
+#### Properties
 
-| Property Name         | Description                                                        | Rationale                                                                       |
-| :-------------------- | :----------------------------------------------------------------- | :------------------------------------------------------------------------------ |
-| `activePageNumber`    | The page number that is active for each type of Award page         | Keep track of page number for each type of Award page (collectible/achievement) |
-| `currActivePage`      | Either the Collectible page or Achievement page                    | Keep track of whether the active page is Achievements or Collectibles                                                                                |
-| `itemsContainer`      | A container to hold all the award assets inside the UI container                 |Component of `uiContainer`  We keep track of this to easily destroy this container when unused |                                                                          |
-| `pageChosenContainer` |   A container to the sprite for the "page-chosen" banners at the side of the menu.                                                              |  Component of `uiContainer` We keep track of this to easily destroy this container when unused.            
-| `previewContainer`    |  A container to preview the awards                                                     |  Component of `uiContainer` We keep track of this to easily destroy this container when unused                                                                               |
-| `scene`               | Reference to the phaser scene since different scenes can call this | Access the scene's base managers - input, phase, layer manager                  |
-| `uiContainer`         |  Holds the entire user interface for Awards                               |   We keep track of this in order to be able to activate and deactivate this container when awards phase is entered. |
+| Property Name         | Description                                                                      | Rationale                                                                                                         |
+| :-------------------- | :------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| `activePageNumber`    | The page number that is active for each type of Award page                       | Keep track of page number for each type of Award page (collectible/achievement)                                   |
+| `currActivePage`      | Either the Collectible page or Achievement page                                  | Keep track of whether the active page is Achievements or Collectibles                                             |
+| `itemsContainer`      | A container to hold all the award assets inside the UI container                 | Component of `uiContainer`  We keep track of this to easily destroy this container when unused                    |  |
+| `pageChosenContainer` | A container to the sprite for the "page-chosen" banners at the side of the menu. | Component of `uiContainer` We keep track of this to easily destroy this container when unused.                    |
+| `previewContainer`    | A container to preview the awards                                                | Component of `uiContainer` We keep track of this to easily destroy this container when unused                     |
+| `scene`               | Reference to the phaser scene since different scenes can call this               | Access the scene's base managers - input, phase, layer manager                                                    |
+| `uiContainer`         | Holds the entire user interface for Awards                                       | We keep track of this in order to be able to activate and deactivate this container when awards phase is entered. |
 
-##### Methods
+#### Methods
 
 | UI Methods     | Description                 | Usage                                             |
 | :------------- | :-------------------------- | :------------------------------------------------ |
@@ -568,13 +642,13 @@ Given the Awards Mapping from Source Academy Game's Award Mapping object, and th
 
 ### Background Manager
 
-##### Manager Type: Layer Renderer
+#### Manager Type: Layer Renderer
 
-##### Description
+#### Description
 
 Render the background in a Game Location onto Background Layer as specified by assetKey of the Location in State Manager's game map
 
-##### Methods
+#### Methods
 
 | Game Loop Methods                | Description                                                                        | Usage                                                                                |
 | :------------------------------- | :--------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
@@ -588,19 +662,19 @@ Render the background in a Game Location onto Background Layer as specified by a
 
 ### Bounding Box Manager
 
-##### Manager Type: Layer Renderer, State Observer
+#### Manager Type: Layer Renderer, State Observer
 
-##### Description
+#### Description
 
 Renders all rectangular bounding boxes in a Game Location onto the BBox Layer as specified by BBoxProperty in State Manager's game map, and manages the sprites of all bounding boxes.
 
-##### Properties
+#### Properties
 
 | Property Name | Description                                                                                  | Rationale                                                                                                                                 |
 | :------------ | :------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
 | `bboxes`      | Mapping between bbox ID and activatable bounding boxes that are present on screen right now. | Indexed by bbox ID so that when updates need to be called on certain bboxes, we can easily rerender/remove this bounding box from screen. |
 
-##### Methods
+#### Methods
 
 | Game Loop Methods          | Description                                                                                               | Usage                                                                             |
 | :------------------------- | :-------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
@@ -616,19 +690,19 @@ Renders all rectangular bounding boxes in a Game Location onto the BBox Layer as
 
 ### Character Manager
 
-##### Manager Type: Layer Renderer, State Observer
+#### Manager Type: Layer Renderer, State Observer
 
-##### Description
+#### Description
 
 Render all characters in a Game Location onto the Character Layer as specified by Character object in State Manager's game map, and manages the sprites of all characters.
 
-##### Properties
+#### Properties
 
 | Property Name        | Description                                                                                  | Rationale                                                                                                                          |
 | :------------------- | :------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
 | `characterSpriteMap` | Mapping between character ID and sprites of Characters that are present on screen right now. | Indexed by character ID so that when updates need to be called on certain characters, we can easily rerender/remove this character |
 
-##### Methods
+#### Methods
 
 | Game Loop Methods                                 | Description                                                                                                                                                                 | Usage                                                                                      |
 | :------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
@@ -645,13 +719,13 @@ Render all characters in a Game Location onto the Character Layer as specified b
 
 ### Dialogue Manager
 
-##### Manager Type: Layer Renderer
+#### Manager Type: Layer Renderer
 
-##### Description
+#### Description
 
 Renders dialogues as specified by Dialogue object retrieved from State Manager's game map
 
-##### Properties
+#### Properties
 
 | Property Name       | Description                                                                                                                          | Usage                                       |
 | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------ |
@@ -659,7 +733,7 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 | `dialogueRenderer`  | Renderer that displays the green box and flashes text using the typewriter effect                                                    | Called by `Dialogue Manager` on line change |
 | `speakerRenderer`   | Manager which renders the speaker box speaker avatar                                                                                 | Called by `Dialogue Manager` on line change |
 
-##### Methods
+#### Methods
 
 | Game Loop Methods   | Description                                                                                                                                                                                                                                                                                         | Usage                                                                                   |
 | :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
@@ -671,14 +745,14 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 
 ### Escape Manager (WIP)
 
-##### Manager Type: IGameUI
+#### Manager Type: IGameUI
 
-##### Description
+#### Description
 
 - Renders the Escape Menu, which provides options for changing user settings and going back to Main Menu.
 - Implements Game UI as EscapeMenu is one of the possible game phases.
 
-##### Properties
+#### Properties
 
 | Property Name           | Description                                                                | Rationale                                                      |
 | :---------------------- | :------------------------------------------------------------------------- | :------------------------------------------------------------- |
@@ -686,7 +760,7 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 | `scene`                 | Reference to the phaser scene since different scenes can call this IGameUI | Access the scene's base managers - input, phase, layer manager |
 | `sfxVolumeRadioButtons` |                                                                            |                                                                |
 
-##### Methods
+#### Methods
 
 | UI Methods     | Description                               | Usage                                             |
 | :------------- | :---------------------------------------- | :------------------------------------------------ |
@@ -695,13 +769,13 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 
 ### Input Manager
 
-##### Manager Type: Base Scene Manager
+#### Manager Type: Base Scene Manager
 
-##### Description
+#### Description
 
 Manages all listeners in the scene. Activates/deactivates these listeners during phase transitions, and destroys all of them at the end of each scene.
 
-##### Properties
+#### Properties
 
 | Property Name       | Description                                                        | Rationale                                                                                                          |
 | :------------------ | :----------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
@@ -709,7 +783,7 @@ Manages all listeners in the scene. Activates/deactivates these listeners during
 | `keyboardListeners` | List of all mouse keyboard listeners                               | So that all keyboard listeners can be temporarily deactivated during transition, and destroyed when scene is done. |
 | `scene`             | Reference to the phaser scene to access the scene's input property | Access different Phaser.Scene's input property                                                                     |
 
-##### Methods
+#### Methods
 
 | Game Loop Methods          | Description                                                        | Usage                                                                                                              |
 | :------------------------- | :----------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
@@ -721,9 +795,9 @@ Manages all listeners in the scene. Activates/deactivates these listeners during
 
 ### Layer Manager
 
-##### Manager Type: Base Scene Manager
+#### Manager Type: Base Scene Manager
 
-##### Description
+#### Description
 
 Keeps a default ordering of layers (e.g Background > ... > Objects > BBox > Characters > ... Effects), and corresponding Phaser Container for each layer. This enables other managers to add game objects to their desired layer.
 
@@ -747,19 +821,19 @@ Properties
 
 ### Object Manager
 
-##### Manager Type: Layer Renderer, State Observer
+#### Manager Type: Layer Renderer, State Observer
 
-##### Description
+#### Description
 
 Render all sprites of objects in a Game Location onto the Objects Layer as specified by ObjectProperty in State Manager's game map, and manages the sprites of all objects.
 
-##### Properties
+#### Properties
 
 | Property Name | Description                                                                             | Rationale                                                                                                                              |
 | :------------ | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
 | `objects`     | Mapping between object ID and activatable objects that are present on screen right now. | Indexed by object ID so that when updates need to be called on certain objects, we can easily rerender/remove this object from screen. |
 
-##### Methods
+#### Methods
 
 | Game Loop Methods             | Description                                                                                                     | Usage                                                                                 |
 | :---------------------------- | :-------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------ |
@@ -779,13 +853,13 @@ Render all sprites of objects in a Game Location onto the Objects Layer as speci
 
 ### Phase Manager
 
-##### Manager Type: Base Scene Manager
+#### Manager Type: Base Scene Manager
 
-##### Description
+#### Description
 
 Performs state transitions by activating and deactivating modes. Also keeps track of history of previous active states using a stack, so that we can revisit previous active states if needed.
 
-##### Game Phase Transition Management
+#### Game Phase Transition Management
 
 We use Finite State Machine ([FSM](https://gamedevelopment.tutsplus.com/tutorials/finite-state-machines-theory-and-implementation--gamedev-11867)) model to manage the game phases.
 
@@ -805,13 +879,13 @@ Internally, we keep a stack of phases to keep track the game phases. Similar to 
 
 ### Pop Up Manager
 
-##### Manager Type: Layer Renderer
+#### Manager Type: Layer Renderer
 
-##### Description
+#### Description
 
 Renders popups for a specified amount of time
 
-##### Methods
+#### Methods
 
 | Game Loop Methods  | Description                                                                           | Usage                                                                                |
 | :----------------- | :------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------- |
@@ -822,13 +896,13 @@ Renders popups for a specified amount of time
 
 ### Save Manager
 
-##### Manager Type: Global
+#### Manager Type: Global
 
-##### Description
+#### Description
 
 Loads user data at the start of entire game, saves game data and saves settings to backend
 
-##### User Progress Loading and Saving
+#### User Progress Loading and Saving
 
 Normally, game engine stores various game states as 'snapshot' to represent game progress. However within this game action, we are at a unique position as actions are the only way that allow for mutation on the game state (adding/removing/mutating item/state).
 
@@ -843,13 +917,13 @@ This leads to the following:
 
 During simulation of completed actions, we skip actions that does not mutate the state, e.g. bring up a dialogue.
 
-##### Interaction Diagram
+#### Interaction Diagram
 
 The following is a diagram of when and how loading and saving occurs.
 
 ![Save Manager](https://user-images.githubusercontent.com/10327456/88772376-48442c80-d1b3-11ea-86bc-d99d3287eeef.png)
 
-##### Methods
+#### Methods
 
 | Game Loop Methods     | Description                                                                                                                     | Usage                                                                           |
 | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------ |
@@ -861,20 +935,20 @@ The following is a diagram of when and how loading and saving occurs.
 
 ### Sound Manager (WIP)
 
-##### Manager Type: Global
+#### Manager Type: Global
 
 - Plays and pauses plays background music throughout the game with the volume specified in user settings
 - Plays sound effects with volume specified in user settings
 
-##### State Manager
+#### State Manager
 
 **Manager Type**: State Manager
 
-##### Description
+#### Description
 
 Manages user progression throughout the game by keeping track of SSOT - game map which contains dynamic information about the objects, characters and other entities in each location. Also keeps track of user progression throughout the game by updating checkpoint objectives completed, full set of interactions triggered by user, and array of triggered state-change actions.
 
-##### Properties
+#### Properties
 
 | Property Name                 | Description                                                                                                                                                                                                       | Rationale                                                                                                                                                                                 |
 | :---------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -885,7 +959,7 @@ Manages user progression throughout the game by keeping track of SSOT - game map
 | `triggeredStateChangeActions` | Ordered array of state-change actions. State-Change actions are those that permanently change the state of the game map.                                                                                          | Keep track of entire list of state-change actions user has triggered so that whenever we load the game, we can replay these actions and fast-forward to the newest state of the game map. |
 | `updatedLocations`            | Set of locations which need to have the notification because they have updates. Note: All locations have notifications at start of game.                                                                          | Keep set of updated locations to notify players that location has been updated. (Players see this as the green notif with location's name when visiting an updated location)              |
 
-##### State Updating
+#### State Updating
 
 This is how state-change actions occur in the game.
 
@@ -901,19 +975,19 @@ If on the other hand, the state-change involves a location other than the curren
 
 Lastly, because we have triggered a state-change action, we have to note the action id down, so that these actions can be replayed whenever player revisits this checkpoint.
 
-##### How State Observer Responds
+#### How State Observer Responds
 
 <img src="https://user-images.githubusercontent.com/10327456/88821171-ea383900-d1f4-11ea-8ccb-c2439d857778.png" width="400px"/>
 
 ### User State Manager (WIP)
 
-##### Manager Type: Global, State Manager
+#### Manager Type: Global, State Manager
 
-##### Description
+#### Description
 
 Manages states related to the player, available regardless of which checkpoint player is at. Stores achievements, collectibles, and assessments completed by the user.
 
-##### User State and Game State Management
+#### User State and Game State Management
 
 Within the game engine, we differentiate two states: User State and Game State. Specifically,
 
@@ -994,11 +1068,11 @@ Base entities such as `objects` and `bounding boxes` typically perform the follo
 - Parse actions and register actions into gameMap, and place their actionIds inside the entity property.
 - Possibly add the entity to a particular location where it should be found.
 
-##### Parser Converter
+#### Parser Converter
 
 Class that converts any string into int/enum used in the game.
 
-##### Parsing Actions
+#### Parsing Actions
 
 Actions, like most entities also have ID's and have an Object representation format.
 A string such as `add_item(objects, room, car, 3)` will be converted to an action object such as the following:
@@ -1021,11 +1095,11 @@ Unlike most entities, the action has **action IDs** are not defined by the story
 
 The class, **Parser Validator**, validates the Checkpoint object before it is played by the engine. It ensures two things:
 
-##### 1. No duplicate Item ID.
+#### 1. No duplicate Item ID.
 
 It does this by keeping a set of ID's and checking whenever you add a new one, that the set of ID's is unique and has not been previously declared. Otherwise, error is thrown.
 
-##### 2. Declaration of all variables based on correct type.
+#### 2. Declaration of all variables based on correct type.
 
 Some lines in the text file require that variables of certain type be declared. e.g. `show_dialogue(hi)` means that `hi` must be a valid dialogue ID, or `change_location(hallway)` means that hallway is an actual location ID.
 
@@ -1137,15 +1211,23 @@ The rationale of adding verification is due to the flexibility of `create_image`
 
 As we do not want to discount students who has the integrity of attaining the awards, we provide a way to check for authenticity of awards.
 
-### Future Improvements: Visiting Others' Room
+### Default Background
 
-This idea is meant to improve on the social aspect of the game, where students can visit each others' room. The current `CMR` workflow provides, to a degree, support for this. Internally, we propose that visiting another room can be translated to simply fetching another student's code and executing it in the place of the original code.
+The background used within the CMR changes as students complete their assessments. The default background of CMR is based on the assessment that fulfilled the following:
+
+> Submitted assessment that has the most recent close date
+
+We use the assessment ID that fulfilled the requirement to determine the default backgroud of CMR. If there is no mapping for that ID, we use a fallback, that is submitted assessment with the next closest close date.
+
+We will continue using this rule until we find a valid mapping. If there is no valid mapping, we use the default background of CMR instead.
+
+The mapping between an assessment ID and the background to be used is stored at S3 under the name `roomPreviewMapping.txt`. The details of which can be seen under [Text Mapping](#text-mapping).
 
 ### Game API in Source
 
 The Source API for game functionalities are at `game.js` at [modules repo](https://github.com/source-academy/modules/tree/master/lib). In order to use it within the code, simply import the necessary functions to be used.
 
-```
+```typescript
 import { .... } from 'game';
 
 // Your Code
@@ -1158,6 +1240,10 @@ The `game.js` require parameters to run with, which is provided through JS-slang
 #### Students' code evaluation in JS-slang
 
 We make use of `runInContext` function, provided by JS-slang, to run the student code and the library with the required context. Notably, `runInContext` also update the context everytime it is run.
+
+`runInContext` behaviour is to append a new frame to its `.nativeStorage.globals` on every run, which implies more and more memory is consumed to store the frames created on every `runInContext` execution. 
+
+For `update()`, we need to run `runInContext` as often as the game FPS, which would lead to _out of memory_ error due to the `runInContext` behaviour. Thus, we **replace the current context with the updated one instead of appending it** to workaround the behaviour.  
 
 #### Students' code requirement
 
@@ -1186,7 +1272,7 @@ CMR will then fetch the code from the mission to be used to render the `Room Pre
 
 # Testing Checklist
 
-Until automated testing is in place, please ensure that the following test passes.
+Until automated testing is in place, please ensure that the following test passes. These are what usually 'breaks' after changes.
 
 ### Adding New Feature
 - [ ] If a new feature is added & exposed to story writers, include it in the `mockChapter0.txt` for future testing
