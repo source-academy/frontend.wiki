@@ -16,6 +16,7 @@ For game related documentation, please refer to the followings:
 
 ## Projects
 The list of projects are shown below.
+#### [[Achievement System|Achievement System Developer Guide]]
 #### [[Collaborative Editing|Collaborative Editing]]
 #### [[Dynamic Module|Dynamic Module]]
 #### [[Environment Model Visualiser|Environment Model Visualiser]]
