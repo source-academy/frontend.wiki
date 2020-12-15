@@ -127,6 +127,15 @@ We provide sample code as a template. Below, the module tab is spawned when prog
 At `SideContentSampleTab.ts`:
 
 ```typescript
+import { IconNames } from '@blueprintjs/icons';
+import * as React from 'react';
+import { useSelector } from 'react-redux';
+
+import { OverallState } from '../application/ApplicationTypes';
+import { DebuggerContext } from '../workspace/WorkspaceTypes';
+import { isCurrentlyActive,isEmptyDebuggerContext } from './SideContentHelper';
+import { SideContentTab } from './SideContentTypes';
+
 ////////////////////////
 //   React Component  //
 ////////////////////////
@@ -160,7 +169,7 @@ const SideContentSampleTab = (props: any) => {
 
 // Outside the react component
 const toSpawnSampleTab = (debuggerContext: DebuggerContext) => boolean {
-  if (debuggerContext.result.value === 'unsample') {
+  if (debuggerContext.result === undefined || debuggerContext.result.value === 'unsample') {
     return false;
   }
   const isToSpawn = isCurrentlyActive('Sample', debuggerContext.workspaceLocation)
@@ -185,6 +194,8 @@ export default SideContentSampleTab;
 
 At `SideContentHelper.ts`:
 ```typescript
+import { sampleTab } from './SideContentSampleTab';
+
 ////////////////////////
 //     Integration    //
 ////////////////////////
