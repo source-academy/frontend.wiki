@@ -168,7 +168,7 @@ const SideContentSampleTab = (props: any) => {
 ////////////////////////
 
 // Outside the react component
-const toSpawnSampleTab = (debuggerContext: DebuggerContext) => boolean {
+const toSpawnSampleTab = (debuggerContext: DebuggerContext): boolean => {
   if (debuggerContext.result === undefined || debuggerContext.result.value === 'unsample') {
     return false;
   }
