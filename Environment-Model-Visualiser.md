@@ -35,7 +35,7 @@ Proper test cases should be introduced in the future. In the interim, below are 
 
 ![Sample Result 3](https://i.imgur.com/bZLCuUG.png)
 
-**Code Sample 4** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=MYewdgzgLgBApjAvDANgS2gCgIwBoYBM%2B6WAzPgCz4CsAlLQNwBQEcUA%2BgBZwCGAJpjj5uTFB5oUYiVLj16zUJFgAzJDAAOEgE45cBRkyXQYAc3UkoewsQxWAHkgB8Me5RoKWbLrwGnhvtKSQVKm8obGsACeFnaYWmi6eIS0%2BDGILlGGrBziwXlSWQGiWYZMAEQARtq8ANYaIGhgsNw15QxAA))
+**Code Sample 4** ([link](https://share.sourceacademy.nus.edu.sg/cuuww))
 
 ![Sample Result 4](https://i.imgur.com/7C51Kxg.png)
 
