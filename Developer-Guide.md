@@ -72,7 +72,6 @@ pages/
   academy/
     dashboard/        <-- /academy/dashboard/ page
     grading/          <-- /academy/grading/ page
-    subcomponents/    <-- store mini components only used by /academy/
   playground/
 ```
 
@@ -476,8 +475,6 @@ This section is to track the dependencies between pages (if any), as well as its
 - MissionControl depends on XMLParser
 
 ### 9.5. Academy
-
-Also contain AcademyNavigationBar component.
 
 - AcademyNavigationBar depends on Assessment
 - AcademyNavigationBar depends on NotificationBadge
