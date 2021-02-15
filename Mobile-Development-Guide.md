@@ -3,7 +3,7 @@ For the optimal mobile experience, it is highly recommended to add Source Academ
 #### Android Devices
 1. Navigate to *https://sourceacademy.nus.edu.sg* on your mobile Chrome browser.
 2. Click on the dropdown menu at the top right corner.
-3. Select the "Add to Home screen" option and add the icon to your Home screen.
+3. Select the "Install app" option and add the icon to your Home screen.
 
 #### IOS Devices
 1. Navigate to *https://sourceacademy.nus.edu.sg* on your mobile Safari browser.
@@ -12,7 +12,7 @@ For the optimal mobile experience, it is highly recommended to add Source Academ
 
 
 ## Pull Request Review Guide
-With the introduction of the Mobile Workspace component, contributors and reviewers are required to perform the following ***manual browser resizing checks*** to ensure that the responsive features of the app are working as intended. This is an additional step on top of the current UI snapshot testing suite with Jest and Enzyme.
+With the introduction of the Mobile Workspace component, contributors and reviewers are required to perform the following ***manual browser resizing checks*** in major PRs to ensure that the responsive features of the app are working as intended. This is an additional step on top of the current UI snapshot testing suite with Jest and Enzyme.
 
 ### Setting up a local live demo on your mobile device
 1. Set up cadet-frontend on your computer (see the [README.md](https://github.com/source-academy/cadet-frontend) file).
@@ -53,9 +53,9 @@ Currently, there is a single breakpoint at 768px. Manual resizing checks should 
     - The only exception is when the 'Stepper' tab is selected. When clicking the 'Run' tab while on the 'Stepper' tab, the app will remain on the 'Stepper' tab and display the Stepper output instead.
 
 5. Setting Editor Breakpoints
-    - *(this feature has yet to be tested and documented on the mobile playground)*
+    - Editor breakpoints work as expected, and the 'Resume' and 'Stop' buttons (under the settings tab) work properly.
 
 6. Orientation Change
-    - Rotating the device from portrait to landscape should trigger a Blueprint Dialog component with the following message: "Please turn back to portrait orientation!"
+    - Rotating the device from portrait to landscape should trigger a Blueprint Dialog component with the following message: "Please turn back to portrait orientation!" (this will not popup if landscape orientation width >768px and loads the normal desktop workspace)
     - Refreshing the page while in landscape should still display the above message.
     - The message should disappear upon returning to the portrait orientation.
