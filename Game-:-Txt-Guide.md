@@ -22,6 +22,7 @@ Table of Contents
        - [Dialogue Actions](#dialogue-actions)
        - [Speakers](#speakers)
        - [Parts and goto's](#parts-and-gotos)
+       - [Prompts](#prompts)
        - [Interpolation](#interpolation)
 - [Action Guide](#action-guide)
   - [Action execution order](#action-execution-order)
@@ -197,7 +198,33 @@ modes: talk, move, explore
 
 This line describes the value for a particular configuration such as the value of `startingLoc` (starting location) or the list of game modes in a location. In case the value is a comma-listing, the order of values typically don't matter.
 
+### 6. Comments
 
+You can comment out lines or sections of lines using `//` and `/* */` as in most programming languages.
+
+#### single-line comments
+
+`//` ignores all characters occuring after it in the same line.
+
+```
+objectives
+    checkedScreen
+    // talkedToLokKim1
+    // talkedToLokKim2
+    // talkedToLokKim3
+```
+
+#### multi-line comments
+
+`/* */` ignores characters between `/*` and `*/`, possibly spanning multiple lines.
+
+```
+objectives
+    checkedScreen
+    /* talkedToLokKim1
+    talkedToLokKim2
+    talkedToLokKim3 */
+```
 
 ## Main .txt
 
@@ -552,13 +579,42 @@ You have reached part two.
 
 Explanation: This dialogue has three parts. Part `9`, being listed first, will be played first. After playing `Welcome to Source Academy`, it reaches `goto 2`. This means the dialogue will now play part `2` - `You have reached part two`. That's the end. Part `1` will never be reached.
 
-Currently, there is no good use for it besides segmenting your dialogue into parts. However, this feature is put in place to pave the way for "choices" which can show a different part depending on what response a player clicks on when prompted.
+#### Prompts
+
+You can also use user prompts to jump between dialogue parts, depending on what choice a player selects when prompted.
+
+Example:
+
+```
+1
+@narrator
+Welcome to Source Academy
+    prompt: Which part next?
+        Part 2 -> goto 2
+        Part 3 -> goto 3
+        Again! -> goto 1
+2
+@narrator
+This is part 2.
+3
+@narrator
+This is part 3.
+```
+
+Explanation: This dialogue again has 3 parts. After playing `Welcome to Source Academy`, the player sees a user prompt with the title `Which part next?` and 3 options: `Part 2`, `Part 3` and `Again!`. If the user selects `Part 2` or `Part 3`, parts `2` or `3` of the dialogue will be played respectively. If the user selects  `Again!`, all of part `1` (including the prompt) will be played again.
+
+Note: Prompt boxes have fixed size. Although no hard character limits are enforced, the following recommended limits should be adhered to, to avoid overflow:
+
+- Prompt title text: 70 characters
+- Prompt choice text: 15 characters
+- Number of prompt choices: 5
 
 #### Interpolation
 
 You may interpolate student's name into the script using `{name}` which gets replaced with their Luminus names.
 
 ## Action Guide
+
 As we've seen, actions can be performed by various entities, such as locations, objects, bounding boxes, and even during dialogues. 
 
 
@@ -568,6 +624,7 @@ If there is a listing of many actions, they are performed sequentially.
 
 
 ### Entities that can trigger actions
+
 | Entity | How to specify/attach action | When action is triggered|
 |:--|:--|:--|
 |Locations | Nest point-listed actions under the location paragraph's `action` header | When location is visited|
