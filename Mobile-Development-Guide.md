@@ -87,3 +87,7 @@ Currently, there is a single breakpoint at 768px. Manual resizing checks should 
     - Rotating the device from portrait to landscape should trigger a Blueprint Dialog component with the following message: "Please turn back to portrait orientation!" (this will not popup if landscape orientation width >768px and loads the normal desktop workspace)
     - Refreshing the page while in landscape should still display the above message.
     - The message should disappear upon returning to the portrait orientation.
+
+7. Android Keyboard Up
+    - Reason: The Android soft keyboard affects the mobile browser viewport height, which may cause UI bugs. These tests ensure that such bugs do not resurface.
+    - The bottom MobileSideContent tab bar does NOT float on top of the Android keyboard when the Android keyboard is up (i.e. it remains at the bottom of the screen, and can only be seen when the user scrolls down)
