@@ -20,4 +20,6 @@ There you should be able to find the OAuth apps. If you are deploying locally fo
 ![OAuth apps](https://user-images.githubusercontent.com/47176493/111125847-04b8fa00-85ad-11eb-95fd-e8b3f67300e2.png)
 
 Find the REACT_APP_GITHUB_CLIENT_ID variable in the .env file. Set it to the Client ID.\
-![image](https://user-images.githubusercontent.com/47176493/111123783-b4d93380-85aa-11eb-9a47-1ce93fe0c938.png)
+![image](https://user-images.githubusercontent.com/47176493/112078901-2f610f00-8bba-11eb-91f6-4e6a08cd9fe2.png)
+
+Set REACT_APP_GITHUB_OAUTH_PROXY_URL variable below it to the url of the backend address where the OAuth proxy is saved. Check the backend documentation or with the team to find out where it is currently hosted.
