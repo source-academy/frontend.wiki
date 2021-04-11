@@ -19,7 +19,7 @@ The list of projects are shown below.
 #### [[Achievement System|Achievement System Developer Guide]]
 #### [[Collaborative Editing|Collaborative Editing]]
 #### [[Dynamic Module|Dynamic Module]]
-#### [[List Visualizer|List Visualizer]]
+#### [[Data Visualizer|Data Visualizer]]
 #### [[Environment Model Visualiser|Environment Model Visualiser]]
 #### [[Grading|Grading]]
 #### [[Inspector|Inspector]]
