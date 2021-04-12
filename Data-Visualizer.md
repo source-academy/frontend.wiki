@@ -68,3 +68,7 @@ The way that `draw_data` invokes this is via `JsSlangHelper.visualizeList`, whic
 ### ListVisualizer.clear
 
 `ListVisualizer.clear` is used to reset the list visualizer's state whenever the code is re-run, so as to clear the drawings.
+
+## Future work
+- Arrows between structures. When calling `draw_data(a, pair(a, a))`, just draw an instance of a, and draw arrows from the second structure.
+- Turn into a module based on the Dynamic Module system
