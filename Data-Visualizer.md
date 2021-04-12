@@ -11,6 +11,14 @@ For example, the following will generate a single step containing two drawings, 
 ```js
 draw_data(list(1,2,3), list(4,5,6));
 ```
+![](https://i.imgur.com/hevDU6S.png)
+
+The following snippet shows how the different steps are shown when `draw_data` is called multiple times.
+
+```js
+for_each(draw_data, build_list(3, i => build_list(i + 1, x => x)));
+```
+![](https://i.imgur.com/0Rmglof.png)
 
 # Code structure
 
