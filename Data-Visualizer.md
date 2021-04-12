@@ -55,7 +55,7 @@ The data visualizer also makes use of:
 ## Summary
 
 The main outfacing code is in `ListVisualizer.tsx`, where the static functions `init`, `drawData`, and `clear` are exposed.
-This is used by the corresponding side content React component ` (the one responsible for rendering the content of the draw data tool at the right side of Source Academy Playground) to render the drawings of the data.
+This is used by the corresponding side content React component (the one responsible for rendering the content of the draw data tool at the right side of Source Academy Playground) to render the drawings of the data.
 
 What happens in a single "run" of the code in Source Academy is:
 1. WorkplaceSaga cleans up the environment, and calls `ListVisualizer.clear` to reset the list visualizer's state.
