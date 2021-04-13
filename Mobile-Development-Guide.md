@@ -11,21 +11,30 @@ For the optimal mobile experience, it is highly recommended to add Source Academ
 3. Select the "Add to Home Screen" option and add the icon to your Home screen.
 
 ## Mobile Developer Guide
-#### Packages
+### Packages
 - react-responsive (for responsive browser features, such as breakpoint detection)
 - react-draggable (for the draggable Repl component)
+- react-simple-keyboard (for custom keyboard row)
 
-#### Current mobile-friendly features
-- Introduced responsiveness to the Playground workspace
-- Users are able to add Source Academy as a Progressive Web App to their mobile homescreen
+### Current mobile-friendly features
+- Introduced responsiveness to the Playground workspace.
+- Users are able to add Source Academy as a Progressive Web App to their mobile home screen.
+- Collapsible Custom Keyboard which allows user to key in symbol more easily on mobile devices.
 
-#### Current Implementation
+### Current Implementation
+#### rendering mobile workspace
 - There is currently one breakpoint handled inside the React app (768px)
     - We are currently using react-responsive (`useMediaQuery` and `MediaQuery`) to detect when the browser width goes below 768px
     - Components are conditionally rendered based on this boolean
     - A quick search of `useMediaQuery`, `MediaQuery` or the `isMobileBreakpoint` boolean inside the `src` directory will show all the places where components are conditionally rendered based on this breakpoint
+#### Mobile Keyboard
+- Uses `react-simple-keyboard`, see the [documentation](https://hodgef.com/simple-keyboard/documentation/)
+- uses only the `onKeypress` method so keyboard buffer is not stored unlike the usual implementation given in the documentation.
+- only target at the `editorRef` being passed to it, currently there are Workspace Editor(Playground/Mission), Repl Editor and SourceCast Editor
+    - rely on the AceEditor insert and navigate method. In the future, if more AceEditor input field are needed, pass the ref to the keyboard. 
+    - If it is a normal input field, additional implementation is needed. (This decision is made for simplicity so that we do not need to keep different buffer for different editor. Also, in SourceAcademy, code/symbol input are rare except AceEditor)
 
-#### Challenges
+### Challenges
 Some major challenges are listed here:
 - Android soft keyboard up causes the viewport height to shrink (iOS does not have this issue). We cannot use viewport units to style the mobile related components. Also, the bottom MobileSideContentTabs will be pushed up together with the Android keyboard.
     - This is currently handled by a series of React effects inside Mobile Workspace to update the browser meta viewport height, and CSS on Android devices
@@ -33,11 +42,12 @@ Some major challenges are listed here:
 - Different mobile browser behaviour across OS and browsers.
 - Changing mobile browser standards.
     
-#### Future Extensions
+### Future Extensions
 - The addition of a tablet breakpoint, and tablet friendly features
 - Offline Playground in the progressive web app
 - UI and UX improvements based on user feedback
 - New ideas for utilising the new Modules System (e.g. QR code scanner, camera related features, etc.)
+
 
 ## Pull Request Review Guide
 With the introduction of the Mobile Workspace component, contributors and reviewers are required to perform the following ***manual browser resizing checks*** in major PRs to ensure that the responsive features of the app are working as intended. This is an additional step on top of the current UI snapshot testing suite with Jest and Enzyme.
