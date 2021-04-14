@@ -7,6 +7,9 @@ For developer guide, please refer to this [page](https://github.com/source-acade
 ## Coding Standard
 For coding standard, please refer to this [page](https://github.com/source-academy/cadet-frontend/wiki/Coding-Standard).
 
+## Progressive Web App Setup
+For instructions on how to setup the progressive web app, please refer to this [page](https://github.com/source-academy/cadet-frontend/wiki/Progressive-Web-App-Setup)
+
 ## Game
 For game related documentation, please refer to the followings:
 #### [Game Engine Developer Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Game-Engine-Developer-Guide)
