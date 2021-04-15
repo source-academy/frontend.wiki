@@ -27,7 +27,9 @@ After the objects are initialised and the dimensions/coordinates are calculated,
 ## Limitations
 
 - **Testing**: While there is snapshot testing implemented currently, it may not be very comprehensive and complete. It may be possible for wrong/broken layouts to pass the tests. By nature, testing of this tool may ultimately require visual inspection. It is not clear how to programatically verify the visual 'correctness'.
-- **Arrows**: The current implementation of arrows has room for improvement. Due to the various possible types and arrangements of where the arrow is pointing `from` and `to`, it is not trivial to devise a generic way/algorithm to handle all these cases. There may very well be cases where the arrow may end up looking 'funky' or weird. With that being said, it should still point `from` and `to` the correct targets.
+- **Arrows**: The current implementation of arrows has room for improvement. Due to the various possible types and arrangements of where the arrow is pointing `from` and `to`, it is not trivial to devise a generic way/algorithm to handle all these cases. Furthermore, in complicated visualizations, numerous overlapping arrows/lines make it hard to discern which belongs to which. There may very well be cases where the arrow may end up looking 'funky' or weird. With that being said, it should still point `from` and `to` the correct targets.
+- **Garbage Collected Functions**: Over the course of the program's execution, many functions may be created. However, it may so happen that they are no longer referenced in later parts of the program, following which they will be garbage collected. Our tool will hence be unable to visualize such functions.
+
 
 ## Testing
 
@@ -47,5 +49,5 @@ For a more comprehensive test, manual visual inspection may still be required. W
 * Show array indexes
 * Downloading visualizations
 * Arrows (see above)
-* Testing (see above) 
-
+* Testing (see above)
+* Garbage Collected Functions (see above) - this should be toggle-able, as no GC may mean performance issues for programs that heavily use TCO for example
