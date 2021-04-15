@@ -1,29 +1,32 @@
 ## Overview
 
-This tool generates drawings of the environment model of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://www.comp.nus.edu.sg/~cs1101s/sicp/chapters/52).
+This tool generates drawings of the environment model of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://source-academy.github.io/sicp/chapters/3.2.html).
 
 To generate the model, select a breakpoint in the gutter on the left, then run the program. Click the "Env Visualizer" button to switch to the environment model tab and view the model. 
 
-Function objects can be clicked on to view their associated parameters and function body. 
-Data structures are visualised using  the box-and-pointer-notation. Each compound object is shown as a pointer to a box. 
-The box for a pair has two parts, the left part containing the head of the pair and the right part containing the tail.
+Function objects can be hovered over to view their associated parameters and function body. 
+Data structures such as arrays and pairs are visualised using the box-and-pointer-notation. Each compound object is shown as a pointer to a box. 
+The box for a pair has two parts, the left containing the head and the right containing the tail.
 The box for an array comprises multiple parts, each representing the corresponding index in the array. 
-Arrows linking different data structures can be hovered over to see where they link to.
+Arrows linking different data structures can be hovered over to see clearer where they point to.
 
 ## Technical Details
 
-The visualiser depends closely on the Inspector module to function. Whenever the interpreter meets a breakpoint, the current program context is sent to both the debugger and the visualiser. The model drawn therefore closely mirrors the breakdown of the program as shown in the inspector panel. View the [Inspector page of the js-slang repo](https://github.com/source-academy/js-slang/wiki/Inspector) for more information on how the context is obtained.
+The visualiser works closely with JS Slang. Whenever the interpreter meets a breakpoint, the current program context is sent to both the debugger and the visualiser. The visualizer receives the context in the form of an `EnvTree`, which represents all of the frames created in the program's execution. Each node in the tree represents a frame, which in turn is a table of bindings (as defined in the textbook). The parent pointer of each node is hence a pointer to its enclosing environment. The tree is rooted at the node representing the global function bindings.
 
-The visualiser runs on HTML's Canvas API and the [ConcreteJS helper framework](http://www.concretejs.com/). The core logic is in a single JS file, at [`externalLibs/env_visualizer/visualizer.js`](https://github.com/source-academy/cadet-frontend/blob/master/public/externalLibs/env_visualizer/visualizer.js).
+The visualizer depends on [`KonvaJS`](https://konvajs.org/) and its corresponding `React` bindings from [`react-konva`](https://konvajs.org/docs/react/index.html). The feature resides under `src/features/envVisualizer` and is exposed via [`EnvVisualizer.tsx`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/EnvVisualizer.tsx) in that directory.
 
+We make use of Typescript and try to follow OOP concepts with JS ES6 classes. Drawing logic and dimension calculations etc pertaining to a certain type of value (array, for example) are encapsulated within their own class files. Overall, this has led to better correctness, extensibility, maintainability, and collaboration (its predecessor was a single file with ~3K LoC).
 
-Data structures (lists and pairs) are drawn recursively. In each iteration, we draw the existing pair. Then, we check the head and tail of the pair to see if its contents are a primitive, function, or another data structure. If primitive, we simply fill in that value to the pair. Else if function, we draw the arrow from the pair to the function object. Else, it must be another data object and we recursively draw that.
+For a rough outline, we have a `Layout` class which encapsulates the canvas and calculations. The [`Layout`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/EnvVisualizerLayout.tsx) contains an array of [`Level`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Level.tsx)s, where the `Level`s each contain an array of [`Frame`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Frame.tsx)s. A `Frame` has [`Binding`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Binding.tsx)s, which consists of a key (string) and the associated data. The data can be of any type: functions, arrays, pairs, etc. Hence, we have [wrapper classes](https://github.com/source-academy/cadet-frontend/tree/master/src/features/envVisualizer/components/values) for each of these types, encapsulating the logic for dimension calculations and drawing for that specific type.
+
+These calculations (how wide and high, what coordinates to place) are done mostly in the constructor. Hence, the order of initialising the objects is important, as there are dependencies such as "I want to place myself slightly to the right of my left sibling" and "my height is determined by the sum of heights of my children" etc.
+
+After the objects are initialised and the dimensions/coordinates are calculated, `Layout.draw()` is invoked, which in turns triggers a cascade of `draw()` invocations in its children and their children etc.
 
 ## Limitations
 
-Due to how the interpreter works, function frames that have finished execution are removed and discarded from the frame stack. The context passed to the visualiser (and the interpreter), and consequently the model drawn, is hence missing these frames. This means that the environment model drawn shows all currently active frames, rather than all frames that have been rendered up to that point.
-
-Within the data structures themselves, there is an issue that needs to be fixed. All pairs have a fixed length and therefore long strings stored in pairs will exceed the pair width.
+- WIP -
 
 ## Testing
 
