@@ -2,7 +2,7 @@
 
 This tool generates drawings of the environment model of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://source-academy.github.io/sicp/chapters/3.2.html).
 
-To generate the model, select a breakpoint in the gutter on the left, then run the program. Click the "Env Visualizer" button to switch to the environment model tab and view the model. 
+To generate the model, select a breakpoint in the gutter on the left, then run the program. Click the "Env Visualizer" button to switch to the environment model tab and view the model.
 
 Function objects can be hovered over to view their associated parameters and function body. 
 Data structures such as arrays and pairs are visualised using the box-and-pointer-notation. Each compound object is shown as a pointer to a box. 
@@ -26,36 +26,25 @@ After the objects are initialised and the dimensions/coordinates are calculated,
 
 ## Limitations
 
-- WIP -
+- **Testing**: While there is snapshot testing implemented currently, it may not be very comprehensive and complete. It may be possible for wrong/broken layouts to pass the tests. By nature, testing of this tool may ultimately require visual inspection. It is not clear how to programatically verify the visual 'correctness'.
+- **Arrows**: The current implementation of arrows has room for improvement. Due to the various possible types and arrangements of where the arrow is pointing `from` and `to`, it is not trivial to devise a generic way/algorithm to handle all these cases. There may very well be cases where the arrow may end up looking 'funky' or weird. With that being said, it should still point `from` and `to` the correct targets.
 
 ## Testing
 
-Proper test cases should be introduced in the future. In the interim, below are some reference test cases for manual testing.
+Snapshot testing is implemented [here](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/__tests__/EnvVisualizer.tsx). It executes some previously problematic or tricky code samples and calculates the layout. It then checks that the general structure of the layout and data in the frames is correct. However, it may be worth to note that this may not be a fully comprehensive test. It aims to prevent glaring errors but subtly wrong visualizations may still pass.
 
-**Code Sample 1** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=MYewdgzgLgBAZmGBeGAKAlMgfDARAGVwG4AoUSWAD2RgG0BGAGhgAcBDASwCdUNsYmaTEhwAmdMwA2HaKkHtuqUcwDMEofzXM%2BIvABUAEgEkAyrmYBWZgDYAuqXLQYATxrTZlBreafR3mFCckqie9LbqgRzBvuHMCOikJLgARlwApmwA1iwgHGCwABZp6cRAA))
-
-![Sample Result 1](https://i.imgur.com/TRAhnXA.png)
-
-**Code Sample 2** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=MYewdgzgLgBAZmGBeGAKAlMgfDAjAbgChRJYAPZGAbVwBoYAHAQwEsAnVZ91OmAJnT0AzIJgAWALpES0GABtKcltB71CSlRqir%2Bw%2BgkFkaEmPRr0uHOgP1h6Y%2BgFYJ9wYQzYYATnpl0RQgAiACM2AFMmAGsGEBYwWAALMPDA-CA))
-
-![Sample Result 2](https://i.imgur.com/NHVLuCR.png)
-
-**Code Sample 3** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=MYewdgzgLgBAHgRhgXhgGwJbQBQIDQwBMAlANwBQokschK6WU2AzAQCxnnkQCmUA%2BgAseAQwAm2KCIxpstYgUSdeAqTMnTZSxSQrkARACMATqIDWABxAYwsYaf2kgA))
-
-![Sample Result 3](https://i.imgur.com/bZLCuUG.png)
-
-**Code Sample 4** ([link](https://share.sourceacademy.nus.edu.sg/cuuww))
-
-![Sample Result 4](https://i.imgur.com/7C51Kxg.png)
-
-**Code Sample 5** ([link](https://sourceacademy.nus.edu.sg/playground#chap=4&exec=1000&ext=NONE&prgrm=GYVwdgxgLglg9mABMATACgJSIN4ChEGIQIDOUiAhmHFABYCmATogLyIDaAjADSIq8BmALoBufIQBEAI0b0KAawAOcGGHINZEsYUSyoIRkio0NYgL65coSLASIANggDmwMJjw779cgA9WydAxtQi9yJDYfYIJiMDJEKHo4tnsYMjQfXn5EAV4AFkRuAFYg8QJraHgjd1KdIlJyVQTDCntCUamMBatGp0YuLB6AHcUpIdUqDRC3gA2XgB2EtrJGTklFTVEDXoe5YI9AyQADijECx0Dw0pMc0tHMBc3IKA))
-
-![Sample Result 5 Part 1](https://i.imgur.com/MsRO70A.png)
-![Sample Result 5 Part 2](https://i.imgur.com/LRXQz8y.png)
+For a more comprehensive test, manual visual inspection may still be required. We have amassed a collection of code samples to test against.
 
 ## Future Improvements
-* Solve the limitation of not being able to show all historically created frames as mentioned above (will need changes to `js-slang`)
-* Visualisation of arrays
-* Representation of functions belonging to the global frame (e.g. const x = pair) should be implemented
-* Improve text formatting in data structures (eliminate the problem of long text being cut off)
-* Allow arrows to be hovered over individually instead of all at once (this involves coding each arrow as its own object with its own properties)
+
+* ~Solve the limitation of not being able to show all historically created frames as mentioned above (will need changes to `js-slang`)~ _done by SA2122_
+* ~Visualisation of arrays~ _done by SA2122_
+* ~Representation of functions belonging to the global frame (e.g. const x = pair) should be implemented~ _done by SA2122_
+* ~Improve text formatting in data structures (eliminate the problem of long text being cut off)~ _done by SA2122_
+* ~Allow arrows to be hovered over individually instead of all at once (this involves coding each arrow as its own object with its own properties)~ _done by SA2122_
+* Toggle between 'show all frames created' and 'show current frames only'
+* Store previous visualizations and add buttons to go back and forth
+* Show array indexes
+* Arrows (see above)
+* Testing (see above) 
+
