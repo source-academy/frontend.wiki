@@ -8,7 +8,7 @@ Function objects can be hovered over to view their associated parameters and fun
 Data structures such as arrays and pairs are visualised using the box-and-pointer-notation. Each compound object is shown as a pointer to a box. 
 The box for a pair has two parts, the left containing the head and the right containing the tail.
 The box for an array comprises multiple parts, each representing the corresponding index in the array. 
-Arrows linking different data structures can be hovered over to see clearer where they point to.
+Arrows linking different data structures can be hovered over to see clearly where they point to.
 
 ## Technical Details
 
@@ -18,7 +18,7 @@ The visualizer depends on [`KonvaJS`](https://konvajs.org/) and its correspondin
 
 We make use of Typescript and try to follow OOP concepts with JS ES6 classes. Drawing logic and dimension calculations etc pertaining to a certain type of value (array, for example) are encapsulated within their own class files. Overall, this has led to better correctness, extensibility, maintainability, and collaboration (its predecessor was a single file with ~3K LoC).
 
-For a rough outline, we have a `Layout` class which encapsulates the canvas and calculations. The [`Layout`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/EnvVisualizerLayout.tsx) contains an array of [`Level`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Level.tsx)s, where the `Level`s each contain an array of [`Frame`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Frame.tsx)s. A `Frame` has [`Binding`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Binding.tsx)s, which consists of a key (string) and the associated data. The data can be of any type: functions, arrays, pairs, etc. Hence, we have [wrapper classes](https://github.com/source-academy/cadet-frontend/tree/master/src/features/envVisualizer/components/values) for each of these types, encapsulating the logic for dimension calculations and drawing for that specific type.
+For a rough outline, we have a `Layout` class that encapsulates the canvas and calculations. The [`Layout`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/EnvVisualizerLayout.tsx) contains an array of [`Level`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Level.tsx)s, where the `Level`s each contain an array of [`Frame`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Frame.tsx)s. A `Frame` has [`Binding`](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/components/Binding.tsx)s, which consists of a key (string) and the associated data. The data can be of any type: functions, arrays, pairs, etc. Hence, we have [wrapper classes](https://github.com/source-academy/cadet-frontend/tree/master/src/features/envVisualizer/components/values) for each of these types, encapsulating the logic for dimension calculations and drawing for that specific type.
 
 These calculations (how wide and high, what coordinates to place) are done mostly in the constructor. Hence, the order of initialising the objects is important, as there are dependencies such as "I want to place myself slightly to the right of my left sibling" and "my height is determined by the sum of heights of my children" etc.
 
@@ -26,16 +26,17 @@ After the objects are initialised and the dimensions/coordinates are calculated,
 
 ## Limitations
 
-- **Testing**: While there is snapshot testing implemented currently, it may not be very comprehensive and complete. It may be possible for wrong/broken layouts to pass the tests. By nature, testing of this tool may ultimately require visual inspection. It is not clear how to programatically verify the visual 'correctness'.
+- **Testing**: While there is snapshot testing implemented currently, it may not be very comprehensive and complete. It may be possible for wrong/broken layouts to pass the tests. By nature, testing of this tool may ultimately require visual inspection. It is not clear how to programmatically verify the visual 'correctness'.
 - **Arrows**: The current implementation of arrows has room for improvement. Due to the various possible types and arrangements of where the arrow is pointing `from` and `to`, it is not trivial to devise a generic way/algorithm to handle all these cases. Furthermore, in complicated visualizations, numerous overlapping arrows/lines make it hard to discern which belongs to which. There may very well be cases where the arrow may end up looking 'funky' or weird. With that being said, it should still point `from` and `to` the correct targets.
 - **Garbage Collected Functions**: Over the course of the program's execution, many functions may be created. However, it may so happen that they are no longer referenced in later parts of the program, following which they will be garbage collected. Our tool will hence be unable to visualize such functions.
+- **Large Canvas Scrolling**: Emulate screen movement (canvas scrolling) to allow only the visible portion of the canvas to be rendered. This will greatly improve the rendering speed for a huge environment model such as that of a metacircular evaluator. To get started, you may want to refer to [Large Canvas Scrolling Demo using Konva](https://konvajs.org/docs/sandbox/Canvas_Scrolling.html).
 
 
 ## Testing
 
-Snapshot testing is implemented [here](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/__tests__/EnvVisualizer.tsx). It executes some previously problematic or tricky code samples and calculates the layout. It then checks that the general structure of the layout and data in the frames is correct. However, it may be worth to note that this may not be a fully comprehensive test. It aims to prevent glaring errors but subtly wrong visualizations may still pass.
+Snapshot testing is implemented [here](https://github.com/source-academy/cadet-frontend/blob/master/src/features/envVisualizer/__tests__/EnvVisualizer.tsx). It executes some previously problematic or tricky code samples and calculates the layout. It then checks that the general structure of the layout and data in the frames is correct. However, it may be worth noting that this may not be a fully comprehensive test. It aims to prevent glaring errors but subtly wrong visualizations may still pass.
 
-For a more comprehensive test, manual visual inspection may still be required. We have amassed a collection of code samples to test against.
+For a more comprehensive test, a manual visual inspection may still be required. We have amassed a collection of code samples to test against.
 
 ## Future Improvements
 
@@ -50,4 +51,5 @@ For a more comprehensive test, manual visual inspection may still be required. W
 * Downloading visualizations
 * Arrows (see above)
 * Testing (see above)
+* Large Canvas Scrolling (see above) 
 * Garbage Collected Functions (see above) - this should be toggle-able, as no GC may mean performance issues for programs that heavily use TCO for example
