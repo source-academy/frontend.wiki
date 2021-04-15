@@ -45,6 +45,7 @@ For a more comprehensive test, manual visual inspection may still be required. W
 * Toggle between 'show all frames created' and 'show current frames only'
 * Store previous visualizations and add buttons to go back and forth
 * Show array indexes
+* Downloading visualizations
 * Arrows (see above)
 * Testing (see above) 
 
