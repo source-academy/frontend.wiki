@@ -10,6 +10,7 @@ In order to run your own `cadet-frontend` development version using your own lan
 * Change your `js-slang` if needed
 * Build `js-slang` using `yarn build`
 * Copy over folder `js-slang/dist` to `cadet-frontend/node_modules/js-slang/dist` (replace the old folder entirely)
+  * If you know your way around your system, symlinks and hardlinks may work for you.
 * Start frontend as per normal, using `npm start`
 
 To change the language implementation in your own production frontend, fork `js-slang` and use `package.json` in `cadet-frontend` to point to your fork.
