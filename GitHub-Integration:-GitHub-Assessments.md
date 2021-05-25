@@ -71,11 +71,11 @@ Formatting for .CourseInformation.json:
 }
 ```
 
-Folder structure for course repositories:
+Folder structure for course repositories:  
 ├── RootFolder  
 │   ├── .CourseInformation.json
 
-Folder structure for assessment repositories:
+Folder structure for assessment repositories:  
 ├── RootFolder  
 │   ├── Q1  
 │   │   ├── Problem.md  
