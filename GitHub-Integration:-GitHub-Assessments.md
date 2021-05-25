@@ -1,0 +1,74 @@
+# THIS PAGE IS A WORK IN PROGRESS
+
+
+
+## For Instructors
+
+Formatting for .CourseInformation.json
+```
+{
+  "CourseName": "CS1101S",
+  "assessmentCategories":
+  [
+    {
+      "categoryDisplayName": "Mission",
+      "assessments":
+      [
+        {
+          "id": "M6A_v07",
+          "title": "Curve Introduction",
+          "openAt": "2020-01-01T-00:00+00",
+          "closeAt": "2021-12-31T-23:59+00",
+          "published": "yes",
+          "coverImage": "https://imgur.com/r/cats/MHXp1kt",
+          "shortSummary": "In this mission, you get introduced to visible functions, called Curves!",
+          "acceptLink": "https://classroom.github.com/a/PyAUhdfe",
+          "repoPrefix": "sa-mission-curves"
+        },
+        {
+          "id": "M6B",
+          "title": "Sorting Things Out",
+          "openAt": "2020-01-01T-00:00+00",
+          "closeAt": "2021-12-31T-23:59+00",
+          "published": "no",
+          "coverImage": "",
+          "shortSummary": "Quicksort assignment description!",
+          "acceptLink": "",
+          "repoPrefix": "sa-mission-quicksort"
+        }
+      ]
+    },
+    {
+      "categoryDisplayName": "Quest",
+      "assessments":
+      [
+        {
+          "id": "P6_v03",
+          "title": "Curves",
+          "openAt": "2020-01-01T-00:00+00",
+          "closeAt": "2021-12-31T-23:59+00",
+          "published": "no",
+          "coverImage": "",
+          "shortSummary": "The Path P6 covers Lecture L6 of SICP1101 Unit 1.",
+          "acceptLink": "",
+          "repoPrefix": "sa-quest-curves"
+        }
+      ]
+    },
+    {
+      "categoryDisplayName":"Paths",
+      "assessments":[]
+    },
+    {
+      "categoryDisplayName":"Contests",
+      "assessments":[]
+    },
+    {
+      "categoryDisplayName":"Others",
+      "assessments":[]
+    }
+  ]
+}
+```
+
+## For Students
