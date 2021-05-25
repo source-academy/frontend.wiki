@@ -4,7 +4,7 @@
 
 ## For Instructors
 
-Formatting for .CourseInformation.json
+Formatting for .CourseInformation.json:
 ```
 {
   "CourseName": "CS1101S",
@@ -70,5 +70,27 @@ Formatting for .CourseInformation.json
   ]
 }
 ```
+
+Folder structure for course repositories
+├── RootFolder
+│   ├── .CourseInformation.json
+
+Folder structure for assessment repositories:
+├── RootFolder
+│   ├── Q1 
+│   │   ├── Problem.md 
+│   │   ├── SavedCode.js
+│   │   ├── StarterCode.js
+│   ├── Q2
+│   │   ├── Problem.md 
+│   │   ├── SavedCode.js
+│   │   ├── StarterCode.js
+│   ├── Q3
+│   │   ├── Problem.md 
+│   │   ├── SavedCode.js
+│   │   ├── StarterCode.js
+│   ├── LICENSE
+│   ├── README.md
+
 
 ## For Students
