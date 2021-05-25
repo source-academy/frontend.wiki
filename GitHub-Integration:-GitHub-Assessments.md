@@ -1,8 +1,13 @@
 # THIS PAGE IS A WORK IN PROGRESS
 
-
-
 ## For Instructors
+
+### Creating an assessment on GitHub Classroom
+
+acceptLink is generated on GitHub Classroom right after creating an assignment.
+
+repoPrefix is needed for SourceAcademy to identify the repositories in the organization.
+Click on Edit assignment and fill in Custom repository prefix.
 
 Formatting for .CourseInformation.json:
 ```
