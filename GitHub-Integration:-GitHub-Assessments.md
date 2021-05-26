@@ -1,4 +1,13 @@
-# THIS PAGE IS A WORK IN PROGRESS
+This page is WIP  
+
+## Introduction
+GitHub Assessments will be a lightweight replacement for the current assessments that does not require a backend to maintain.
+Instructors can make use of Source Academy and GitHub Classroom to post, receive and mark student assignments.
+This is achieved through the use of GitHub API to recognize and pull Source Academy relevant repositories and allowing the user to answer questions through the front-end.
+
+## Users
+- Instructors
+- Students
 
 ## For Instructors
 
