@@ -17,8 +17,9 @@ GitHub Assessments will be a lightweight replacement for the current assessments
 - Invite students to a class to view assignments
 
 ## Flow of the application
-![FLOW](https://user-images.githubusercontent.com/42378805/119598013-b463e100-be14-11eb-8949-533d486e58a7.png)
+![FLOW](https://user-images.githubusercontent.com/42378805/119598013-b463e100-be14-11eb-8949-533d486e58a7.png)  
 
+## Formatting example
 Folder structure for assessment repositories:  
 ```
 RootFolder/
@@ -43,8 +44,8 @@ Folder structure for course repositories:
 ```
 RootFolder/
   .CourseInformation.json
-```
-  
+```  
+
 Formatting for .CourseInformation.json:
 ```
 {
@@ -110,11 +111,15 @@ Formatting for .CourseInformation.json:
     }
   ]
 }
-```
+```  
 
-* openAt and closeAt should follow ISO 8601 standard for Date and Time.
-** acceptLink refers to the invitation link generated on GitHub Classroom.
-*** repoPrefix will form the start of the repository name for the student's cloned repository.
+openAt and closeAt should follow ISO 8601 standard for Date and Time.  
+
+acceptLink refers to the invitation link generated on GitHub Classroom.
+![image](https://user-images.githubusercontent.com/42378805/119598915-79fb4380-be16-11eb-97f0-e4a7891ef21d.png)  
+
+repoPrefix will form the start of the repository name for the student's cloned repository.
+![image](https://user-images.githubusercontent.com/42378805/119598868-57692a80-be16-11eb-896d-41e60d9aca2d.png)  
 
 Example assessment card seen by the student on Source Academy
 ![assessmentCard](https://user-images.githubusercontent.com/42378805/119598738-14a75280-be16-11eb-9247-35edca3d96fd.png)
