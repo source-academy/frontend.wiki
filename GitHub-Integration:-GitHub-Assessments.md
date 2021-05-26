@@ -15,6 +15,7 @@ GitHub Assessments will be a lightweight replacement for the current assessments
 ### Features supported from GitHub Classroom
 - Create assignment with mission template repositories
 - Invite students to a class to view assignments
+- Get students' code from cloned repositories
 
 ## Flow of the application
 ![FLOW](https://user-images.githubusercontent.com/42378805/119598013-b463e100-be14-11eb-8949-533d486e58a7.png)  
