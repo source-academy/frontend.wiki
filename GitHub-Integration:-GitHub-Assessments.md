@@ -37,13 +37,14 @@ RootFolder/
   LICENSE
   README.md
 ```
+If you need a Markdown cheatsheet, please click [here](https://www.markdownguide.org/cheat-sheet/)!  
 
 Folder structure for course repositories:  
 ```
 RootFolder/
   .CourseInformation.json
 ```
-
+  
 Formatting for .CourseInformation.json:
 ```
 {
@@ -110,3 +111,10 @@ Formatting for .CourseInformation.json:
   ]
 }
 ```
+
+* openAt and closeAt should follow ISO 8601 standard for Date and Time.
+** acceptLink refers to the invitation link generated on GitHub Classroom.
+*** repoPrefix will form the start of the repository name for the student's cloned repository.
+
+Example assessment card seen by the student on Source Academy
+![assessmentCard](https://user-images.githubusercontent.com/42378805/119598738-14a75280-be16-11eb-9247-35edca3d96fd.png)
