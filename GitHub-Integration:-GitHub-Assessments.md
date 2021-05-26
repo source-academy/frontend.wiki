@@ -120,7 +120,7 @@ acceptLink refers to the invitation link generated on GitHub Classroom.
 
 repoPrefix will form the start of the repository name for the student's cloned repository.
 ![image](https://user-images.githubusercontent.com/42378805/119598868-57692a80-be16-11eb-896d-41e60d9aca2d.png)
-![image](https://user-images.githubusercontent.com/42378805/119599044-cb0b3780-be16-11eb-902a-55cce1946796.png)  
+![image](https://user-images.githubusercontent.com/42378805/119599163-073e9800-be17-11eb-894d-257cd5fcf667.png) 
 
 Example assessment card seen by the student on Source Academy
 ![assessmentCard](https://user-images.githubusercontent.com/42378805/119598738-14a75280-be16-11eb-9247-35edca3d96fd.png)
