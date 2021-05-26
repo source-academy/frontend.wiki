@@ -112,8 +112,7 @@ RootFolder/
   ]
 }
 ```  
-
-### openAt and closeAt should follow ISO 8601 standard for Date and Time.  
+\* openAt and closeAt should follow ISO 8601 standard for Date and Time.  
 
 ### acceptLink refers to the invitation link generated on GitHub Classroom.
 ![image](https://user-images.githubusercontent.com/42378805/119598915-79fb4380-be16-11eb-97f0-e4a7891ef21d.png)  
