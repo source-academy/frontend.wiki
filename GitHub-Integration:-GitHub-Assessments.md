@@ -17,7 +17,7 @@ GitHub Assessments will be a lightweight replacement for the current assessments
 - Invite students to a class to view assignments
 
 ## Flow of the application
-[Flow](https://user-images.githubusercontent.com/42378805/119598013-b463e100-be14-11eb-8949-533d486e58a7.png)
+https://user-images.githubusercontent.com/42378805/119598013-b463e100-be14-11eb-8949-533d486e58a7.png
 
 
 Folder structure for assessment repositories:  
