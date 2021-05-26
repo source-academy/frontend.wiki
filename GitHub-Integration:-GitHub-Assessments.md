@@ -1,22 +1,49 @@
 This page is WIP  
 
 ## Introduction
-GitHub Assessments will be a lightweight replacement for the current assessments that does not require a backend to maintain.
-Instructors can make use of Source Academy and GitHub Classroom to post, receive and mark student assignments.
-This is achieved through the use of GitHub API to recognize and pull Source Academy relevant repositories and allowing the user to answer questions through the front-end.
+GitHub Assessments will be a lightweight replacement for the current assessments that does not require a backend to maintain. Instructors can make use of Source Academy and GitHub Classroom to post, receive and mark student assignments. This is achieved through the use of GitHub API to recognize and pull Source Academy relevant repositories and allowing the user to answer questions through the front-end.
 
 ## Users
 - Instructors
 - Students
 
-## For Instructors
+## Features
+### Features from Source Academy
+- Create and edit Mission template repositories (instructors)
+- View and answer questions from assignment repositories (students)
 
-### Creating an assessment on GitHub Classroom
+### Features supported from GitHub Classroom
+- Create assignment with mission template repositories
+- Invite students to a class to view assignments
 
-acceptLink is generated on GitHub Classroom right after creating an assignment.
+## Flow of the application
+[Flow](https://user-images.githubusercontent.com/42378805/119598013-b463e100-be14-11eb-8949-533d486e58a7.png)
 
-repoPrefix is needed for SourceAcademy to identify the repositories in the organization.
-Click on Edit assignment and fill in Custom repository prefix.
+
+Folder structure for assessment repositories:  
+```
+RootFolder/
+  Q1/
+    Problem.md
+    SavedCode.js
+    StarterCode.js
+  Q2/
+    Problem.md
+    SavedCode.js
+    StarterCode.js
+  Q3/
+    Problem.md
+    SavedCode.js
+    StarterCode.js
+  LICENSE
+  README.md
+```
+
+Folder structure for course repositories:  
+```
+RootFolder/
+  .CourseInformation.json
+```
 
 Formatting for .CourseInformation.json:
 ```
@@ -84,30 +111,3 @@ Formatting for .CourseInformation.json:
   ]
 }
 ```
-
-Folder structure for course repositories:  
-```
-RootFolder/
-  .CourseInformation.json
-```
-
-Folder structure for assessment repositories:  
-```
-RootFolder/
-  Q1/
-    Problem.md
-    SavedCode.js
-    StarterCode.js
-  Q2/
-    Problem.md
-    SavedCode.js
-    StarterCode.js
-  Q3/
-    Problem.md
-    SavedCode.js
-    StarterCode.js
-  LICENSE
-  README.md
-```
-
-## For Students
