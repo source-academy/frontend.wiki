@@ -112,7 +112,8 @@ RootFolder/
     }
   ]
 }
-```  
+```
+The above example will display 1 missions on the student's Source Academy frontend. (there are 2 missions and 1 quest but only a mission is published).
 \* openAt and closeAt should follow ISO 8601 standard for Date and Time.  
 
 ### acceptLink refers to the invitation link generated on GitHub Classroom.
