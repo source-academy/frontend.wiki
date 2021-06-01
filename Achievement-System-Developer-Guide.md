@@ -12,6 +12,7 @@ This is the developer guide for the Source Academy's Achievement System.
 4. [Achievement Control Components](#achievement-control-components)
 5. [Interactions of Components](#interactions-of-components)
 6. [Achievement Store](#achievement-store)
+7. [Events](#events)
 
 ---
 
@@ -111,15 +112,17 @@ Each `AchievementItem` in the `achievements[]` represents an achievement.
 
 | AchievementItem  | Data Type | Description |
 | ------------- | ------------- | ------------- |
-| id  | number  | unique id of the achievement item |
+| uuid  | string  | unique uuid of the achievement item |
 | title | string | title of the achievement item |
+| xp | number | xp earned upon completion of the achievement |
+| isVariableXp | boolean | if true, the amount of xp earned will be the sum of its goals' counts |
 | ability | AchievementAbility | ability of the achievement |
 | deadline (Optional) | Date | deadline of the achievement |
 | release (Optional) | Date  | release date of the achievement |
 | isTask  | boolean | if true, the achievement is rendered as an achievement task |
 | position | number  | ordering of the achievement task, 0 for non-task |
-| prerequisiteIds | number[]  | an array of prerequisite ids |
-| goalIds | number[]  | an array of goal ids |
+| prerequisiteUuids | string[]  | an array of prerequisite uuids |
+| goalUuids | string[]  | an array of goal uuids |
 | cardBackground | string | background image URL of the achievement card |
 | view | AchievementView | the achievement view |
 
@@ -127,9 +130,28 @@ Each `AchievementGoal` in the `goals[]` represents a goal.
 
 | AchievementGoal | Data Type | Description |
 | ------------- | ------------- | ------------- |
-| id  | number  | unique id of the goal |
+| uuid  | number  | unique id of the goal |
 | text | string | goal description |
+| achievementUuids | string[] | an array of achievement uuids |
 | meta | GoalMeta | metadata of the goal |
 
 For more information please refer to `\features\achievement\AchievementTypes.ts`
 
+---
+
+# Events
+
+Events are spawned in real time based on the user's actions. Currently, we have the following events:
+- Run Code which is spawned when code is run from the editor
+- Error which is spawned when code that is run results in error(s)
+- Infinite Loop which is spawned when code that is run results in an infinite loop error
+- Run testcase which is spawned when a testcase is run
+
+Events spawned are then registered by adding them to the count of the relevant Event type goals, which can lead to completion of goals and achievements. These changes are computed every 3 seconds if there are any events that have not been registered yet. 
+
+## Adding Events
+
+1. Add the event to the enum in the `EventType` enum in `\features\achievement\AchievementTypes.ts`
+2. Locate where in the code the event should be produced and dispatch an action of `addEvent` with an array of all the events that should be spawned
+
+Currently, all events are to do with running code, and the code that spawns events are all located in `\commons\sagas\WorkspaceSaga.ts`.
