@@ -29,6 +29,7 @@ The list of projects are shown below.
 #### [[Modify the Programming Language|Modify the Programming Language]]
 #### [[Sound|Sound]]
 #### [[Source Mode|Source Mode]]
+#### [[Interactive SICP JS]]
 
 ## Policy on Issues and PRs
 
