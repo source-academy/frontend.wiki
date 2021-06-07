@@ -27,10 +27,10 @@ Math equations are parsed using the [better-react-mathjax](https://github.com/fa
 ### Refs
 Each section is assigned its own ref so that the page can scroll to it. One can scroll to a section of the page by adding a hash to the end of the URL. (e.g. `…/interactive-sicp/1.1.1#p3` scrolls to paragraph 3).
 
-The table below shows the format for each element. Text in brackets are to be replaced with the corresponding number or string (e.g. p{NUMBER} should be p1, p2,….
+The table below shows the format for each element. Text in brackets are to be replaced with the corresponding number or string (e.g. p{NUMBER} should be p1, p2,…).
 
-|Element|Hash Format|
-----------------------------------
+|Element| Hash Format|
+|-------|------------|
 |Paragraph|p{NUMBER}|
 |Figure|p{fig_{DISPLAY_NAME}|
 |Footnote|footnote-{NUMBER}|
