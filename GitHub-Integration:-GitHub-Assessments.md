@@ -41,9 +41,8 @@ RootFolder/
 ```
 If you need a Markdown cheatsheet, please click [here](https://www.markdownguide.org/cheat-sheet/)!  
 
-
-Course Repositories HAVE to be named 'course-info' to be located by Source Academy.
-### Folder structure for course repositories:  
+### Folder structure for course repositories: 
+Note that Course Repositories HAVE to be named 'course-info' to be located by Source Academy.   
 ```
 RootFolder/
   course-info.json
