@@ -43,8 +43,6 @@ If you need a Markdown cheatsheet, please click [here](https://www.markdownguide
 
 
 Course Repositories HAVE to be named 'course-info' to be located by Source Academy.
-{: .alert .alert-warning}
-
 ### Folder structure for course repositories:  
 ```
 RootFolder/
