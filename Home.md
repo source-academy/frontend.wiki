@@ -26,10 +26,10 @@ The list of projects are shown below.
 #### [[Environment Model Visualiser|Environment Model Visualiser]]
 #### [[Grading|Grading]]
 #### [[Inspector|Inspector]]
+#### [[Interactive SICP JS]]
 #### [[Modify the Programming Language|Modify the Programming Language]]
 #### [[Sound|Sound]]
 #### [[Source Mode|Source Mode]]
-#### [[Interactive SICP JS]]
 
 ## Policy on Issues and PRs
 
