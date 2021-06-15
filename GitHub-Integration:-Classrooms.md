@@ -1,5 +1,3 @@
-This page is WIP  
-
 ## Introduction
 Classrooms will be a lightweight replacement for the current assessments that does not require a backend to maintain. Instructors can make use of Source Academy and GitHub Classroom to post, receive and mark student assignments. This is achieved through the use of GitHub API to recognize and pull Source Academy relevant repositories and allowing the user to answer questions through the front-end.
 
@@ -116,7 +114,10 @@ RootFolder/
 ```
 The above example will display 2 Missions and 1 Quest on the student's Source Academy frontend.  
 The categoryDisplayName can be changed and affects the heading names shown.
-\* openAt and closeAt should follow ISO 8601 standard for Date and Time.  
+\* openAt and closeAt should follow ISO 8601 standard for Date and Time.
+
+### Example view of Classroom page.
+![image](https://user-images.githubusercontent.com/42378805/122017117-43509180-cdf4-11eb-96c5-87dbfb6b1ae6.png)
 
 ### acceptLink refers to the invitation link generated on GitHub Classroom.
 ![image](https://user-images.githubusercontent.com/42378805/119598915-79fb4380-be16-11eb-97f0-e4a7891ef21d.png)  
