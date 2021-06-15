@@ -116,9 +116,6 @@ The above example will display 2 Missions and 1 Quest on the student's Source Ac
 The categoryDisplayName can be changed and affects the heading names shown.
 \* openAt and closeAt should follow ISO 8601 standard for Date and Time.
 
-### Example view of Classroom page.
-![image](https://user-images.githubusercontent.com/42378805/122017117-43509180-cdf4-11eb-96c5-87dbfb6b1ae6.png)
-
 ### acceptLink refers to the invitation link generated on GitHub Classroom.
 ![image](https://user-images.githubusercontent.com/42378805/119598915-79fb4380-be16-11eb-97f0-e4a7891ef21d.png)  
 
@@ -128,3 +125,7 @@ The categoryDisplayName can be changed and affects the heading names shown.
 
 ### Example assessment card seen by the student on Source Academy
 ![assessmentCard](https://user-images.githubusercontent.com/42378805/119598738-14a75280-be16-11eb-9247-35edca3d96fd.png)
+
+### Example view of Classroom page.
+![image](https://user-images.githubusercontent.com/42378805/122017117-43509180-cdf4-11eb-96c5-87dbfb6b1ae6.png)
+Note that the assessment category names have been replaced due to the course-info for that course.
