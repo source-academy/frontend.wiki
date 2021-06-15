@@ -15,6 +15,12 @@ Classrooms will be a lightweight replacement for the current assessments that do
 - Code is pushed directly to students' repositories
 - Get students' code from cloned repositories
 
+## Enabling GitHub classroom integration
+In order to enable GitHub classroom integration, open the `.env` file and set `REACT_APP_ENABLE_GITHUB_ASSESSMENTS` to be true.
+
+Thereafter, the link to the Classroom page will appear in the Navigation Bar.
+![Classroom Page Link](https://user-images.githubusercontent.com/47176493/122018947-e7870800-cdf5-11eb-87ab-2007709a29d2.png)
+
 ## Flow of the application
 ![FLOW](https://user-images.githubusercontent.com/42378805/119598013-b463e100-be14-11eb-8949-533d486e58a7.png)  
 
