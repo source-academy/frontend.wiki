@@ -1,7 +1,7 @@
 This page is WIP  
 
 ## Introduction
-GitHub Assessments will be a lightweight replacement for the current assessments that does not require a backend to maintain. Instructors can make use of Source Academy and GitHub Classroom to post, receive and mark student assignments. This is achieved through the use of GitHub API to recognize and pull Source Academy relevant repositories and allowing the user to answer questions through the front-end.
+Classrooms will be a lightweight replacement for the current assessments that does not require a backend to maintain. Instructors can make use of Source Academy and GitHub Classroom to post, receive and mark student assignments. This is achieved through the use of GitHub API to recognize and pull Source Academy relevant repositories and allowing the user to answer questions through the front-end.
 
 ## Users
 - Instructors
@@ -9,12 +9,12 @@ GitHub Assessments will be a lightweight replacement for the current assessments
 
 ## Features
 ### Features from Source Academy
-- Create and edit Mission template repositories (instructors)
-- View and answer questions from assignment repositories (students)
+- Create and edit Assessments using template repositories (instructors)
+- View and answer questions from cloned assignment repositories (students)
 
 ### Features supported from GitHub Classroom
-- Create assignment with mission template repositories
-- Invite students to a class to view assignments
+- Create, accept and attempt assignments
+- Code is pushed directly to students' repositories
 - Get students' code from cloned repositories
 
 ## Flow of the application
@@ -74,7 +74,7 @@ RootFolder/
           "title": "Sorting Things Out",
           "openAt": "2020-01-01T-00:00+00",
           "closeAt": "2021-12-31T-23:59+00",
-          "published": "no",
+          "published": "yes",
           "coverImage": "",
           "shortSummary": "Quicksort assignment description!",
           "acceptLink": "",
@@ -91,7 +91,7 @@ RootFolder/
           "title": "Curves",
           "openAt": "2020-01-01T-00:00+00",
           "closeAt": "2021-12-31T-23:59+00",
-          "published": "no",
+          "published": "yes",
           "coverImage": "",
           "shortSummary": "The Path P6 covers Lecture L6 of SICP1101 Unit 1.",
           "acceptLink": "",
@@ -114,8 +114,8 @@ RootFolder/
   ]
 }
 ```
-The above example will display 1 missions on the student's Source Academy frontend.  
-(there are 2 missions and 1 quest but only a mission is published).  
+The above example will display 2 Missions and 1 Quest on the student's Source Academy frontend.  
+The categoryDisplayName can be changed and affects the heading names shown.
 \* openAt and closeAt should follow ISO 8601 standard for Date and Time.  
 
 ### acceptLink refers to the invitation link generated on GitHub Classroom.
