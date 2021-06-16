@@ -32,9 +32,9 @@ The table below shows the format for each element. Text in brackets are to be re
 |Element| Hash Format|
 |-------|------------|
 |Paragraph|p{NUMBER}|
-|Figure|p{fig_{DISPLAY_NAME}|
+|Figure|p{fig-{DISPLAY_NAME}|
 |Footnote|footnote-{NUMBER}|
-|Exercise|ex_{NUMBER}|
+|Exercise|ex-{NUMBER}|
 
 #### Yet to Implement
 - Footnote link
