@@ -16,7 +16,7 @@ Follow [these instructions](https://github.com/source-academy/sicp/wiki/JSON#dep
 XML files in the SICP repo are preprocessed into [JSON files](https://github.com/source-academy/sicp/wiki/JSON). These files are parsed recursively to create the page.
 
 ### Math
-Math equations are parsed using the [better-react-mathjax](https://github.com/fast-reflexes/better-react-mathjax) library.
+Math equations are parsed using the [react-latex-next](https://github.com/harunurhan/react-latex-next) library.
 
 ### Code Snippets 
 1. Code snippets in the book that are suitable for evaluation can be clicked. The code snippet will expand to reveal the source academy playground. 
