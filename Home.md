@@ -13,9 +13,7 @@ For instructions on how to setup the progressive web app, please refer to this [
 ## Game
 For game related documentation, please refer to the followings:
 #### [Game Engine Developer Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Game-Engine-Developer-Guide)
-#### [Sample Checkpoint](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Sample-Checkpoint)
-#### [Storywriter Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Storywriter-guide)
-#### [Txt Guide](https://github.com/source-academy/cadet-frontend/wiki/Game-:-Txt-Guide)
+#### [Storywriter Guide](https://github.com/source-academy/general/blob/master/educator/game/README.md)
 
 ## Projects
 The list of projects are shown below.
