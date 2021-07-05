@@ -47,8 +47,6 @@ The Achievement system consists of 4 main features:
 
 1. Achievement Dashboard
 2. Achievement Control
-3. Leaderboard (KIV)
-4. Performance Lab (KIV)
 
 ## Achievement Dashboard
 
@@ -57,14 +55,6 @@ The Achievement Dashboard is the homepage of the Achievement system. Students ca
 ## Achievement Control
 
 The Achievement Control is the control panel of the Achievement system for the staffs to create, edit and remove achievements.
-
-## Leaderboard (KIV)
-
-The Leaderboard displays an overview of the cohort's XP and the student's XP ranking in real time. This feature is still under planning phase and is not developed yet.
-
-## Performance Lab (KIV)
-
-The Performance Lab provides analytics tools to analyse student's academic performance and achievement progress. This feature is still under planning phase and is not developed yet.
 
 ---
 
