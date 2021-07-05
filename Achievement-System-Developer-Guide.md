@@ -43,7 +43,7 @@ Issues and bugs report should be reported normally through Github Issues. Please
 
 # Achievement System Structure
 
-The Achievement system consists of 4 main features:
+The Achievement system consists of 2 main features:
 
 1. Achievement Dashboard
 2. Achievement Control
