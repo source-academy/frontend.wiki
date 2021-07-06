@@ -1,8 +1,8 @@
 Achievements are made up of two parts: The **achievement** itself, and the **goals** that need to be completed to complete the achievement.
 
 There are two pages that achievements use: 
-- Achievement Dashboard (`/achievement`) which can be accessed through the navigation bar
-- Achievement Control (`/achievement/control`) which can only be accessed through URL.
+- Achievement Dashboard (`/achievements`) which can be accessed through the navigation bar
+- Achievement Control (`/achievements/control`) which can only be accessed through URL.
 
 
 # Achievement Dashboard
