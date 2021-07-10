@@ -1,5 +1,6 @@
 | Windows/Linux                  | Mac                            | Action                         |
 |:-------------------------------|:-------------------------------|:-------------------------------|
+| Shift-Enter | Shift-Enter | **E**valuate the current program (same as pressing "Run" |
 | Ctrl-B | Command-B | **B**ring cursor to declaration or look up online reference; cursor must be at a name occurrence |
 | Ctrl-M | Command-M | **M**odify all occurrences of name under cursor; cursor must be at a name declaration |
 | Ctrl-Shift-H | Command-Shift-H | **H**ighlight the scope of name under cursor; cursor must be at a name declaration |
