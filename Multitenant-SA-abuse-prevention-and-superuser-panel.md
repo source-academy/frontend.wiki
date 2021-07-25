@@ -25,7 +25,7 @@ Users/course creators will be able to apply for their courses to be "approved"/"
 
 1. Just a boolean toggle: verified courses have no limits at all, unverified courses are subject to said limits
 2. Something in between 1 and 3
-3. Fully configurable: the limit of courses 
+3. Fully configurable: we can change the course size limit, as well as allow Sourcecasts and uploading game resources independently, for each course
 
 ? What does a user being verified allow them to do?
 
