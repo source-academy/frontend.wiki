@@ -12,6 +12,8 @@ To make it harder to abuse the new multitenant Source Academy which allows anyon
 
 Users/course creators will be able to apply for their courses to be "approved"/"verified"/"certified" and thereby have these limits lifted. Users can also apply for their accounts to be verified, and have the limit on courses lifted.
 
+### Choices to make
+
 ? How should the application process work? Options:
 
 1. Don't spend any effort on it: just let course creators email us manually
