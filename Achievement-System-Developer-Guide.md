@@ -13,6 +13,7 @@ This is the developer guide for the Source Academy's Achievement System.
 5. [Interactions of Components](#interactions-of-components)
 6. [Achievement Store](#achievement-store)
 7. [Events](#events)
+7. [Assessment Achievements](#assessment-achievements)
 
 ---
 
@@ -145,3 +146,16 @@ Events spawned are then registered by adding them to the count of the relevant E
 2. Locate where in the code the event should be produced and dispatch an action of `addEvent` with an array of all the events that should be spawned
 
 Currently, all events are to do with running code, and the code that spawns events are all located in `\commons\sagas\WorkspaceSaga.ts`.
+
+# Assessment Achievements
+
+Assessment achievements are necessary in order to have the achievement system provide an accurate and full summary of XP that the user has.
+
+Currently, assessment achievements are automatically generated for students in the achievement dashboard, using the function in `\commons\achievement\utils\InsertFakeAchievements.ts`. The assessment achievements created in achievement control don't have a way to be obtained.
+
+Bear in mind that this is not ideal for a few reasons:
+1. Staff are unable to view the XP count of other users. 
+2. Assessments that don't give XP just add unnecessary clutter. (e.g. My Room)
+3. We don't have a single source of truth for the total XP student has earned. It has to be obtained by adding the assessment XP and the achievement XP.
+
+Would be nice if future batches could work on improving this part of the system. Perhaps automatically create an achievement when an assessment is posted, and update the progress when an assessment is submitted/graded.
