@@ -7,7 +7,7 @@
 | Ctrl-Shift-M | Command-Shift-M | display type infor**M**ation; cursor must be at a name |
 
 See also 
-[default keyboard shortcuts of Ace](https://github.com/ajaxorg/ace/wiki/Default-Keyboard-Shortcuts)
+[default keyboard shortcuts of Ace](https://github.com/ajaxorg/ace/wiki/Default-Keyboard-Shortcuts); use Ctrl-, (Mac: Command-,) to view and modify your Ace settings.
 
 The following shortcuts are not listed as shortcuts of Ace or Source Academy but are reported as working:
 
