@@ -8,3 +8,13 @@
 
 See also 
 [default keyboard shortcuts of Ace](https://github.com/ajaxorg/ace/wiki/Default-Keyboard-Shortcuts)
+
+The following shortcuts are not listed as shortcuts of Ace or Source Academy but are reported as working:
+
+| Windows/Linux                  | Mac                            | Action                         |
+|:-------------------------------|:-------------------------------|:-------------------------------|
+| Ctrl-Space | Option-Space | Trigger autofill suggestions/documentation |
+| Ctrl-Shift-/ | Command-Shift-/ | Toggle multiline comment |
+| F2 | F2 | Toggle block folding |
+| Ctrl+]| Ctrl+] | Indent line |
+| Ctrl+[ | Ctrl+[ | Outdent line |
