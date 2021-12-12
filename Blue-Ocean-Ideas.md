@@ -1,1 +1,1 @@
-test
+#### [[Code-Wars Style]]
