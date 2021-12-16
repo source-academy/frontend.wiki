@@ -1,5 +1,5 @@
-## Source Academy Cadet-frontend
-Welcome to the cadet-frontend wiki! This is the homepage!
+## Source Academy Frontend
+Welcome to the frontend wiki! This is the homepage!
 
 ## Developer Guide
 For developer guide, please refer to this [page](https://github.com/source-academy/cadet-frontend/wiki/Developer-Guide).
