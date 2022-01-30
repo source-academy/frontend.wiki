@@ -19,7 +19,7 @@ draw_data(list(1,2,3), list(4,5,6));
 The following snippet shows how the different steps are shown when `draw_data` is called multiple times.
 
 ```js
-for_each(draw_data, build_list(3, i => build_list(i + 1, x => x)));
+for_each(draw_data, build_list(i => build_list(x => x, i + 1), 3));
 ```
 
 ![image](https://user-images.githubusercontent.com/8487294/115108505-736de680-9fa3-11eb-997a-3cc5faf33771.png)
