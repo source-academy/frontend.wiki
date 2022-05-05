@@ -42,7 +42,7 @@ This is a game engine, not an application. While we try our best to make it as m
 ### Game Engine Locked Features and Limitation
 
 In the config, we use `Phaser.CANVAS` instead of `Phaser.WEBGL` for our game. Certain _Phaser_ features does not work in this configuration, namely:
-- Masks
+- Bitmap Masks
 - Tint
 
 ❗ Do not be surprised if you find some features to not work. 
