@@ -90,9 +90,9 @@ Only when assets and Txt files are uploaded through `Asset Uploader` in Story Si
 
 ![InteractionFE](https://user-images.githubusercontent.com/50617144/89149539-5a491500-d58f-11ea-94fa-7f82ea4725a0.png)
 
-Game Engine requires the two information from Front End in order to function. Achievements is used for the `Awards Hall` and `Award Menu`, while Session ID is used to fetch and store student's exclusive information e.g. assessments, game progression, collectibles.
+Game Engine requires the two information from Front End in order to function. Achievements is used for the `Awards Hall` and `Awards Menu`, while Session ID is used to fetch and store student's exclusive information e.g. assessments, game progression, collectibles.
 
-Achievements here refer to both the achievements and goals, dependeing on the current architecture of the achievement.
+Achievements here refer to both the achievements and goals, depending on the current architecture of the achievement.
 
 ### Interaction between Game Engine and Source Academy Back-End
 
@@ -148,7 +148,7 @@ Awards refer to both _Collectibles_ and _Achievements_.
 | Achievements | Source Academy achievement, commonly from outside the game; e.g. given when user complete a mission |
 
 Some awards are tied to an asset and rewards student with its _asset key_, which can be used within the _Room Preview_ scene.
-If used, the asset tied to the asset can be used by the user. The associated _asset key_ can be obtained by hovering over the award at `Awards Hall` scene, or at the Awards Menu (under the preview of the asset).
+If used, the asset tied to the asset can be used by the user. The associated _asset key_ can be obtained by hovering over the award at `Awards Hall` scene, or on the `Awards Menus` of the Dashboard (under the preview of the asset).
 
 Mapping between an award and the asset is stored at S3, under the name of `awardsMapping.txt`. Please refer to [Text Mapping](#text-mapping) for details on how the `awardsMapping.txt` is written.
 
@@ -156,9 +156,9 @@ Mapping between an award and the asset is stored at S3, under the name of `award
 
 ![image](https://user-images.githubusercontent.com/50617144/88507429-fa8ebf00-d00e-11ea-9937-bac91f35e7dc.png)
 
-Awards menu is an in-game menu that can be triggered by user to browse through their awards. Awards menu provides a preview of the award (the title of award, the preview of the asset, the asset key, as well as the awards description. On hover of the asset key, explanation of the asset key usage will be shown with a pop up.
+Awards Menu is a section of the `Dashboard` where the user can browse through their awards. Awards Menu provides a preview of the award (the title of award, the preview of the asset, the asset key, as well as the awards description. On hover of the asset key, explanation of the asset key usage will be shown with a pop up.
 
-Awards menu is managed by [Awards Manager](#awards-manager), and its transition is managed by [Phase Manager](#phase-manager).
+The Awards Menus for collectibles and achievements are each managed by separate [Awards Managers](#awards-manager).
 
 ### Characters
 
@@ -191,6 +191,12 @@ In order to progress to the next chapter, the following must be fulfilled:
 
 Due to the sequential unlocking of chapter, it is only necessary to store the last chapter completed to know the users' progress.
 
+### Dashboard
+
+The Dashboard is an in-game menu that can be triggered by the user to view various information. The possible pages in the dashboard are the [Dialogue Log](#dialogue-log), the [Task Log](#task-log), and the [Awards Menus](#awards-menu) for Collectibles and Achievements. The Dashboard can be set to show a different set of pages by providing a different list of pages and Dashboard Page Managers. All 4 pages are shown in the main game but only the Awards Menus are shown in the Room Preview scene.
+
+The Dashboard is managed by [Dashboard Manager](#dashboard-manager), and its transition is managed by [Phase Manager](#phase-manager).
+
 ### Dialogue
 
 ![image](https://user-images.githubusercontent.com/50617144/88634046-6f81f780-d0e8-11ea-81e7-e87170a53370.png)
@@ -200,6 +206,10 @@ The primary method to tell the story. Internally, dialogue is a sequence of prom
 Whenever `@you` is used within the script, we will make use of the display name of the student, attained from the `name` stored at the Account Information.
 
 Managed by [Dialogue Manager](#dialogue-manager), and its internal working will be explained further under the [Dialogue Manager](#dialogue-manager) section.
+
+### Dialogue Log
+
+The Dialogue Log is a page on the [Dashboard](#dashboard) which displays all the dialogue that the player has seen so far in that chapter. It is managed by the [Log Manager](#log-manager).
 
 ### Escape Menu
 
@@ -351,6 +361,14 @@ Start Actions are executed **once** when the checkpoint first initialises. In ot
 
 Story Complete Actions are executed **once** just before the game transition to the next checkpoint. In other words, Story Complete Actions is executed when the current checkpoint is completed. Story writers can use this feature to conclude the story of the checkpoint.
 
+### Task Log
+
+The Task Log is a page on the [Dashboard](#dashboard) which shows the tasks the player has received. Completed tasks are marked with a tick. The Task Log helps ensure players can easily check what they are supposed to do next. It is managed by the [Task Log Manager](#task-log-manager).
+
+### Toolbar
+
+The Toolbar is a UI rendered in the top right corner of the screen featuring buttons for the player to easily open the [Dashboard](#dashboard) and [Escape Menu](#escape-menu). It is managed by the [Toolbar Manager](#toolbar-manager).
+
 ---
 
 # Scenes
@@ -393,7 +411,7 @@ Within the scene, for disabled chapters, a black tint will be overlaid on top of
 
 `Chapter Select` obtains the chapter details (title and image preview) from the back end.
 
-The preview image dimension is **500x700px**. The preview image will be resized to this dimension, so any other ratio will lead to warped chapter preview.
+The preview image dimensions are **400x280px**. Any provided preview image for a chapter will be resized to these dimensions. (Note: The dimensions used to be 500x700px. This has since been changed to fit more chapters into the screen and help users scroll around faster.)
 
 ### Checkpoint Transition
 
@@ -444,7 +462,7 @@ Users can navigate to other scene from here.
 
 ![image](https://user-images.githubusercontent.com/50617144/88507515-2d38b780-d00f-11ea-8151-22e8b499c560.png)
 
-This scene uses the students code and display its output on the screen. Complete workflow is described under [Customise My Room (CMR)](#customise-my-room-cmr) section. Apart from `Game Manager`, this is the only scene that incroporate `Award Menu` and `Escape Menu` feature.
+This scene uses the students code and display its output on the screen. Complete workflow is described under [Customise My Room (CMR)](#customise-my-room-cmr) section. Apart from `Game Manager`, this is the only scene that incorporates the `Toolbar`, `Dashboard` and `Escape Menu` features.
 
 ### Settings
 
@@ -636,7 +654,7 @@ Given the Awards Mapping from Source Academy Game's Award Mapping object, and th
 
 | UI Methods          | Description                         | Usage                                                                             |
 | :------------------ | :---------------------------------- | :-------------------------------------------------------------------------------- |
-| `createUIContainer` | Creates the Award Menu UI container | Called by the Dashboard Manager the first time the relevant awards page is opened |
+| `createUIContainer` | Creates the Awards Menu UI container | Called by the Dashboard Manager the first time the relevant awards page is opened |
 
 ### Background Manager
 
@@ -977,7 +995,7 @@ The following is a diagram of when and how loading and saving occurs.
 | `loadLastSaveState`   | Loads the last save state from backend into Save Manager's fullSaveState                                                        | Called by Entry Scene at start of game                                          |
 | `saveGame`            | Updates the fullSaveState with information from State Managers and Game Managers, and then sends fullSaveState over to backend. | Called by Action Manager after series of actions are performed.                 |
 | `saveSettings`        | Updates the settings in fullSaveState, and sends the fullSaveState over to backend                                              | Called by GameManager on location render.                                       |
-| `saveChapterComplete` | Updates fullSaveState's biggestChapterCompleted, and then sends the fullSaveState over to backend                               | Called by Checkpoint Tranisition to mark that a player has completed a chapter. |
+| `saveChapterComplete` | Updates fullSaveState's biggestChapterCompleted, and then sends the fullSaveState over to backend                               | Called by Checkpoint Transition to mark that a player has completed a chapter. |
 | getter methods        | Obtains a particular field in fullSaveState                                                                                     | Called throughout game to retrieve information from last save state             |
 
 ### Sound Manager (WIP)
@@ -1305,7 +1323,7 @@ The background used within the CMR changes as students complete their assessment
 
 > Submitted assessment that has the most recent close date
 
-We use the assessment ID that fulfilled the requirement to determine the default backgroud of CMR. If there is no mapping for that ID, we use a fallback, that is submitted assessment with the next closest close date.
+We use the assessment ID that fulfilled the requirement to determine the default background of CMR. If there is no mapping for that ID, we use a fallback, that is submitted assessment with the next closest close date.
 
 We will continue using this rule until we find a valid mapping. If there is no valid mapping, we use the default background of CMR instead.
 
@@ -1327,7 +1345,7 @@ The `game.js` require parameters to run with, which is provided through JS-slang
 
 #### Students' code evaluation in JS-slang
 
-We make use of `runInContext` function, provided by JS-slang, to run the student code and the library with the required context. Notably, `runInContext` also update the context everytime it is run.
+We make use of `runInContext` function, provided by JS-slang, to run the student code and the library with the required context. Notably, `runInContext` also update the context every time it is run.
 
 `runInContext` behaviour is to append a new frame to its `.nativeStorage.globals` on every run, which implies more and more memory is consumed to store the frames created on every `runInContext` execution. 
 
@@ -1365,7 +1383,7 @@ Until automated testing is in place, please ensure that the following test passe
 ### Adding New Feature
 - [ ] If a new feature is added & exposed to story writers, include it in the `mockChapter0.txt` for future testing
 
-### Award Menu
+### Awards Menu
 - [ ] Should be functional at both CMR and normal gameplay.
 - [ ] Can be transitioned into and out smoothly during Start Action and Story Complete Action
 - [ ] Locked achievements/collectibles should have their asset keys hidden
