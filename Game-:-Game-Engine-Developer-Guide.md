@@ -634,9 +634,9 @@ Given the Awards Mapping from Source Academy Game's Award Mapping object, and th
 
 #### Methods
 
-| UI Methods          | Description                         | Usage                                                                      |
-| :------------------ | :---------------------------------- | :------------------------------------------------------------------------- |
-| `createUIContainer` | Creates the Award Menu UI container | Called by the Dashboard Manager the first time the relevant page is opened |
+| UI Methods          | Description                         | Usage                                                                             |
+| :------------------ | :---------------------------------- | :-------------------------------------------------------------------------------- |
+| `createUIContainer` | Creates the Award Menu UI container | Called by the Dashboard Manager the first time the relevant awards page is opened |
 
 ### Background Manager
 
@@ -721,7 +721,8 @@ Render all characters in a Game Location onto the Character Layer as specified b
 
 #### Description
 
-Given a list of dashboard pages and their respective managers, renders a dashboard UI for the player to view the different pages.
+- Given a list of dashboard pages and their respective managers, renders a dashboard UI for the player to view the different pages.
+- Implements Game UI as Dashboard is one of the possible game phases.
 
 #### Properties
 
@@ -845,6 +846,26 @@ Properties
 | `showLayer`          | Makes layer visible                                             | As and when effect is needed                                                                  |
 | `hideLayer`          | Makes layer invisible                                           | As and when effect is needed                                                                  |
 
+### Log Manager
+
+#### Manager Type: Dashboard Page Manager
+
+#### Description
+
+Given the dialogue log from the Dialogue Storage, be able to display the dialogue on the dashboard.
+
+#### Properties
+
+| Property Name | Description                   | Rationale                                      |
+| :------------ | :---------------------------- | :--------------------------------------------- |
+| `scene`       | Reference to the phaser scene | Know which scene to render the Game Objects in |
+
+#### Methods
+
+| UI Methods          | Description                  | Usage                                                                 |
+| :------------------ | :--------------------------- | :-------------------------------------------------------------------- |
+| `createUIContainer` | Creates the Log UI container | Called by the Dashboard Manager the first time the log page is opened |
+
 ### Object Manager
 
 #### Manager Type: Layer Renderer, State Observer
@@ -909,7 +930,7 @@ Internally, we keep a stack of phases to keep track the game phases. Similar to 
 
 #### Description
 
-Renders popups for a specified amount of time
+Renders popups for a specified amount of time.
 
 #### Methods
 
@@ -966,9 +987,9 @@ The following is a diagram of when and how loading and saving occurs.
 - Plays and pauses plays background music throughout the game with the volume specified in user settings
 - Plays sound effects with volume specified in user settings
 
-#### State Manager
+### State Manager
 
-**Manager Type**: State Manager
+#### Manager Type: State Manager
 
 #### Description
 
@@ -1004,6 +1025,47 @@ Lastly, because we have triggered a state-change action, we have to note the act
 #### How State Observer Responds
 
 <img src="https://user-images.githubusercontent.com/10327456/88821171-ea383900-d1f4-11ea-8ccb-c2439d857778.png" width="400px"/>
+
+### Task Log Manager
+
+#### Manager Type: Dashboard Page Manager
+
+#### Description
+
+Given the list of tasks available, be able to display a list of completed and incomplete tasks on the dashboard.
+
+#### Properties
+
+| Property Name | Description                   | Rationale                                      |
+| :------------ | :---------------------------- | :--------------------------------------------- |
+| `scene`       | Reference to the phaser scene | Know which scene to render the Game Objects in |
+
+#### Methods
+
+| UI Methods          | Description                       | Usage                                                                      |
+| :------------------ | :-------------------------------- | :------------------------------------------------------------------------- |
+| `createUIContainer` | Creates the Task Log UI container | Called by the Dashboard Manager the first time the task log page is opened |
+
+### Toolbar Manager
+
+#### Manager Type: Layer Renderer
+
+#### Description
+
+Renders the toolbar at the top right corner of the screen.
+
+#### Properties
+
+| Property Name | Description                                     | Rationale                                      |
+| :------------ | :---------------------------------------------- | :--------------------------------------------- |
+| `scene`       | Reference to the phaser scene                   | Know which scene to render the Game Objects in |
+| `uiContainer` | Holds the entire user interface for the Toolbar | Contains the buttons that make up the Toolbar  |
+
+#### Methods
+
+| UI Methods               | Description                       | Usage                                        |
+| :----------------------- | :-------------------------------- | :------------------------------------------- |
+| `renderToolbarContainer` | Renders the toolbar to the screen | Called by the Game Manager in every location |
 
 ### User State Manager (WIP)
 
