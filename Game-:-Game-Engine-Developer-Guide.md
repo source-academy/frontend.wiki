@@ -615,30 +615,28 @@ Process all actions given the list of action Ids
 
 ### Awards Manager
 
-#### Manager Type: IGameUI
+#### Manager Type: Dashboard Page Manager
 
 #### Description
 
-Given the Awards Mapping from Source Academy Game's Award Mapping object, and the list of awards obtained from User State Manager, be able to render the award, the keys, and the descriptions of each award.
+Given the Awards Mapping from Source Academy Game's Award Mapping object, and the list of awards obtained from User State Manager, be able to render the award, the keys, and the descriptions of each award on the dashboard.
 
 #### Properties
 
-| Property Name         | Description                                                                      | Rationale                                                                                                         |
-| :-------------------- | :------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
-| `activePageNumber`    | The page number that is active for each type of Award page                       | Keep track of page number for each type of Award page (collectible/achievement)                                   |
-| `currActivePage`      | Either the Collectible page or Achievement page                                  | Keep track of whether the active page is Achievements or Collectibles                                             |
-| `itemsContainer`      | A container to hold all the award assets inside the UI container                 | Component of `uiContainer`  We keep track of this to easily destroy this container when unused                    |  |
-| `pageChosenContainer` | A container to the sprite for the "page-chosen" banners at the side of the menu. | Component of `uiContainer` We keep track of this to easily destroy this container when unused.                    |
-| `previewContainer`    | A container to preview the awards                                                | Component of `uiContainer` We keep track of this to easily destroy this container when unused                     |
-| `scene`               | Reference to the phaser scene since different scenes can call this               | Access the scene's base managers - input, phase, layer manager                                                    |
-| `uiContainer`         | Holds the entire user interface for Awards                                       | We keep track of this in order to be able to activate and deactivate this container when awards phase is entered. |
+| Property Name      | Description                                                        | Rationale                                                                                           |
+| :----------------- | :----------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| `activePageNumber` | The page number that is active                                     | Keep track of page number for this Award page                                                       |
+| `awardsGetter`     | The callback function used to obtain the award keys                | Allows separate Awards Managers to be instantiated to handle each type of award                     |
+| `itemsContainer`   | A container to hold all the award assets inside the UI container   | Component of `uiContainer` We keep track of this to easily destroy this container when replacing it |
+| `previewContainer` | A container to preview the awards                                  | Component of `uiContainer` We keep track of this to easily destroy this container when replacing it |
+| `scene`            | Reference to the phaser scene since different scenes can call this | Access the scene's base managers - input, phase, layer manager                                      |
+| `uiContainer`      | Holds the entire user interface for Awards                         | We keep track of this in order to be able to easily replace the nested containers inside            |
 
 #### Methods
 
-| UI Methods     | Description                 | Usage                                             |
-| :------------- | :-------------------------- | :------------------------------------------------ |
-| `activateUI`   | Activates the award Menu.   | Called by scenes when `Tab` key is pressed.       |
-| `deactivateUI` | Deactivates the award Menu. | Called by scenes when `Tab` key is pressed again. |
+| UI Methods          | Description                         | Usage                                                                      |
+| :------------------ | :---------------------------------- | :------------------------------------------------------------------------- |
+| `createUIContainer` | Creates the Award Menu UI container | Called by the Dashboard Manager the first time the relevant page is opened |
 
 ### Background Manager
 
@@ -717,13 +715,41 @@ Render all characters in a Game Location onto the Character Layer as specified b
 | `handleDelete`                                    | Deletes 1 on-screen character sprite                                                                                                                                        | Called by State Manager on `remove_item` action                                            |
 | `handleMutate`                                    | Replaces 1 on-screen character sprite with the same character id but with another property                                                                                  | Called by State Manager on `move_character` and `update_character` action                  |
 
+### Dashboard Manager
+
+#### Manager Type: IGameUI
+
+#### Description
+
+Given a list of dashboard pages and their respective managers, renders a dashboard UI for the player to view the different pages.
+
+#### Properties
+
+| Property Name      | Description                                                        | Rationale                                                                                           |
+| :----------------- | :----------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| `currPageIndex` | The page number that is active                                     | Keep track of which dashboard page is open                                                       |
+| `pageChosenContainer`      | A container for the "page-chosen" banner sprites at the side of the dashboard | Component of `uiContainer` We keep track of this to easily destroy this container when replacing it |
+| `pageManagers`   | The dashboard page managers used for rendering each dashboard page   | Allows different lists of page managers to be supplied when creating the dashboard |
+| `pageMask` | A Geometry Mask over the dashboard page area                                 | Ensures content of dashboard pages are only visible within a certain area of the screen |
+| `pages`     | The types of pages that this dashboard has                | Allows different lists of pages to be specified when creating the dashboard                     |
+| `pageUIContainers`      | The UI containers of the dashboard pages | Cache UI containers so that each page's container is only created at most once each time the dashboard is opened |
+| `scene`      | Reference to the phaser scene since different scenes can call this | Access the scene's base managers - input, phase, layer manager                                      |
+| `uiContainer`            | A container holding the dashboard components and all the dashboard pages' containers | We keep track of this in order to be able to activate and deactivate this container when dashboard phase is toggled |
+
+#### Methods
+
+| UI Methods     | Description               | Usage                                                                                         |
+| :------------- | :------------------------ | :-------------------------------------------------------------------------------------------- |
+| `activateUI`   | Activates the dashboard   | Called by scenes when `Tab` key is pressed or when dashboard icon on toolbar is clicked       |
+| `deactivateUI` | Deactivates the dashboard | Called by scenes when `Tab` key is pressed or when dashboard icon on toolbar is clicked again |
+
 ### Dialogue Manager
 
 #### Manager Type: Layer Renderer
 
 #### Description
 
-Renders dialogues as specified by Dialogue object retrieved from State Manager's game map
+Renders dialogues as specified by Dialogue object retrieved from State Manager's game map.
 
 #### Properties
 
@@ -737,7 +763,7 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 
 | Game Loop Methods   | Description                                                                                                                                                                                                                                                                                         | Usage                                                                                   |
 | :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
-| `showDialogue`      | Plays out an entire dialogue, orchestrating the change in speakers, lines and in-dialogue actions.                                                                                                                                                                                                  | Called in Talk mode and during `show_dialogue` action.                                  |
+| `showDialogue`      | Plays out an entire dialogue, orchestrating the change in speakers, lines and in-dialogue actions.                                                                                                                                                                                                  | Called in Talk mode and during `show_dialogue` action                                   |
 |                     |                                                                                                                                                                                                                                                                                                     |
 | **Helper Methods**  |                                                                                                                                                                                                                                                                                                     |                                                                                         |
 | `playWholeDialogue` | Starts a promise to play the entire dialogue. Attaches listener to green dialogue box, so that when clicked, it can show the next line.                                                                                                                                                             | Main function called by `showDialogue`                                                  |
@@ -762,10 +788,10 @@ Renders dialogues as specified by Dialogue object retrieved from State Manager's
 
 #### Methods
 
-| UI Methods     | Description                               | Usage                                             |
-| :------------- | :---------------------------------------- | :------------------------------------------------ |
-| `activateUI`   | Activates the Escape Menu in the scene.   | Called by scenes when `Esc` key is pressed.       |
-| `deactivateUI` | Deactivates the Escape Menu in the scene. | Called by scenes when `Esc` key is pressed again. |
+| UI Methods     | Description                               | Usage                                                                                           |
+| :------------- | :---------------------------------------- | :---------------------------------------------------------------------------------------------- |
+| `activateUI`   | Activates the Escape Menu in the scene.   | Called by scenes when `Esc` key is pressed or when escape menu icon on toolbar is clicked       |
+| `deactivateUI` | Deactivates the Escape Menu in the scene. | Called by scenes when `Esc` key is pressed or when escape menu icon on toolbar is clicked again |
 
 ### Input Manager
 
