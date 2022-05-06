@@ -156,7 +156,7 @@ Mapping between an award and the asset is stored at S3, under the name of `award
 
 ![image](https://user-images.githubusercontent.com/50617144/88507429-fa8ebf00-d00e-11ea-9937-bac91f35e7dc.png)
 
-Awards Menu is a section of the `Dashboard` where the user can browse through their awards. Awards Menu provides a preview of the award (the title of award, the preview of the asset, the asset key, as well as the awards description. On hover of the asset key, explanation of the asset key usage will be shown with a pop up.
+Awards Menu is a section of the [Dashboard](#dashboard) where the user can browse through their awards. Awards Menu provides a preview of the award (the title of award, the preview of the asset, the asset key, as well as the awards description. On hover of the asset key, explanation of the asset key usage will be shown with a pop up.
 
 The Awards Menus for collectibles and achievements are each managed by separate [Awards Managers](#awards-manager).
 
@@ -193,6 +193,8 @@ Due to the sequential unlocking of chapter, it is only necessary to store the la
 
 ### Dashboard
 
+![image](https://user-images.githubusercontent.com/90845551/167171606-97a24e60-acff-470d-b151-c50570427cf5.png)
+
 The Dashboard is an in-game menu that can be triggered by the user to view various information. The possible pages in the dashboard are the [Dialogue Log](#dialogue-log), the [Task Log](#task-log), and the [Awards Menus](#awards-menu) for Collectibles and Achievements. The Dashboard can be set to show a different set of pages by providing a different list of pages and Dashboard Page Managers. All 4 pages are shown in the main game but only the Awards Menus are shown in the Room Preview scene.
 
 The Dashboard is managed by [Dashboard Manager](#dashboard-manager), and its transition is managed by [Phase Manager](#phase-manager).
@@ -208,6 +210,8 @@ Whenever `@you` is used within the script, we will make use of the display name 
 Managed by [Dialogue Manager](#dialogue-manager), and its internal working will be explained further under the [Dialogue Manager](#dialogue-manager) section.
 
 ### Dialogue Log
+
+![image](https://user-images.githubusercontent.com/90845551/167170382-a9238b1f-e72c-490e-837c-49064e0f0221.png)
 
 The Dialogue Log is a page on the [Dashboard](#dashboard) which displays all the dialogue that the player has seen so far in that chapter. It is managed by the [Log Manager](#log-manager).
 
@@ -363,9 +367,13 @@ Story Complete Actions are executed **once** just before the game transition to 
 
 ### Task Log
 
+![image](https://user-images.githubusercontent.com/90845551/167167480-fda35baa-e6fb-4243-942f-49933be44c14.png)
+
 The Task Log is a page on the [Dashboard](#dashboard) which shows the tasks the player has received. Completed tasks are marked with a tick. The Task Log helps ensure players can easily check what they are supposed to do next. It is managed by the [Task Log Manager](#task-log-manager).
 
 ### Toolbar
+
+![image](https://user-images.githubusercontent.com/90845551/167167722-c0e00edb-0ac2-421f-97d3-9968e4307cba.png)
 
 The Toolbar is a UI rendered in the top right corner of the screen featuring buttons for the player to easily open the [Dashboard](#dashboard) and [Escape Menu](#escape-menu). It is managed by the [Toolbar Manager](#toolbar-manager).
 
@@ -391,13 +399,13 @@ This format assumes that the screen size of the game is 1920x1080px.
 
 ### Bindings
 
-![image](https://user-images.githubusercontent.com/50617144/88506765-45a7d280-d00d-11ea-8578-992319fbf563.png)
+![image](https://user-images.githubusercontent.com/90845551/167166822-595479ba-850d-48d5-bf9a-e2c78b417e6f.png)
 
-Bindings scene showns the bindings used within the game. This scene is purely static.
+Bindings scene shows the bindings used within the game. This scene is purely static.
 
 ### Chapter Select
 
-![image](https://user-images.githubusercontent.com/50617144/88506700-17c28e00-d00d-11ea-943c-4313179a9c2a.png)
+![image](https://user-images.githubusercontent.com/90845551/167166570-f35ffd6e-9482-406d-a5f9-1e13d6be3c6b.png)
 
 This scene allows user to select the chapter to play. Upon entering the scene, we auto-scroll to the latest, biggest numbered chapter that student is able to play. There are two options possible to be done on each chapter:
 
