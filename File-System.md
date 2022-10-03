@@ -10,7 +10,40 @@ Much like the Redux store, the file system is initialised and injected near the 
 const fileSystem = useContext(FileSystemContext);
 ```
 
-## Things to Note
+## Handling File System Updates
+
+*The information in this section is true as of 4 October 2022.*
+
+While BrowserFS [emulates the Node.js file system API](https://jvilk.com/browserfs/1.4.1/#browserfs-api-documentation), it does not support the various file system listeners present in Node.js such as [`watch`](https://nodejs.org/api/fs.html#fswatchfilename-options-listener). More specifically, the interface exists but the operation is not supported in any of the backends:
+
+![BrowserFS `watch` is unsupported](https://user-images.githubusercontent.com/5585517/193619443-8b52e592-ef05-4bb4-8e47-68779cf1181e.png)
+
+There is an [open issue in the BrowserFS repository requesting for file system listener support](https://github.com/jvilk/BrowserFS/issues/163) from November 2016, but it shows no signs of progress and is unlikely to ever be implemented.
+
+The inability to watch for file system changes brings about complications when it comes to the handling of file system updates. For example, when a file is added to a directory in one of the React components, how do we tell another component that lists the files in the same directory to refresh its list of files from the file system? Let us call the component responsible for updating the file system *Component U* and the component responsible for reading from the file system *Component R*. Assuming we want to avoid implementing our own file system listeners (due to the complexity of doing so), we then have the following 4 cases:
+1. *Component U* and *Component R* are the same component.
+
+   This is fairly trivial; we can trigger a read after the update is performed easily.
+1. *Component R* is an ancestor of *Component U*.
+
+   In this case, we can pass the read function as a prop down the component tree. In *Component U*, we call the read function after the update is performed.
+1. *Component U* is an ancestor of *Component R*.
+
+   After the update, we will need to force *Component R* to re-render so as to read the updated file system state. Unfortunately, this is not the idiomatic approach in React; child components re-render automatically when the props passed in change. While we pass the `fileSystem` around the components as a prop, it is merely an interface which does not reflect the state of the file system it describes. As such, there is no way for the child component to know that the underlying file system has updated.
+
+   To get around this, we can pass in a `key` prop to *Component R*. When the value of `key` changes, *Component R* will be forced to re-render. Then in *Component U*, we keep track of some arbitrary state that we use as the value to `key`:
+   ```typescript
+   const [key, setKey] = React.useState<number>(0);
+   const forceRefresh = () => setKey((key + 1) % 2);
+   ```
+   When `forceRefresh` is called, *Component R* will be forcibly re-rendered.
+1. Neither *Component U* nor *Component R* are ancestors of the other.
+
+   The state of *Component R* will have to be managed in the lowest common ancestor component, which then simplifies this case to Case 2. However, this muddies the responsibilities of each component and results in tight coupling.
+
+Currently, the above workarounds satisfy our needs without adding too much complexity (especially since we do not have any instances of Case 4). However, if our use cases evolve to be more complex, implementing file system watchers would probably be necessary.
+
+## Other Things to Note
 
 * Not all backends support the synchronous versions of operations.
   When using a synchronous operation with a backend that does not support it, the error messages can be quite cryptic.
