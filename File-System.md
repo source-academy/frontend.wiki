@@ -1,6 +1,6 @@
 # Overview
 
-The Source Academy makes use of [BrowserFS](https://github.com/jvilk/BrowserFS), an in-browser file system that emulates the [Node JS file system API](http://nodejs.org/api/fs.html) and supports storing and retrieving files from various backends.
+The Source Academy makes use of [BrowserFS](https://github.com/jvilk/BrowserFS), an in-browser file system that emulates the [Node.js file system API](http://nodejs.org/api/fs.html) and supports storing and retrieving files from various backends.
 
 ## Accessing the File System
 
