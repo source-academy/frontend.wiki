@@ -36,7 +36,7 @@ The inability to watch for file system changes brings about complications when i
    const [key, setKey] = React.useState<number>(0);
    const forceRefresh = () => setKey((key + 1) % 2);
    ```
-   When `forceRefresh` is called, *Component R* will be forcibly re-rendered.
+   When `forceRefresh` is called, *Component R* will be forcibly re-rendered. **This should be used sparingly.**
 1. Neither *Component U* nor *Component R* are ancestors of the other.
 
    The state of *Component R* will have to be managed in the lowest common ancestor component, which then simplifies this case to Case 2. However, this muddies the responsibilities of each component and results in tight coupling.
