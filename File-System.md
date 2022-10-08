@@ -12,7 +12,7 @@ const fileSystem = useContext(FileSystemContext);
 
 ## Handling File System Updates
 
-*The information in this section is true as of 4 October 2022.*
+*The information in this section is true as of 9 October 2022.*
 
 While BrowserFS [emulates the Node.js file system API](https://jvilk.com/browserfs/1.4.1/#browserfs-api-documentation), it does not support the various file system listeners present in Node.js such as [`watch`](https://nodejs.org/api/fs.html#fswatchfilename-options-listener). More specifically, the interface exists but the operation is not supported in any of the backends:
 
@@ -42,6 +42,16 @@ The inability to watch for file system changes brings about complications when i
    The state of *Component R* will have to be managed in the lowest common ancestor component, which then simplifies this case to Case 2. However, this muddies the responsibilities of each component and results in tight coupling.
 
 Currently, the above workarounds satisfy our needs without adding too much complexity (especially since we do not have any instances of Case 4). However, if our use cases evolve to be more complex, implementing file system watchers would probably be necessary.
+
+## Lack of Options
+
+*The information in this section is true as of 9 October 2022.*
+
+Despite being modelled after the Node.js file system API, most of the interfaces do not take in an `options` object. This results in certain file operations being impossible without us writing additional code.
+
+An example of this can be seen in the `rmdir` function when attempting to recursively remove a directory and its contents. In Node.js, [`rmdir` takes in `recursive` as an additional option](https://nodejs.org/api/fs.html#fspromisesrmdirpath-options) to determine whether recursive directory removal should be performed. Because BrowserFS's `rmdir` implementation does not accept an `options` object, recursive directory removal is not available to us out of the box.
+
+Additional file system behaviour that we need is implemented in `src/commons/utils/FileSystemUtils.ts`.
 
 ## Other Things to Note
 
