@@ -17,7 +17,7 @@ The following shortcuts are not listed as shortcuts of Ace or the Source Academy
 | <kbd>CTRL</kbd> + <kbd>SPACE</kbd> | <kbd>OPTION</kbd> + <kbd>SPACE</kbd> | Trigger autofill suggestions and documentation for text at cursor |
 | <kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>/</kbd> | <kbd>COMMAND</kbd> + <kbd>SHIFT</kbd> + <kbd>/</kbd> | Toggle multiline comment for selection |
 | <kbd>CTRL</kbd> + <kbd>]</kbd> | <kbd>CTRL</kbd> + <kbd>]</kbd> | Indent line(s) |
-| <kbd>CTRL</kbd> + <kbd>{</kbd> | <kbd>CTRL</kbd> + <kbd>[</kbd> | Outdent line(s) |
+| <kbd>CTRL</kbd> + <kbd>[</kbd> | <kbd>CTRL</kbd> + <kbd>[</kbd> | Outdent line(s) |
 | <kbd>F2</kbd> | <kbd>F2</kbd> | Toggle block folding for block at cursor |
 | <kbd>CTRL</kbd> + Left-Click | | Insert/remove multicursor or replace multicursor selection |
 | <kbd>CTRL</kbd> + Left-Click + Drag | | Add/replace multicursor selection |
