@@ -4,10 +4,12 @@ The Source Academy makes use of [BrowserFS](https://github.com/jvilk/BrowserFS),
 
 ## Accessing the File System
 
-Much like the Redux store, the file system is initialised and injected near the root of the component tree through the use of a `FileSystemContext` (details on React contexts can be found [here](https://reactjs.org/docs/context.html)). Child components are then able to access the file system via:
+After the Redux store is initialised, so is the file system.
+At the root of the app `src/index.tsx`, we call `createInBrowserFileSystem` with the store passed in as parameter.
+The file system can then be accessed in other parts of the application via:
 
 ```typescript
-const fileSystem = useContext(FileSystemContext);
+const fileSystem = useTypedSelector(state => state.fileSystem.inBrowserFileSystem);
 ```
 
 ## Handling File System Updates
