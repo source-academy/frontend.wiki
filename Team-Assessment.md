@@ -7,8 +7,8 @@ Source Academy - Team Assessments is a collaborative software module aimed at fo
 It enables students to collaborate, share ideas, and work together on various assessments. It also facilitates efficient assessment management for tutors and administrators, while preparing students with valuable teamwork and communication abilities for their future academic and professional endeavors.
 
 ## Pull Requests
-* FE:
-* BE:
+* FE: [Frontend](https://github.com/source-academy/frontend/pull/2548)
+* BE: [Backend](https://github.com/source-academy/backend/pull/968)
 
 ## Main Features
 
