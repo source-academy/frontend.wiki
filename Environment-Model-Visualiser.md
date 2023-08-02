@@ -52,6 +52,22 @@ Some automated tests conducted for each sample program includes: checking functi
 
 For a more comprehensive test, a manual visual inspection may still be required. We have amassed a collection of code samples to test against.
 
+## Animations
+Introducing animations to the current visualiser, particularly focusing on the interactions between the Agenda and Stash, would be a highly advantageous enhancement. At present, the visualiser only provides static snapshots of execution at each step increment, which limits the understanding of data movement between the Agenda and Stash. By incorporating animations, users would have the opportunity to observe dynamic data flow, specifically during pop and push actions in the Agenda and Stash. These animations would offer a clear and visual representation, illustrating how data is processed and transferred, resulting in a better comprehension of complex code execution.
+
+For instance, when items are pushed into the Agenda or popped from it, smooth animations could demonstrate the movement of data, creating seamless transitions between states. Similarly, animations could visually depict data being added to or removed from the Agenda, showcasing the evolving state of the Agenda as the program runs. Moreover, as users step through the code, animations can showcase how the content of the Stash evolves with changes in the Agenda. This can be particularly helpful in visualizing the state of the stash at different points in the program's execution, aiding in debugging efforts.
+
+Incorporating animation principles such as 'Anticipation' and 'Slow in and slow out' from [Disney's 12 principles of animation](https://www.creativebloq.com/advice/understand-the-12-principles-of-animation) would be a suitable enhancement for the visualiser. Presently, the visualiser highlights the AgendaItem that is currently being processed, and adding 'Anticipation' would complement this highlighting feature. By introducing anticipation animation, the visualiser can prepare the user for upcoming actions, drawing their attention to the item that will be processed next. The 'Anticipation' principle involves providing a subtle hint or movement before a significant action takes place. For example, when a new item is about to be added to the Agenda or the Stash, a slight animation could preview the item's placement or movement direction, creating anticipation for the upcoming event.
+
+Similarly, incorporating 'Slow in and slow out' animation would add a sense of realism and smoothness to the visualiser. When items are added or removed from the Agenda, using slow-in and slow-out animations would make the transitions more visually pleasing and natural. This animation principle involves easing in and easing out of movements, creating a more fluid and dynamic representation of data flow.
+
+### Konva Animations
+Given that the visualizer utilizes `KonvaJS`, a suitable approach for incorporating animations would involve using the [`Konva.Tween`](https://konvajs.org/docs/tweens/Linear_Easing.html) and [`Konva.Animation`](https://konvajs.org/docs/animations/Create_an_Animation.html) constructors. To introduce an anticipation effect for the current item being processed, a combination of scaling and highlighting the AgendaItem could be implemented. By using the `Konva.Animation` [scaling](https://konvajs.org/docs/animations/Scaling.html), the AgendaItem could be smoothly scaled up before its execution, creating a visual cue that something significant is about to happen.
+
+The assortment of [easing](https://konvajs.org/docs/tweens/All_Easings.html) functions available through `Konva.Tween` presents an ideal foundation for implementing the 'Slow in and slow out' effect, with a particular emphasis on the `StrongEaseInOut` function. Leveraging the `StrongEaseInOut` easing function in the movement of the AgendaItems would introduce a gradual acceleration and deceleration to the transitions between different states. This would contribute to a more natural and polished animation, resulting in a visually appealing portrayal of data movement within the visualizer.
+
+Incorporating animations into the visualizer, given the redrawn diagram at each step, may present some challenges. However, a viable approach to overcome this obstacle is by introducing a delay in the redrawing process until the animations are completed. By implementing a delay mechanism, the visualizer can pause the diagram redraw until the animations have finished their execution. This synchronization ensures that  the visualizer can successfully accommodate animations while maintaining a coherent and informative representation of code execution.
+
 ## Future Improvements
 
 * ~Solve the limitation of not being able to show all historically created frames as mentioned above (will need changes to `js-slang`)~ _done by SA2122_
@@ -64,7 +80,7 @@ For a more comprehensive test, a manual visual inspection may still be required.
 * Toggle between 'show all frames created' and 'show current frames only'
 * Store previous visualizations and add buttons to go back and forth
 * Show array indexes
-
+* Animations (see above)
 * Arrows (see above)
 * Testing (see above)
 * Garbage Collected Functions (see above) - this should be toggle-able, as no GC may mean performance issues for programs that heavily use TCO for example (fixed in https://github.com/source-academy/frontend/issues/1973, can't reproduce performance issues)
