@@ -55,7 +55,7 @@ The Achievement Dashboard is the homepage of the Achievement system. Students ca
 
 ## Achievement Control
 
-The Achievement Control is the control panel of the Achievement system for the staffs to create, edit and remove achievements.
+The Achievement Control is the control panel of the Achievement system for the staffs to create, edit and remove achievements. It can be accessed by admin like this: `https://sourceacademy.nus.edu.sg/courses/66/achievements/control`
 
 ---
 
@@ -76,6 +76,8 @@ Below is a screenshot of the Achievement Control Beta testing page annotated wit
 ![image](https://user-images.githubusercontent.com/36299141/101218126-784d9000-36bd-11eb-88ac-3dd06442aee3.png)
 
 The main React function of the Achievement Control is located at `\pages\achievement\control\AchievementControl.tsx`. You should be able to identify the React components from there.
+
+The achievement control can be accessed by admin like this: `https://sourceacademy.nus.edu.sg/courses/66/achievements/control`
 
 ---
 
