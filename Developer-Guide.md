@@ -288,7 +288,7 @@ Note that the button logic for the Repl eval and clear buttons can be found unde
 
 ### 8.19. Side Content
 
-The base of all side content. The parent component `SideContent` handles the selection of tabs and overall visuals of the Side Content Tabs. It is (usually) located to the right of Editor. May be configured differently (include different tabs) for each workspace. For Playground, the default tabs are `Introduction`, `Data Visualizer`, `Inspector`, `Env Visualizer` and `Remote Execution`.
+The base of all side content. The parent component `SideContent` handles the selection of tabs and overall visuals of the Side Content Tabs. It is (usually) located to the right of Editor. May be configured differently (include different tabs) for each workspace. For Playground, the default tabs are `Introduction`, `Data Visualizer`, `Env Visualizer` and `Remote Execution`.
 
 ### 8.20. Source Recorder
 
