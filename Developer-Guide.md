@@ -8,7 +8,7 @@ Related code has been removed from the code base.
 
 ## Root File
 
-The root file can be found at `src/index.ts`.
+The root file can be found at `src/index.tsx`.
 
 -----
 
