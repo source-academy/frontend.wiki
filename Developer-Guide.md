@@ -372,7 +372,7 @@ If the major component is further broken down to sub-components but only exclusi
 
 ### 9.12. SideContent
 
-Consist of Autograder, AutograderCard, CanvasOutput, EnvVisualiser, FaceapiDisplay, Inspector, ListVisualizer, ResultCard, SubstVisualizer, ToneMatrix, VideoDisplay, and SideContentComponent itself.
+Consist of Autograder, AutograderCard, CanvasOutput, EnvVisualiser, FaceapiDisplay, Inspector, DataVisualizer, ResultCard, SubstVisualizer, ToneMatrix, VideoDisplay, and SideContentComponent itself.
 
 - Autograder depends on Assessment
 - Autograder depends on commons/ControlButton
@@ -537,7 +537,7 @@ Contains SourcereelControlbar.
 - Sourcereel depends on SideContent
 - Sourcereel depends on SideContent/EnvVisualizer
 - Sourcereel depends on SideContent/Inspector
-- Sourcereel depends on SideContent/ListVisualizer
+- Sourcereel depends on SideContent/DataVisualizer
 - Sourcereel depends on SourcecastEditor
 - Sourcereel depends on SourcecastTable
 - SourcereelControlBar depends on commons/ControlButton
@@ -558,7 +558,7 @@ Contains SourcereelControlbar.
 - Playground depends on SideContent/EnvVisualizer
 - Playground depends on SideContent/FaceapiDisplay
 - Playground depends on SideContent/Inspector
-- Playground depends on SideContent/ListVisualizer
+- Playground depends on SideContent/DataVisualizer
 - Playground depends on SideContent/SubstVisualizer
 - Playground depends on SideContent/VideoDisplay
 
@@ -571,7 +571,7 @@ Contains SourcecastControlBar.
 - Sourcecast depends on SideContent
 - Sourcecast depends on SideContent/EnvVisualizer
 - Sourcecast depends on SideContent/Inspector
-- Sourcecast depends on SideContent/ListVisualizer
+- Sourcecast depends on SideContent/DataVisualizer
 - SourcecastSelectCell depends on commons/ControlButton
 - SourcecastDeleteCell depends on commons/ControlButton
 - SourcecastControlBar depends on commons/ControlButton
