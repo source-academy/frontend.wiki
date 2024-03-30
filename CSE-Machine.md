@@ -2,7 +2,7 @@
 
 This tool generates drawings of the environment model of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://source-academy.github.io/sicp/chapters/3.2.html).
 
-To generate the model, select a breakpoint in the gutter on the left, then run the program. Click the "Env Visualizer" button to switch to the environment model tab and view the model.
+To generate the model, select a breakpoint in the gutter on the left, then run the program. Click the "CSE Machine" button to switch to the environment model tab and view the model.
 
 Data structures such as arrays and pairs are visualised using the box-and-pointer-notation. Each compound object is shown as a pointer to a box. 
 The box for a pair has two parts, the left containing the head and the right containing the tail.
@@ -53,20 +53,29 @@ Some automated tests conducted for each sample program includes: checking functi
 For a more comprehensive test, a manual visual inspection may still be required. We have amassed a collection of code samples to test against.
 
 ## Animations
-Introducing animations to the current visualiser, particularly focusing on the interactions between the Agenda and Stash, would be a highly advantageous enhancement. At present, the visualiser only provides static snapshots of execution at each step increment, which limits the understanding of data movement between the Agenda and Stash. By incorporating animations, users would have the opportunity to observe dynamic data flow, specifically during pop and push actions in the Agenda and Stash. These animations would offer a clear and visual representation, illustrating how data is processed and transferred, resulting in a better comprehension of complex code execution.
+The CSE Machine additionally supports animations whenever the control and stash are enabled. The animations aim to help users observe dynamic data flow by offering a visual representation of how data is processed and transferred, resulting in a better comprehension of complex code execution. Currently, animations are played upon pressing the next button (moving forward by 1 step).
 
-For instance, when items are pushed into the Agenda or popped from it, smooth animations could demonstrate the movement of data, creating seamless transitions between states. Similarly, animations could visually depict data being added to or removed from the Agenda, showcasing the evolving state of the Agenda as the program runs. Moreover, as users step through the code, animations can showcase how the content of the Stash evolves with changes in the Agenda. This can be particularly helpful in visualizing the state of the stash at different points in the program's execution, aiding in debugging efforts.
+The CSE Machine currently supports animations for the following instructions:
+* Array access
+* Array assignment
+* Array creation
+* Assignment (to binding)
+* Binary operation
+* Block evaluation (splitting of control item into more items)
+* Branch (conditionals)
+* Environment change
+* Frame creation
+* Function application
+* Literals
+* Lookup (identifier)
+* Pop
+* Unary operation
 
-Incorporating animation principles such as 'Anticipation' and 'Slow in and slow out' from [Disney's 12 principles of animation](https://www.creativebloq.com/advice/understand-the-12-principles-of-animation) would be a suitable enhancement for the visualiser. Presently, the visualiser highlights the AgendaItem that is currently being processed, and adding 'Anticipation' would complement this highlighting feature. By introducing anticipation animation, the visualiser can prepare the user for upcoming actions, drawing their attention to the item that will be processed next. The 'Anticipation' principle involves providing a subtle hint or movement before a significant action takes place. For example, when an item is about to be moved from the Agenda to the Stash, a slight animation could preview the item's placement or movement direction, creating anticipation for the upcoming event.
+### Technical Details
+The CSE Machine uses the `konva` and `react-konva` libraries for its animations. It makes use of `KonvaNodeComponent`s from the `react-konva` library, most commonly `Rect` and `Text`. We represent general animatable components under the classes `Animatable` and `AnimatableTo`, with the main difference being that `AnimatableTo` supports simultaneous animations on the same component. We mostly encapsulate the unique animation of each instruction into its own file as an `Animatable`, which makes use of more basic animation components such as `AnimatedTextbox` (which is an `AnimatableTo`). The precise logic for each animation is defined in the `animate()` function within each `Animatable`.
 
-Similarly, incorporating 'Slow in and slow out' animation would add a sense of realism and smoothness to the visualiser. When items are added or removed from the Agenda, using slow-in and slow-out animations would make the transitions more visually pleasing and natural. This animation principle involves easing in and easing out of movements, creating a more fluid and dynamic representation of data flow.
-
-### Konva Animations
-Given that the visualizer utilizes `KonvaJS`, a suitable approach for incorporating animations would involve using the [`Konva.Tween`](https://konvajs.org/docs/tweens/Linear_Easing.html) and [`Konva.Animation`](https://konvajs.org/docs/animations/Create_an_Animation.html) constructors. To introduce an anticipation effect for the current item being processed, a combination of scaling and highlighting the AgendaItem could be implemented. By using the `Konva.Animation` [scaling](https://konvajs.org/docs/animations/Scaling.html), the AgendaItem could be smoothly scaled up before its execution, creating a visual cue that something significant is about to happen.
-
-The assortment of [easing](https://konvajs.org/docs/tweens/All_Easings.html) functions available through `Konva.Tween` presents an ideal foundation for implementing the 'Slow in and slow out' effect, with a particular emphasis on the `StrongEaseInOut` function. Leveraging the `StrongEaseInOut` easing function in the movement of the AgendaItems would introduce a gradual acceleration and deceleration to the transitions between the Agenda and Stash. This would contribute to a more natural and polished animation, resulting in a visually appealing portrayal of data movement within the visualizer.
-
-Incorporating animations into the visualizer, given the redrawn diagram at each step, may present some challenges. However, a viable approach to overcome this obstacle is by introducing a delay in the redrawing process until the animations are completed. By implementing a delay mechanism, the visualizer can pause the diagram redraw until the animations have finished their execution. This synchronization ensures that  the visualizer can successfully accommodate animations while maintaining a coherent and informative representation of code execution.
+For a rough outline, we store information from the previous step `i` in `previousControlComponent` and `previousStashComponent`. Note that this is necessary as the animation for step `i` is played when the 'next' button to step `i+1` is pressed, which means that we need to read information from step `i` after processing the runtime context of step `i+1` to determine what animation to play. 
+We initialise the animations in `CseMachineAnimation` after processing the runtime context from JS Slang in `CseMachineLayout`, reading the instruction type of the top control item from the previous step. After the visualisation state has been updated in the CSE Machine, we play the created animations.
 
 ## Future Improvements
 
@@ -79,8 +88,8 @@ Incorporating animations into the visualizer, given the redrawn diagram at each 
 * Large Canvas Scrolling (see above)
 * Toggle between 'show all frames created' and 'show current frames only'
 * Store previous visualizations and add buttons to go back and forth
-* Show array indexes
-* Animations (see above)
+* ~Show array indexes~ _done by SA2324_
+* Animations (see above, work in progress)
 * Arrows (see above)
 * Testing (see above)
 * Garbage Collected Functions (see above) - this should be toggle-able, as no GC may mean performance issues for programs that heavily use TCO for example (fixed in https://github.com/source-academy/frontend/issues/1973, can't reproduce performance issues)
