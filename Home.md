@@ -19,9 +19,9 @@ For game related documentation, please refer to the followings:
 The list of projects are shown below.
 #### [[Achievement System|Achievement System Developer Guide]]
 #### [[Collaborative Editing|Collaborative Editing]]
+#### [[CSE Machine|CSE Machine]]
 #### [[Dynamic Source Modules]]
 #### [[Data Visualizer|Data Visualizer]]
-#### [[Environment Model Visualiser|Environment Model Visualiser]]
 #### [[Grading|Grading]]
 #### [[Inspector|Inspector]]
 #### [[Interactive SICP JS]]
