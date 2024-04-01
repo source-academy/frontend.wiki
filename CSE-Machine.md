@@ -1,8 +1,8 @@
 ## Overview
 
-This tool generates drawings of the environment model of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://source-academy.github.io/sicp/chapters/3.2.html).
+This tool generates drawings of the control, stash and environment models of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://source-academy.github.io/sicp/chapters/3.2.html).
 
-To generate the model, select a breakpoint in the gutter on the left, then run the program. Click the "CSE Machine" button to switch to the environment model tab and view the model.
+To generate the models, select a breakpoint in the gutter on the left, then run the program. Click the "CSE Machine" button to switch to the CSE Machine tab and view the models.
 
 Data structures such as arrays and pairs are visualised using the box-and-pointer-notation. Each compound object is shown as a pointer to a box. 
 The box for a pair has two parts, the left containing the head and the right containing the tail.
@@ -10,6 +10,7 @@ The box for an array comprises multiple parts, each representing the correspondi
 Arrows linking different data structures can be hovered over to see clearly where they point to.
 
 We followed certain heuristics when creating the diagram:
+TODO: update this
 - Frames assigned an (x, y) grid coordinate with the y-coordinate being its depth from the global frame, and the x-coordinate representing the order of creation of each frame, where `x-coordinate of newer frames` ≥ `x-coordinate of older frames`.
 - Function objects are placed to the right of its enclosing environment frame.
   - Function objects can be hovered over to view the tooltips containing its parameters and function body.
