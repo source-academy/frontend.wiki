@@ -1,13 +1,12 @@
 # Ground Control Configuration Panel
 
-***
 ## Overview
 Ground Control Configuration is a new, user-friendly panel that allows the teaching admin to more easily control their contests/assessments. It enables administrators to toggle token counters, export contest leaderboards, assign entries for voting and customise team assessments when necessary. Future developers working on assessments will benefit from a readily available panel for assessment-related controls and features.
 
 ## Main Features
 
 ### Feature 1: Token Counter (Completed)
-Rationale: Enable administrators to enable token counters which are displayed upon running code. This allows students to easily check their token counts during contests without having to wrap their submissions in the count_tokens function.
+Rationale: Enable administrators to enable token counters which are displayed upon running code. This allows students to easily check their token counts during contests without having to wrap their submissions in the `count_tokens` function.
 
 Pull Requests
 * FE: [Create Token Counter Displayer](https://github.com/source-academy/frontend/pull/2775)
@@ -27,3 +26,17 @@ Outstanding issues
 * `customNotification` can be used to create `NOTIFICATION_OUTPUT` with custom strings, but is currently unused.
 
 ***
+
+### Feature 2: Score and Popular Vote Leaderboard for Contests (Completed)
+Rationale: Enable students to view both score and popular vote leaderboards.
+
+Pull Requests
+* FE: [Rename to Score Leaderboard](https://github.com/source-academy/frontend/pull/2779), [Popular Vote Leaderboard](https://github.com/source-academy/frontend/pull/2785)
+* BE: [Rename to Score Leaderboard](https://github.com/source-academy/backend/pull/1064), [Popular Vote Leaderboard](https://github.com/source-academy/backend/pull/1066)
+
+Changelog
+* Added `popularVoteLeaderboard` attribute to `IContestVotingQuestion` type in frontend
+* Added new tab for leaderboard, which conditionally renders data depending on `SideContentType`
+* Added `popular_score field` to answers in backend
+* Added methods which mirrors calculation for `relative_score` to `popular_score`
+* Added `popularVoteLeaderboard` output for voting questions in backend
