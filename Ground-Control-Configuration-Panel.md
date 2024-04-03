@@ -40,3 +40,13 @@ Changelog
 * Added `popular_score field` to answers in backend
 * Added methods which mirrors calculation for `relative_score` to `popular_score`
 * Added `popularVoteLeaderboard` output for voting questions in backend
+
+***
+
+### Feature 3: Ground Control Configuration Panel (Completed)
+
+(Documentation work in progress)
+
+***
+
+
