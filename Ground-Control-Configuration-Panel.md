@@ -1,7 +1,7 @@
 # Ground Control Configuration Panel
 
 ## Overview
-Ground Control configuration is a user-friendly panel that allows the teaching admin easily control their contests/assessments. It enables administrators to toggle token counters, export contest leaderboards, assign entries for voting and customise team assessments when necessary. Future developers working on assessments will benefit from a readily available panel for assessment-related controls and features.
+Ground Control configuration is a user-friendly panel that allows the teaching admin easily manage their contests/assessments. Administrators can use the panel to toggle token counters, export contest leaderboards, assign entries for voting and customise assessments team sizes. Future developers working on assessments will benefit from a readily available panel for assessment-related controls and features.
 
 ## Main Features
 
@@ -44,9 +44,14 @@ Changelog
 ***
 
 ### Feature 3: Ground Control Configuration Panel (Completed)
+Rationale: Create a compact interface for assessment/contest management on an individual basis instead of on an assessment type basis for more flexibility.
 
 (Documentation work in progress)
 
 ***
 
+### Feature 4: Export Score and Popular Vote Leaderboard (In Progress)
 
+(Documentation work in progress)
+
+***
