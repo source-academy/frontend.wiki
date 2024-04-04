@@ -80,6 +80,9 @@ Changelog
 Notes
 * Reassigning entries after they have already been assigned will cause all existing votes to be deleted. This is to ensure all entries have an equal chance of being voted on.
 
+Outstanding issues
+* The assignment is done based on the condition that the entry has a `return` statement. This condition should be changed to also filter low quality submissions (possibly through checking token count or other forms of moderation).
+
 ***
 
 ### Feature 5: Export Score and Popular Vote Leaderboard (In Progress)
