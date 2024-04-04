@@ -20,7 +20,6 @@ Changelog
 * Imported Acorn package to count tokens in the frontend
 * Added Repl output type named `NOTIFICATION_OUTPUT` with bright style to differentiate it from normal output
 * Added boolean cell in assessment configuration panel to toggle token counter
-* Added `max_team_size` to `Assessment` type
 
 Outstanding issues
 * `customNotification` can be used to create `NOTIFICATION_OUTPUT` with custom strings, but is currently unused.
