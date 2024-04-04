@@ -89,7 +89,7 @@ Rationale: Allow admin to easily get leaderboards from contests instead of havin
 
 Pull Requests
 * FE: [Export Leaderboards](https://github.com/source-academy/frontend/pull/2892)
-* BE: [Export Leaderboards]()
+* BE: (in progress)
 
 Changelog
 * Added `GET /courses/{courseId}/assessments/{assessmentId}/scoreLeaderboard` endpoint for fetching score leaderboard
