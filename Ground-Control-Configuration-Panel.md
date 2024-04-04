@@ -46,11 +46,30 @@ Changelog
 ### Feature 3: Ground Control Configuration Panel (Completed)
 Rationale: Create a compact interface for assessment/contest management on an individual basis instead of on an assessment type basis for more flexibility.
 
+Pull Requests
+* FE: [Assessment Configurability in Ground Control](https://github.com/source-academy/frontend/pull/2779)
+* BE: [Assessment Configurability in Ground Contro](https://github.com/source-academy/backend/pull/1093)
+
+Changelog
+* Added `ConfigureCell` with `DialogBox` and switches for controlling token counter, voting features, and team assessments
+* Added Gear icon button in Ground Control to access configuration panel
+* Added `handleConfigureAssessment` action to update assessment properties
+* Added `Has Voting Features` boolean cell to assessment configurations
+* Added `hasTokenCounter` and `hasVotingFeatures` to assessments in backend
+* Added `_groundcontrol.scss` module for style
+
+Notes
+* Changing assessment configurations in the admin panel will add relevant attributes to an assessment once they are created by default. However, any changes made in the ground control configure panel will override them.
+
+***
+
+### Feature 4: Assign Entries for Voting (Completed)
+
 (Documentation work in progress)
 
 ***
 
-### Feature 4: Export Score and Popular Vote Leaderboard (In Progress)
+### Feature 5: Export Score and Popular Vote Leaderboard (In Progress)
 
 (Documentation work in progress)
 
