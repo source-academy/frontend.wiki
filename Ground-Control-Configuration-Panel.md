@@ -56,7 +56,6 @@ Changelog
 * Added `handleConfigureAssessment` action to update assessment properties
 * Added `Has Voting Features` boolean cell to assessment configurations
 * Added `hasTokenCounter` and `hasVotingFeatures` to assessments in backend
-* Added `_groundcontrol.scss` module for style
 
 Notes
 * Changing assessment configurations in the admin panel will add relevant attributes to an assessment once they are created by default. However, any changes made in the ground control configure panel will override them.
@@ -64,8 +63,22 @@ Notes
 ***
 
 ### Feature 4: Assign Entries for Voting (Completed)
+Rationale: Allow admin to control when the entries are allocated to students and become voteable. This replaces a previous feature where entries for voting were published based on a 24 hour cycle in the backend, which was not configurable by admin. 
 
-(Documentation work in progress)
+Pull Requests
+* FE: [Assign Entries for Voting](https://github.com/source-academy/frontend/pull/2889)
+* BE: [Assign Entries for Voting](https://github.com/source-academy/backend/pull/1097)
+
+Changelog
+* Added `AssignEntriesButton` with confirmation warnings on click
+* Added isVotingPublished field in assessment overview type
+* Added `configureControls` SCSS module for style
+* Added new function `reassign_voting` to delete and reassign voting
+* Added new call to `reassign_voting` in assessment_controller
+* Added new function `is_voting_assigned` to check if voting is assigned for any of the questions in the assessment
+
+Notes
+* Reassigning entries after they have already been assigned will cause all existing votes to be deleted. This is to ensure all entries have an equal chance of being voted on.
 
 ***
 
