@@ -92,8 +92,8 @@ Pull Requests
 * BE: (in progress)
 
 Changelog
-* Added `GET /courses/{courseId}/assessments/{assessmentId}/scoreLeaderboard` endpoint for fetching score leaderboard
-* Added `GET /courses/{courseId}/assessments/{assessmentId}/popularVoteLeaderboard` endpoint for fetching popular vote leaderboard
+* Added `GET /courses/{courseId}/admin/assessments/{assessmentId}/scoreLeaderboard` endpoint for fetching score leaderboard
+* Added `GET /courses/{courseId}/admin/assessments/{assessmentId}/popularVoteLeaderboard` endpoint for fetching popular vote leaderboard
 * Added `getScoreLeaderboard` and `getPopularVoteLeaderboard` functions in `Requests.saga` to fetch leaderboards
 * Added `ExportScoreLeaderboardButton` and `ExportPopularVoteLeaderboardButton` components to Ground Control config panel
 
