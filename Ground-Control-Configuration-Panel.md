@@ -96,5 +96,7 @@ Changelog
 * Added `GET /courses/{courseId}/admin/assessments/{assessmentId}/popularVoteLeaderboard` endpoint for fetching popular vote leaderboard
 * Added `getScoreLeaderboard` and `getPopularVoteLeaderboard` functions in `Requests.saga` to fetch leaderboards
 * Added `ExportScoreLeaderboardButton` and `ExportPopularVoteLeaderboardButton` components to Ground Control config panel
-
+* Added `get_score_leaderboard` and `get_popular_leaderboard` in `admin_assessments_controller` to handle the new endpoints
+* Added new render for `leaderboard.json` and `contestEntries.json` to handle the new output for Leaderboard
+* Added to calls to functions `fetch_top_popular_score_answer`, `build_popular_leaderboard_entry`, `fetch_top_realtive_score_answers`, `build_contest_leaderboard_entry` and `fetch_associated_contest_question_id` to build the relevant leaderboard
 ***
