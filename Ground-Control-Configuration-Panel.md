@@ -84,12 +84,12 @@ Outstanding issues
 
 ***
 
-### Feature 5: Export Score and Popular Vote Leaderboard (In Progress)
+### Feature 5: Export Score and Popular Vote Leaderboard (Completed)
 Rationale: Allow admin to easily get leaderboards from contests instead of having to manually create SQL query.
 
 Pull Requests
 * FE: [Export Leaderboards](https://github.com/source-academy/frontend/pull/2892)
-* BE: (in progress)
+* BE: [Export Leaderboards](https://github.com/source-academy/backend/pull/1102)
 
 Changelog
 * Added `GET /courses/{courseId}/admin/assessments/{assessmentId}/scoreLeaderboard` endpoint for fetching score leaderboard
