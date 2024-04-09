@@ -30,12 +30,13 @@
     - The custom keyboard input is handled via the AceEditor's `insert` and `navigate` methods.
 - If the custom keyboard has to support more AceEditor input fields in the future, please create a new ref in `MobileWorkspace.tsx`, update the React Effect that handles `keyboardInputRef`, and pass this ref to the newly added AceEditor component.
 - Does not support input into non AceEditor fields (This decision is made for simplicity so that we do not need to keep different buffers for different editors. Also, in Source Academy, code/symbol input is rare except in the AceEditor)
+- Side note: Text would only be inserted after the touch event ends as we have to differentiate between a 'swipe' action and a 'tap' action. 
 
 ### Things to note
 Some useful things to note when dealing with the mobile browser:
 - Android soft keyboard up causes the viewport height to shrink (iOS does not have this issue), thus we cannot use viewport units to style the mobile related components. This also causes the bottom MobileSideContentTabs to be pushed up together with the Android keyboard.
     - This is currently handled by a series of React effects inside Mobile Workspace to update the browser meta viewport height, and CSS on Android devices
-- There is an evolving myriad of mobile and tablet devices with everchanging screen sizes and dimensions. What is applicable today, may change in the future.
+- There is an evolving myriad of mobile and tablet devices with ever-changing screen sizes and dimensions. What is applicable today, may change in the future.
 - Different mobile browser behaviour across OS and browsers.
 - Changing mobile browser standards.
     
