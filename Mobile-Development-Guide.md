@@ -72,12 +72,12 @@ Currently, there is a single breakpoint at 768px. Manual resizing checks should 
 
 2. Draggable Repl
     - The Repl should be vertically draggable via the horizontal bar located above the row of tabs in the mobile Playground.
-    - The only exception is when the 'Stepper' tab is selected. The Repl is not draggable when the 'Stepper' tab is selected.
+    - The only exception is when the 'Stepper' and 'CSE Machine' tab is selected. The Repl is not draggable when these tabs is selected.
 
 3. Program Execution
     - Upon clicking the 'Run' tab, the draggable Repl should 'pop up', displaying the Repl output.
     - Upon clicking other tabs, the draggable Repl will be automatically 'closed'.
-    - The only exception is when the 'Stepper' tab is selected. When clicking the 'Run' tab while on the 'Stepper' tab, the app will remain on the 'Stepper' tab and display the Stepper output instead.
+    - The only exception is when the 'Stepper' and 'CSE Machine' tab is selected. When clicking the 'Run' tab while on the those tabs, the app will remain on the same tab and display the respective output instead.
 
 5. Setting Editor Breakpoints
     - Editor breakpoints work as expected, and the 'Resume' and 'Stop' buttons (under the settings tab - `Cog` icon) work properly.
