@@ -2,6 +2,8 @@
 
 This tool generates drawings of the control, stash and environment models of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://source-academy.github.io/sicp/chapters/3.2.html).
 
+<img width="500" src="https://github.com/source-academy/frontend/assets/13569982/5852bfb0-8097-4d3a-a703-c326ed5e4245">
+
 To generate the models, select a breakpoint in the gutter on the left, then run the program. Click the "CSE Machine" button to switch to the CSE Machine tab and view the models.
 
 Data structures such as arrays and pairs are visualised using the box-and-pointer-notation. Each compound object is shown as a pointer to a box. 
