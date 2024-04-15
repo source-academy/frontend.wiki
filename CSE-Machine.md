@@ -13,13 +13,10 @@ The box for an array comprises multiple parts, each representing the correspondi
 We followed certain heuristics when creating the diagram:
 - Frames assigned an (x, y)-coordinate with the y-coordinate being its depth from the global frame, and the x-coordinate representing the order of creation of each frame, where `x-coordinate of newer frames` ≥ `x-coordinate of older frames`.
 - Function objects and arrays are placed to the right of its enclosing environment frame.
-  - Function objects and arrays should always be drawn next to the environment they are created in
+  - Function objects and arrays are drawn next to the environment they are created in.
   - Function objects can be hovered over to view the tooltips containing its parameters and function body.
   - Arrays can be hovered over to view the indexes of each array unit.
-  - In print mode, all function tooltips and array indexes are shown, with function tooltips being shortened.
-- In general, arrows point to arrays from its left/right, and exit from array units from its top/bottom, travelling horizontally/vertically to the target objects.
-  - For arrays within the same `ArrayLevel` but at different array sublevels, arrows take shortest path from the array unit to the target array
-  - For arrows from an array to itself, the arrow exits array unit from top and points back down.
+  - In print mode, all function tooltips and array indexes are shown, with function tooltips being shortened to fit inside the reduced vertical space.
 
 ## Technical Details
 
@@ -43,7 +40,7 @@ Exporting: The last JS Slang Context is stored, and toggling printable mode will
 
 ## Testing
 
-Snapshot testing is implemented [here](https://github.com/source-academy/frontend/blob/master/src/features/envVisualizer/__tests__/EnvVisualizer.tsx). It executes some previously problematic or tricky code samples and calculates the layout. It then checks that the general structure of the layout and data in the frames is correct. However, it may be worth noting that this may not be a fully comprehensive test. It aims to prevent glaring errors but subtly wrong visualizations may still pass.
+Snapshot testing is implemented [here](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/__tests__/CseMachine.tsx). It executes some previously problematic or tricky code samples and calculates the layout. It then checks that the general structure of the layout and data in the frames is correct. However, it may be worth noting that this may not be a fully comprehensive test. It aims to prevent glaring errors but subtly wrong visualizations may still pass.
 Some automated tests conducted for each sample program includes: checking function object is next to enclosing frame, ensuring svg path of arrows from function object to enclosing frame, and from array unit to array within the same level behaves correctly. More tests can be added to reduce the amount of manual testing needed.
 
 For a more comprehensive test, a manual visual inspection may still be required. We have amassed a collection of code samples to test against.
@@ -78,7 +75,7 @@ We initialise the animations in `CseMachineAnimation` after processing the runti
 
 - **UI Testing**: While there is snapshot testing implemented currently, it may not be very comprehensive and complete. It may be possible for wrong/broken layouts to pass the tests. By nature, testing of this tool may ultimately require visual inspection. It is not clear how to programmatically verify the visual 'correctness'.
 - **Animation Testing**: There is no clear way to test that animations are running correctly, as it requires tests to peek into the props of the animation component at a precise timing and use correct interpolation functions to verify that the props match. By nature, testing of animations also require visual inspection.
-- **Arrows**: Arrows moving horizontally within an ArrayLevel between array sublevels currently overlap.
+- **Arrows**: Most arrows are drawn as just a straight line from source to target, which causes many overlaps in the CSE machine. A past implementation of an environment visualiser had `ArrowLane`s, so one could look into that to create less messy arrows.
 - **Garbage Collected Frames**: Objects that are garbage collected can already be represented in the CSE machine. However, environment frames that are no longer referenced are not represented by the CSE machine yet. 
 - **Large Canvas Scrolling**: Our current implementation is slow at handling large canvas such as the environment model of a metacircular evaluator. A possible way to optimise this is to emulate the scrollbars using canvas, to render only the visible portion of the environment model at a time. To get started, you may want to refer to [Large Canvas Scrolling Demo using Konva](https://konvajs.org/docs/sandbox/Canvas_Scrolling.html).
 
@@ -89,11 +86,12 @@ We initialise the animations in `CseMachineAnimation` after processing the runti
 * ~Representation of functions belonging to the global frame (e.g. const x = pair) should be implemented~ _done by SA2122_
 * ~Improve text formatting in data structures (eliminate the problem of long text being cut off)~ _done by SA2122_
 * ~Allow arrows to be hovered over individually instead of all at once (this involves coding each arrow as its own object with its own properties)~ _done by SA2122_
-* Downloading visualizations
-* Large Canvas Scrolling (see above)
-* Toggle between 'show all frames created' and 'show current frames only'
+* ~Downloading visualizations~
 * ~Show array indexes~ _done by SA2324_
-* Animations (see above, work in progress)
+* ~Garbage collected functions and arrays~ _done by SA2324_
+* ~Animations~ _done by SA2324_
+* Toggle between 'show all frames created' and 'show current frames only'
+* More animations
+* Large Canvas Scrolling (see above)
 * Arrows (see above)
 * Testing (see above)
-* ~Garbage collected functions and arrays~ _done by SA2324_
