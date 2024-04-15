@@ -72,17 +72,17 @@ The CSE Machine currently supports animations for the following expressions/inst
 
 #### Foundation
 
-Animation components are all subtypes of `Visible`, meaning that they all have a `draw` method just like all other CSE machine components, and are initialised and drawn in a similar way. However, note that animation components are drawn on a separate canvas layer on top of the CSE machine layout.
+Animation components are subtypes of `Visible`, meaning that they have an abstract `draw` method just like all other CSE machine components, and are initialised and drawn in a similar way. However, note that animation components are drawn on a separate canvas layer on top of the CSE machine layout.
 
 Animation components are divided into two types, `Animatable` and `AnimatableTo` (both inside [Animatable.ts](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/animationComponents/base/Animatable.tsx)), which extends from the standard `Visible` component.
 
-`Animatable` are for more complex animations, having an `animate()` method where one can describe more advanced animation choreography. The `animate()` method also takes in an optional config argument which is only supported in some animations, such as frame creation.
+`Animatable` are for more complex animations, having an `animate()` method where one can describe more advanced animation choreography. The `animate` method also takes in an optional config argument which is only supported in some animations, such as frame creation, where a delay is needed.
 
-`AnimatableTo` are for simpler animations, having an `animateTo(props, config)` method instead. They are for components that wrap one or two Konva nodes in their `draw` method, and calling `animateTo` will animate the drawn node to the target props. `AnimatableTo` also have `addListener` and `removeListener` methods, which can attach listeners that run every frame whenever an animation is running.
+`AnimatableTo` are for simpler animations, having an `animateTo(props, config)` method instead. They are for components that wrap one or two Konva nodes in their `draw` method, and calling `animateTo` will animate the drawn node to the target props. `AnimatableTo` also have `addListener` and `removeListener` methods, which can attach listener functions that run on every frame that the animation is running.
 
-Both `Animatable` and `AnimatableTo` have an abstract `destroy()` method. When creating a new animation component, you **must** ensure that any nested animations or listeners are removed when `destroy()` is called, to properly clean up the animation and prevent errors.
+Both `Animatable` and `AnimatableTo` have an abstract `destroy()` method. When creating a new animation component, you **must** ensure that any nested animations or listeners are destroyed/removed when `destroy()` is called, to ensure proper clean up and prevent errors.
 
-#### Use of JS Promises
+##### Use of JS Promises
 
 Both `animate` and `animateTo` methods are promises that do not return any value. These promises are resolved when the animation is complete.
 Using promises allow us to write code for animation steps in a flat, linear manner, without nested callbacks.
@@ -92,7 +92,7 @@ However, note that the timings are not very precise due to overhead from promise
 
 The abstract class `BaseAnimationComponent` is where all the animation logic lie. It extends `AnimatableTo` and contains an animation function that runs on every frame of the animation, driven by a `Konva.Animation` object.
 
-A custom interpolation function (`lerp`)[https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/animationComponents/base/AnimationUtils.ts#L98] is used to interpolate between starting and ending values based on the current delta of the animation (a value from 0 to 1), and the easing function. The delta is obtained by looking at frame timings, and the value obtained from `lerp` is then set to the Konva node inside the animation function.
+A custom interpolation function [`lerp`](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/animationComponents/base/AnimationUtils.ts#L98) is used to interpolate between starting and ending values based on the current delta of the animation (a value from 0 to 1), and the easing function. The delta is calculated from the frame's current time alongside starting and ending times, and the value obtained from `lerp` is then set to the Konva node inside the animation function.
 
 The concrete class `AnimationComponent` is a wrapper for a single Konva node and implements the `draw` method. We can create an animation component like this:
 ```js
@@ -102,7 +102,7 @@ const animationComponent = new AnimationComponent(
 );
 ```
 This creates a red rectangle when drawn, with x and y coordinates set to 0 and height and width set to 100.
-If we then call `animationComponent.animateTo({ x: 100, fill: '#0000ff' })`, we would observe the rectangle turning blue while also moving right in 300ms, the default duration specified in (`CseAnimation`)(https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/CseMachineAnimation.tsx).
+If we then call `animationComponent.animateTo({ x: 100, fill: '#0000ff' })`, we would observe the rectangle turning blue while also moving right in 300ms, the default duration specified in [`CseAnimation`](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/CseMachineAnimation.tsx).
 
 There are four animation components defined that are wrapper for Konva's `Text`, `Rect`, `Path` and `Arrow` nodes: `AnimatedTextComponent`, `AnimatedRectComponent`, `AnimatedPathComponent`, and `AnimatedArrowComponent`. They contain default props that set the colors and size of each node, so it is preferable to use these components in most cases instead of creating an animation component with no default props.
 
