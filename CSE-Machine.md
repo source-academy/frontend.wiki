@@ -76,9 +76,10 @@ We initialise the animations in `CseMachineAnimation` after processing the runti
 
 ## Limitations
 
-- **Testing**: While there is snapshot testing implemented currently, it may not be very comprehensive and complete. It may be possible for wrong/broken layouts to pass the tests. By nature, testing of this tool may ultimately require visual inspection. It is not clear how to programmatically verify the visual 'correctness'.
+- **UI Testing**: While there is snapshot testing implemented currently, it may not be very comprehensive and complete. It may be possible for wrong/broken layouts to pass the tests. By nature, testing of this tool may ultimately require visual inspection. It is not clear how to programmatically verify the visual 'correctness'.
+- **Animation Testing**: There is no clear way to test that animations are running correctly, as it requires tests to peek into the props of the animation component at a precise timing and use correct interpolation functions to verify that the props match. By nature, testing of animations also require visual inspection.
 - **Arrows**: Arrows moving horizontally within an ArrayLevel between array sublevels currently overlap.
-- **Garbage Collected Functions**: Over the course of the program's execution, many functions may be created. However, it may so happen that they are no longer referenced in later parts of the program, following which they will be garbage collected. Our tool will hence be unable to visualize such functions.
+- **Garbage Collected Frames**: Objects that are garbage collected can already be represented in the CSE machine. However, environment frames that are no longer referenced are not represented by the CSE machine yet. 
 - **Large Canvas Scrolling**: Our current implementation is slow at handling large canvas such as the environment model of a metacircular evaluator. A possible way to optimise this is to emulate the scrollbars using canvas, to render only the visible portion of the environment model at a time. To get started, you may want to refer to [Large Canvas Scrolling Demo using Konva](https://konvajs.org/docs/sandbox/Canvas_Scrolling.html).
 
 ## Future Improvements
@@ -95,4 +96,4 @@ We initialise the animations in `CseMachineAnimation` after processing the runti
 * Animations (see above, work in progress)
 * Arrows (see above)
 * Testing (see above)
-* Garbage Collected Functions (see above) - this should be toggle-able, as no GC may mean performance issues for programs that heavily use TCO for example (fixed in https://github.com/source-academy/frontend/issues/1973, can't reproduce performance issues)
+* ~Garbage collected functions and arrays~ _done by SA2324_
