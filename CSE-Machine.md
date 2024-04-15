@@ -1,5 +1,7 @@
 ## Overview
 
+TODO: Add control and stash information.
+
 This tool generates drawings of the control, stash and environment models of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://source-academy.github.io/sicp/chapters/3.2.html).
 
 <img width="512" src="https://github.com/source-academy/frontend/assets/13569982/5852bfb0-8097-4d3a-a703-c326ed5e4245">
@@ -40,16 +42,17 @@ Exporting: The last JS Slang Context is stored, and toggling printable mode will
 
 ## Testing
 
-Snapshot testing is implemented [here](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/__tests__/CseMachine.tsx). It executes some previously problematic or tricky code samples and calculates the layout. It then checks that the general structure of the layout and data in the frames is correct. However, it may be worth noting that this may not be a fully comprehensive test. It aims to prevent glaring errors but subtly wrong visualizations may still pass.
+Snapshot testing is implemented [here](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/__tests__/CseMachine.tsx). It executes some previously problematic or tricky code samples and calculates the layout.
+It then checks that the general structure of the layout and data in the frames is correct. However, it may be worth noting that this may not be a fully comprehensive test. It aims to prevent glaring errors but subtly wrong visualizations may still pass.
 Some automated tests conducted for each sample program includes: checking function object is next to enclosing frame, ensuring svg path of arrows from function object to enclosing frame, and from array unit to array within the same level behaves correctly. More tests can be added to reduce the amount of manual testing needed.
 
 For a more comprehensive test, a manual visual inspection may still be required. We have amassed a collection of code samples to test against.
 
 ## Animations
 
-The CSE Machine additionally supports animations whenever the control and stash are enabled. The animations aim to help users observe dynamic data flow by offering a visual representation of how data is processed and transferred, resulting in a better comprehension of complex code execution. Currently, animations are played upon pressing the next button (moving forward by 1 step).
+The CSE Machine additionally supports animations when the control and stash are enabled. The animations aim to help users observe dynamic data flow by offering a visual representation of how data is processed and transferred, resulting in a better comprehension of complex code execution. Currently, animations are played only upon pressing the next button (moving forward by 1 step).
 
-The CSE Machine currently supports animations for the following instructions:
+The CSE Machine currently supports animations for the following expressions/instructions:
 * Array access
 * Array assignment
 * Array creation
@@ -69,6 +72,8 @@ The CSE Machine currently supports animations for the following instructions:
 
 #### Foundation
 
+Animation components are all subtypes of `Visible`, meaning that they all have a `draw` method just like all other CSE machine components, and are initialised and drawn in a similar way. However, note that animation components are drawn on a separate canvas layer on top of the CSE machine layout.
+
 Animation components are divided into two types, `Animatable` and `AnimatableTo` (both inside [Animatable.ts](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/animationComponents/base/Animatable.tsx)), which extends from the standard `Visible` component.
 
 `Animatable` are for more complex animations, having an `animate()` method where one can describe more advanced animation choreography. The `animate()` method also takes in an optional config argument which is only supported in some animations, such as frame creation.
@@ -77,14 +82,52 @@ Animation components are divided into two types, `Animatable` and `AnimatableTo`
 
 Both `Animatable` and `AnimatableTo` have an abstract `destroy()` method. When creating a new animation component, you **must** ensure that any nested animations or listeners are removed when `destroy()` is called, to properly clean up the animation and prevent errors.
 
-##### Use of JS Promises
+#### Use of JS Promises
 
-Both `animate` and `animateTo` methods are promises that do not return any value. These promises resolved when the animation is complete. Using promises allow us to write code for animation steps in a nice, flat manner, without nested callbacks.
+Both `animate` and `animateTo` methods are promises that do not return any value. These promises are resolved when the animation is complete.
+Using promises allow us to write code for animation steps in a flat, linear manner, without nested callbacks.
 However, note that the timings are not very precise due to overhead from promises and Konva itself, and the promises don't resolve instantly after the animation ends. If you need exact timing, use the `delay` property inside the animation config instead.
 
-#### `BaseAnimationComponent` and `AnimationComponent`
+#### Animation Components
 
-TODO: update this
+The abstract class `BaseAnimationComponent` is where all the animation logic lie. It extends `AnimatableTo` and contains an animation function that runs on every frame of the animation, driven by a `Konva.Animation` object.
+
+A custom interpolation function (`lerp`)[https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/animationComponents/base/AnimationUtils.ts#L98] is used to interpolate between starting and ending values based on the current delta of the animation (a value from 0 to 1), and the easing function. The delta is obtained by looking at frame timings, and the value obtained from `lerp` is then set to the Konva node inside the animation function.
+
+The concrete class `AnimationComponent` is a wrapper for a single Konva node and implements the `draw` method. We can create an animation component like this:
+```js
+const animationComponent = new AnimationComponent(
+  Rect,
+  { x: 0, y: 0, width: 100, height: 100, fill: '#ff0000' }
+);
+```
+This creates a red rectangle when drawn, with x and y coordinates set to 0 and height and width set to 100.
+If we then call `animationComponent.animateTo({ x: 100, fill: '#0000ff' })`, we would observe the rectangle turning blue while also moving right in 300ms, the default duration specified in (`CseAnimation`)(https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/CseMachineAnimation.tsx).
+
+There are four animation components defined that are wrapper for Konva's `Text`, `Rect`, `Path` and `Arrow` nodes: `AnimatedTextComponent`, `AnimatedRectComponent`, `AnimatedPathComponent`, and `AnimatedArrowComponent`. They contain default props that set the colors and size of each node, so it is preferable to use these components in most cases instead of creating an animation component with no default props.
+
+##### Why `Konva.Animation`?
+
+The use of a `Konva.Animation` instead of a `Konva.Tween` allows for high flexibility for animations of different properties. Consider the following code inside the `animate` method of another animation:
+```js
+// inside constructor
+this.animationComponent = new AnimationComponent(
+  Rect,
+  { x: 0, y: 0, width: 100, height: 100, fill: '#ff0000' }
+);
+// inside animate()
+await Promise.all([
+  this.animationComponent.animateTo({ x: 100 }),
+  this.animationComponent.animateTo({ y: 200 }, { duration: 2 })
+]);
+this.animationComponent.animateTo({ x: 0 });
+```
+Assuming that `this.animationComponent` is drawn in the `draw` method and that `animate` is called, we obtain the following result:
+
+// TODO: add result video/gif
+
+Observe how multiple `animateTo` calls can happen concurrently with different animation config properties, i.e. duration, delay, easing. This is present in multiple different top-level animations where cross-fade effects are common and require opacity to be animated on a different duration or delay than other properties.
+
 The CSE Machine uses the `konva` and `react-konva` libraries for its animations. It makes use of `KonvaNodeComponent`s from the `react-konva` library, most commonly `Rect` and `Text`. We represent general animatable components under the classes `Animatable` and `AnimatableTo`, with the main difference being that `AnimatableTo` supports simultaneous animations on the same component. We mostly encapsulate the unique animation of each instruction into its own file as an `Animatable`, which makes use of more basic animation components such as `AnimatedTextbox` (which is an `AnimatableTo`). The precise logic for each animation is defined in the `animate()` function within each `Animatable`.
 
 For a rough outline, we store information from the previous step `i` in `previousControlComponent` and `previousStashComponent`. Note that this is necessary as the animation for step `i` is played when the 'next' button to step `i+1` is pressed, which means that we need to read information from step `i` after processing the runtime context of step `i+1` to determine what animation to play. 
