@@ -66,6 +66,25 @@ The CSE Machine currently supports animations for the following instructions:
 * Unary operation
 
 ### Technical Details
+
+#### Foundation
+
+Animation components are divided into two types, `Animatable` and `AnimatableTo` (both inside [Animatable.ts](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/animationComponents/base/Animatable.tsx)), which extends from the standard `Visible` component.
+
+`Animatable` are for more complex animations, having an `animate()` method where one can describe more advanced animation choreography. The `animate()` method also takes in an optional config argument which is only supported in some animations.
+
+`AnimatableTo` are for simpler animations, having an `animateTo(props, config)` method instead. They are for simpler components that wrap one or two Konva nodes in their `draw` method, and calling `animateTo` will animate the drawn node to the target props. `AnimatableTo` also have `addListener` and `removeListener` methods, which can attach listeners that run every frame whenever an animation is running.
+
+Both `Animatable` and `AnimatableTo` have an abstract `destroy()` method. When creating a new animation component, you **must** ensure that any nested animations or listeners are removed when `destroy()` is called, to properly clean up the animation and prevent errors.
+
+##### Use of JS Promises
+
+Both `animate` and `animateTo` methods are promises that do not return any value. These promises resolved when the animation is complete. Using promises allow us to write code for animation steps in a nice, flat manner, without nested callbacks.
+However, note that the timings are not very precise due to overhead from promises and Konva itself, and the promises don't resolve instantly after the animation ends. If you need exact timing, use the `delay` property inside the animation config instead.
+
+#### `BaseAnimationComponent` and `AnimationComponent`
+
+TODO: update this
 The CSE Machine uses the `konva` and `react-konva` libraries for its animations. It makes use of `KonvaNodeComponent`s from the `react-konva` library, most commonly `Rect` and `Text`. We represent general animatable components under the classes `Animatable` and `AnimatableTo`, with the main difference being that `AnimatableTo` supports simultaneous animations on the same component. We mostly encapsulate the unique animation of each instruction into its own file as an `Animatable`, which makes use of more basic animation components such as `AnimatedTextbox` (which is an `AnimatableTo`). The precise logic for each animation is defined in the `animate()` function within each `Animatable`.
 
 For a rough outline, we store information from the previous step `i` in `previousControlComponent` and `previousStashComponent`. Note that this is necessary as the animation for step `i` is played when the 'next' button to step `i+1` is pressed, which means that we need to read information from step `i` after processing the runtime context of step `i+1` to determine what animation to play. 
