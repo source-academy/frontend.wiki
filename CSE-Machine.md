@@ -11,7 +11,7 @@ The box for a pair has two parts, the left containing the head and the right con
 The box for an array comprises multiple parts, each representing the corresponding index in the array.
 
 We followed certain heuristics when creating the diagram:
-- Frames assigned an (x, y)-coordinate with the y-coordinate being its depth from the global frame, and the x-coordinate representing the order of creation of each frame, where `x-coordinate of newer frames` ≥ `x-coordinate of older frames`.
+- Frames assigned an (x, y)-coordinate with the y-coordinate being its depth from the global frame, and the x-coordinate representing the order of creation of each frame, where x-coordinate of newer frames ≥ x-coordinate of older frames.
 - Function objects and arrays are placed to the right of its enclosing environment frame.
   - Function objects and arrays are drawn next to the environment they are created in.
   - Function objects can be hovered over to view the tooltips containing its parameters and function body.
@@ -71,9 +71,9 @@ The CSE Machine currently supports animations for the following instructions:
 
 Animation components are divided into two types, `Animatable` and `AnimatableTo` (both inside [Animatable.ts](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/animationComponents/base/Animatable.tsx)), which extends from the standard `Visible` component.
 
-`Animatable` are for more complex animations, having an `animate()` method where one can describe more advanced animation choreography. The `animate()` method also takes in an optional config argument which is only supported in some animations.
+`Animatable` are for more complex animations, having an `animate()` method where one can describe more advanced animation choreography. The `animate()` method also takes in an optional config argument which is only supported in some animations, such as frame creation.
 
-`AnimatableTo` are for simpler animations, having an `animateTo(props, config)` method instead. They are for simpler components that wrap one or two Konva nodes in their `draw` method, and calling `animateTo` will animate the drawn node to the target props. `AnimatableTo` also have `addListener` and `removeListener` methods, which can attach listeners that run every frame whenever an animation is running.
+`AnimatableTo` are for simpler animations, having an `animateTo(props, config)` method instead. They are for components that wrap one or two Konva nodes in their `draw` method, and calling `animateTo` will animate the drawn node to the target props. `AnimatableTo` also have `addListener` and `removeListener` methods, which can attach listeners that run every frame whenever an animation is running.
 
 Both `Animatable` and `AnimatableTo` have an abstract `destroy()` method. When creating a new animation component, you **must** ensure that any nested animations or listeners are removed when `destroy()` is called, to properly clean up the animation and prevent errors.
 
