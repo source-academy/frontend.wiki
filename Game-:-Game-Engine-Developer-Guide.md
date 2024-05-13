@@ -355,7 +355,11 @@ A pop up that display an image for a duration to the user. Pop ups are able to b
 
 Prompt is another type of pop up that appear on the side of the screen. The main difference between prompt and Pop Up is that, prompt offer **choices** to the user. When the user clicks on one of the options, the Prompt will return the index of the selected option.
 
-In game, prompt is used to asks whether user wants to navigate to the assessment page or not. If 'Yes', then a new window tab with the assessment URL will be opened. If 'No', then nothing will happen. 
+In game, prompt is used to asks whether user wants to navigate to the assessment page or not. If 'Yes', then a new window tab with the assessment URL will be opened. If 'No', then nothing will happen.  
+
+### Quiz  
+
+The quiz question is embedded into the dialogue. A prompt is poped up for users can decide to start attempting the quiz. The user can read the question displayed in the dialogue box and select the correct option. Different responses from users may result in different reactions of the avartar. The results of the quiz (the number of questions answered correctly) is saved. 
 
 ### Start Actions
 
@@ -966,6 +970,29 @@ Renders popups for a specified amount of time.
 |                    |                                                                                       |
 | **Helper Methods** |                                                                                       |                                                                                      |
 | `destroyPopUp`     | Destroys the current popup                                                            | Called by `renderBackgroundLayerContainer` to render GameLocation's background image |
+
+### Quiz Manager  
+
+#### Manager Type: Layer Renderer, IGameUI  
+
+#### Description  
+Renders quizzes as specified by the Quiz object retrived from the State Manager's game map  
+
+#### Properties
+| Property Name          | Description                                                  | Usage                    |
+| ---------------------- | ------------------------------------------------------------ | ------------------------ |
+| `quizReactionManager`  | Class in charge of displaying reaction after users' response | called by `quiz manager` |
+| `quizSpeakerRenderer`  | Class in charge of rendering avartar of speakers             | called by `quiz manager` |
+
+#### Methods  
+| Game loop methods     | Description                                                      | Usage                                                                                |
+| --------------------- | ---------------------------------------------------------------  | ------------------------------------------------------------------------------------ |
+| `showQuiz`            | Taking in the Id of the quiz and rebder the quiz section         | Called by `GameActionExecuter` when the action type is ShowQuiz                      |
+|  **Helper Methods**   |                                                                  |                                                                                      |                
+| `showStartPrompt`     | Display a prompt before quiz to start the quiz                   | Called by `GameQuizManager` when showing the quiz in the method of `showQuiz`        | 
+| `showQuizQuestion`    | Display quiz question in the dialogue box and options in prompts | Called by `GameQuizManager` when showing the quiz in the method of `ShowQuiz`        |
+| `showReaction`        | Display reactions after users make the selection                 | Called by `GameQuizManager` when showing the quiz in the method of `showQuizQuestion`|
+| `getNumOfQns`         | Count the number of questions of the quiz                        |                                                                                      |   
 
 ### Save Manager
 
