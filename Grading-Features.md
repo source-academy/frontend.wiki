@@ -118,22 +118,22 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 ## Implemented features
 
 ### Include assessment with answers in submission:
-- [Backend PR 1059](https://github.com/source-academy/backend/pull/1059)
-- This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under [Frontend PR 2783](https://github.com/source-academy/frontend/pull/2783)
+- [Backend PR 1059: Include assessment with answers in submission](https://github.com/source-academy/backend/pull/1059)
+- This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under [Frontend PR 2783: Grading: Viewable Assessment Briefings](https://github.com/source-academy/frontend/pull/2783)
 
 ### Pagination from frontend to backend:
-- https://github.com/source-academy/frontend/pull/2787
-- https://github.com/source-academy/backend/pull/1065
+- [Frontend PR 2787: Transfer pagination work from frontend to backend](https://github.com/source-academy/frontend/pull/2787)
+- [Backend PR 1065: Migrate filtering to the Backend](https://github.com/source-academy/backend/pull/1065)
 
 
 ### Auto-seeding feature:
-- https://github.com/source-academy/backend/pull/1067
+- [Backend PR 1067: Improve seeding feature for grading related tables](https://github.com/source-academy/backend/pull/1067)
 
 
 ### Publishing of grading feature, streamlining of grading workflows, auto-publishing:
-- https://github.com/source-academy/frontend/pull/2856
-- https://github.com/source-academy/backend/pull/965
-- Features were made in older libraries (tanstack + tremor), but were migrated to aggrid + blueprint by the Grading UI/UX team under https://github.com/source-academy/frontend/pull/2893
+- [Frontend PR 2856: Implement isGradingPublished (plus related features)](https://github.com/source-academy/frontend/pull/2856)
+- [Backend PR 965: Add Publish Grading Feature](https://github.com/source-academy/backend/pull/965)
+- Features were made in older libraries (tanstack + tremor), but were migrated to aggrid + blueprint by the Grading UI/UX team under [Frontend PR 2893: Grading Overview: TS/Tremor -> AG/Blueprint Migration](https://github.com/source-academy/frontend/pull/2893)
 
 ### Miscellaneous (code quality improvements, bugfixes):
 - https://github.com/source-academy/backend/pull/1088
