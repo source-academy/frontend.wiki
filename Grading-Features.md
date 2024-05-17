@@ -151,11 +151,18 @@ With locally-tested benchmarking, this change managed to cut loading times by ab
 
 ### Implementation features and reasoning:
 
-## 4: Publishing of grading feature, streamlining of grading workflows, auto-publishing
+## 4: Publishing of grading feature, streamlining of grading workflows, auto-publishing, admin bulk publishing
 - [Frontend PR 2856: Implement isGradingPublished (plus related features)](https://github.com/source-academy/frontend/pull/2856)
 - [Backend PR 965: Add Publish Grading Feature](https://github.com/source-academy/backend/pull/965)
 - Features were made in older libraries (tanstack + tremor), but were migrated to aggrid + blueprint by the Grading UI/UX team under [Frontend PR 2893: Grading Overview: TS/Tremor -> AG/Blueprint Migration](https://github.com/source-academy/frontend/pull/2893)
 
+Previously, graded submissions were immediately shown to students, even if the avenger was in the middle of grading it. Additionally, this also caused an issue for avengers as it was harder to find re-submitted work: [Issue 2522](https://github.com/source-academy/frontend/issues/2522).
+
+This major feature change thus implements a 'publish' button for both autograded and manually graded work. Other related features are borne out of the consequences of having the publishing feature.
+- Introduces bulk publishAll and unpublishAll controls within GroundControl (admins only), allowing for batch publishing.
+- Introduces isAutoPublished that permits autograded submissions to be automatically published by the autograder, preventing trivial assessments like Paths from wasting avengers' time
+- Revamps columns in grading submissions table + publishing status into a single column for simplified tracking
+- Tweak notifications to reflect published and unpublished actions instead of graded / ungraded actions
 
 ### Implementation details and reasoning:
 
@@ -217,7 +224,7 @@ Multiple backend parameters are considered and combined into a single field, all
 
 ^old appearance of grading table - notice that 2 columns are used to track each assessment.
 
-### Remove avenger need to track autograded work
+<ins>Remove avenger need to track autograded work</ins>
 
 
 ![newAvengerWorkflow](https://github.com/source-academy/frontend/assets/110712708/a45b8541-7cc7-4a06-8b73-3a1105eb2c19)
