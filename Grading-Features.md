@@ -126,17 +126,20 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 - [Frontend PR 2787: Transfer pagination work from frontend to backend](https://github.com/source-academy/frontend/pull/2787)
 - [Backend PR 1065: Migrate filtering to the Backend](https://github.com/source-academy/backend/pull/1065)
 
-Previously, due to changes under ..., pagination was done by the client. All submissions had to be loaded first before the frontend table shows 10 entries at a time - a waste of time later into the course as the submissions table increased to several hundred thousand entries.
+Previously, due to changes under [Frontend PR 2437](https://github.com/source-academy/frontend/pull/2437), pagination was done by the client. All submissions had to be loaded first before the frontend table shows 10 entries at a time - a waste of time later into the course as the submissions table increased to several hundred thousand entries. This change also introduced major dependencies as they used the tanstack and tremor libraries that were not used elsewhere in the frontend.
 
-This feature thus shifts work of filtering from the frontend to the backend.
+This feature thus shifts work of filtering from the frontend back to the backend.
+
+With locally-tested benchmarking, this change managed to cut loading times by about 13x (from ~30s to ~2s), and load sizes by 4100x (from 4MB to 4kB) for loading the first page.
 
 ### Implementation features and decisions:
 - Limit number of entries requested by the backend by using OFFSET and LIMIT, which is calculated by the table state within the frontend (page number, number of entries per page)
-- 
-- SQL queries in the backend for grading now use Ecto, a query builder library, instead of raw SQL because (...)
+- The previous frontend feature, which showed the grading summaries for each avenger, was removed. This is because the pagination change from the frontend to the backend broke this feature as it did not retrieve all submissions. However, we discussed that this feature was unlikely to be useful to avengers as the main use case would be to ensure that all submissions were graded - something that could have been done using the "ungraded" filter.
+<img width="1486" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/02646e03-09f8-473b-81aa-b03e6d1ed149">
+- SQL queries in the backend for grading now use Ecto, a query builder library, instead of raw SQL because ...
 
 ### Issues:
-- It breaks the export grading CSV function, which can only export off the limited backend queries it gets. However, we deemed that this was a minor regression as the previous export CSV function did not fit a useable standardized format.
+- It breaks the export grading CSV function, which can only export off the limited backend queries it gets. However, we deemed that this was a minor regression as the previous export CSV function did not fit a useable standardized format. If interested, this issue is described under https://github.com/source-academy/frontend/issues/2814
 
 ### Auto-seeding feature:
 - [Backend PR 1067: Improve seeding feature for grading related tables](https://github.com/source-academy/backend/pull/1067)
