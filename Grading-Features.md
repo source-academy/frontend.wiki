@@ -112,6 +112,9 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 - Fix UI issue with `outline` CSS with `:focus` pseudo-selector of the page size dropdown
 - Update mocks and add tests for `POST` request
 
+## 2024 CP3108: Grading Features (Frontend + Backend features)
+
+
 ---
 
 [//]: # (These are reference links used in the body of this note and get stripped out when the markdown processor does its job. There is no need to format nicely because it shouldn't be seen.)
