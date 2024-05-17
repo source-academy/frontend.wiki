@@ -146,11 +146,12 @@ With locally-tested benchmarking, this change managed to cut loading times by ab
 ### Issues:
 - It breaks the export grading CSV function, which can only export off the limited backend queries it gets. However, we deemed that this was a minor regression as the previous export CSV function did not fit a useable standardized format. If interested, this issue is described under https://github.com/source-academy/frontend/issues/2814
 
-### Auto-seeding feature:
+## 3: Auto-seeding feature
 - [Backend PR 1067: Improve seeding feature for grading related tables](https://github.com/source-academy/backend/pull/1067)
 
+### Implementation features and decisions:
 
-### Publishing of grading feature, streamlining of grading workflows, auto-publishing:
+## 4: Publishing of grading feature, streamlining of grading workflows, auto-publishing
 - [Frontend PR 2856: Implement isGradingPublished (plus related features)](https://github.com/source-academy/frontend/pull/2856)
 - [Backend PR 965: Add Publish Grading Feature](https://github.com/source-academy/backend/pull/965)
 - Features were made in older libraries (tanstack + tremor), but were migrated to aggrid + blueprint by the Grading UI/UX team under [Frontend PR 2893: Grading Overview: TS/Tremor -> AG/Blueprint Migration](https://github.com/source-academy/frontend/pull/2893)
