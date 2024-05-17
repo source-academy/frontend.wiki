@@ -1,6 +1,6 @@
 # Table of Contents
 - [Jan-Apr 2019 Grading Features Improvements](#2019-cp3108a-team-grading-cadet-frontend)
-- [Jan-Apr 2024 Grading Features Improvements](#2024-cp3108-grading-features-frontend--backend-features)
+- [Jan-Apr 2024 Grading Features Improvements](#2024-cp3108-grading-features-team)
 
 # 2019 CP3108A: Team GRADING (cadet-frontend)
 
@@ -113,32 +113,36 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 - Fix UI issue with `outline` CSS with `:focus` pseudo-selector of the page size dropdown
 - Update mocks and add tests for `POST` request
 
-# 2024 CP3108: Grading Features (Frontend + Backend features)
+# 2024 CP3108: Grading Features team
 
-## List of Pull Requests
+## Implemented features
 
-Include assessment with answers in submission:
+### Include assessment with answers in submission:
 - https://github.com/source-academy/backend/pull/1059
 - This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under https://github.com/source-academy/frontend/pull/2783
 
-Pagination from frontend to backend:
+### Pagination from frontend to backend:
 - https://github.com/source-academy/frontend/pull/2787
 - https://github.com/source-academy/backend/pull/1065
 
 
-Auto-seeding feature:
+### Auto-seeding feature:
 - https://github.com/source-academy/backend/pull/1067
 
 
-Publishing of grading feature, streamlining of grading workflows, auto-publishing:
+### Publishing of grading feature, streamlining of grading workflows, auto-publishing:
 - https://github.com/source-academy/frontend/pull/2856
 - https://github.com/source-academy/backend/pull/965
+- Features were made in older libraries (tanstack + tremor), but were migrated to aggrid + blueprint by the Grading UI/UX team under
 
-Miscellaneous (code quality improvements, bugfixes):
+### Miscellaneous (code quality improvements, bugfixes):
 - https://github.com/source-academy/backend/pull/1088
 - https://github.com/source-academy/backend/pull/1072
 - https://github.com/source-academy/backend/pull/1070 (blocked)
 - https://github.com/source-academy/frontend/pull/2825
+
+## Issues 
+
 ---
 
 [//]: # (These are reference links used in the body of this note and get stripped out when the markdown processor does its job. There is no need to format nicely because it shouldn't be seen.)
