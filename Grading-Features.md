@@ -1,5 +1,5 @@
 # Table of Contents
-- [link text](#2019-CP3108A:-Team-GRADING-(cadet-frontend))
+- [link text](#2019-cp3108a:-team-grading-(cadet-frontend))
 
 ## 2019 CP3108A: Team GRADING (cadet-frontend)
 
