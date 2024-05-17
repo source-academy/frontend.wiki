@@ -118,17 +118,25 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 ## List of Pull Requests
 
 Include assessment with answers in submission:
+
 https://github.com/source-academy/backend/pull/1059
+
 This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under https://github.com/source-academy/frontend/pull/2783
 
 Pagination from frontend to backend:
+
 https://github.com/source-academy/frontend/pull/2787
+
 https://github.com/source-academy/backend/pull/1065
 
+
 Auto-seeding feature:
+
 https://github.com/source-academy/backend/pull/1067
 
+
 Publishing of grading feature, streamlining of grading workflows, auto-publishing:
+
 https://github.com/source-academy/frontend/pull/2856
 
 ---
