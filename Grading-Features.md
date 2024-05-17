@@ -2,7 +2,7 @@
 - [Jan-Apr 2019 Grading Features Improvements](#2019-cp3108a-team-grading-cadet-frontend)
 - [Jan-Apr 2024 Grading Features Improvements](#2024-cp3108-grading-features-frontend--backend-features)
 
-## 2019 CP3108A: Team GRADING (cadet-frontend)
+# 2019 CP3108A: Team GRADING (cadet-frontend)
 
 The project is a combination of multiple features, distributed across the client (**cadet-frontend**), server (**cadet**) and autograder (**grader**) repositories.
 
@@ -113,8 +113,15 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 - Fix UI issue with `outline` CSS with `:focus` pseudo-selector of the page size dropdown
 - Update mocks and add tests for `POST` request
 
-## 2024 CP3108: Grading Features (Frontend + Backend features)
+# 2024 CP3108: Grading Features (Frontend + Backend features)
 
+## List of Pull Requests
+
+Features (...):
+
+Features (...):
+
+Features (...):
 
 ---
 
