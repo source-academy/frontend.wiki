@@ -120,7 +120,7 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 - [Backend PR 1059: Include assessment with answers in submission](https://github.com/source-academy/backend/pull/1059)
 - This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under [Frontend PR 2783: Grading: Viewable Assessment Briefings](https://github.com/source-academy/frontend/pull/2783)
 
-### Implementation features and decisions:
+### Implementation features and reasoning:
 
 ## 2: Pagination from frontend to backend
 - [Frontend PR 2787: Transfer pagination work from frontend to backend](https://github.com/source-academy/frontend/pull/2787)
@@ -132,7 +132,7 @@ This feature reverts some of the damage of the PR - it shifts work of filtering 
 
 With locally-tested benchmarking, this change managed to cut loading times by about 13x (from ~30s to ~2s), and load sizes by 4100x (from the order of megabytes to kilobytes) for loading the first page.
 
-### Implementation features and decisions:
+### Implementation features and reasoning:
 - Limit number of entries requested by the backend by using OFFSET and LIMIT, which is calculated by the table state within the frontend (page number, number of entries per page)
 - The previous frontend feature, which showed the grading summaries for each avenger, was removed. This is because the pagination change from the frontend to the backend broke this feature as it did not retrieve all submissions. However, we discussed that this feature was unlikely to be useful to avengers as the main use case would be to ensure that all submissions were graded - something that could have been done using the "ungraded" filter.
 <img width="1486" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/02646e03-09f8-473b-81aa-b03e6d1ed149">
@@ -149,12 +149,98 @@ With locally-tested benchmarking, this change managed to cut loading times by ab
 ## 3: Auto-seeding feature
 - [Backend PR 1067: Improve seeding feature for grading related tables](https://github.com/source-academy/backend/pull/1067)
 
-### Implementation features and decisions:
+### Implementation features and reasoning:
 
 ## 4: Publishing of grading feature, streamlining of grading workflows, auto-publishing
 - [Frontend PR 2856: Implement isGradingPublished (plus related features)](https://github.com/source-academy/frontend/pull/2856)
 - [Backend PR 965: Add Publish Grading Feature](https://github.com/source-academy/backend/pull/965)
 - Features were made in older libraries (tanstack + tremor), but were migrated to aggrid + blueprint by the Grading UI/UX team under [Frontend PR 2893: Grading Overview: TS/Tremor -> AG/Blueprint Migration](https://github.com/source-academy/frontend/pull/2893)
+
+
+### Implementation details and reasoning:
+
+Frontend reasoning is detailed within the pull request itself [here](https://github.com/source-academy/frontend/pull/2856), and is copied here for reference:
+
+### Introduce isGradingPublished
+This pull request implements the isGradingPublished feature as described on #2522, but in a modified manner. The original intention was focused on manually graded work which had been resubmitted. This pull request introduces this new field to the frontend to help in this - grading will not be shown until publishing. However, this pull request additionally implements the published category for autograded assessments. This is to allow for cases when hiding autograder results is be desirable, such as for PEs.
+
+<img width="1610" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/09f906b4-e4bf-4595-895f-ccc063f19120">
+
+^New interface for grading submissions showing implementation of isGradingPublished. (Note: this is a display on tanstack, and will look a bit different after the imminent migration to ag-grid under #2893.)
+
+<img width="800" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/52c9a43e-a908-4dd0-a207-1a2588100f9d">
+
+^Even though mission has been fully graded, student sees "grading in progress.". Students can only see grades once published.
+
+### publishAll, unpublishAll
+
+A publishAll and unpublishAll feature has been added to the admin-only ground control to allow for bulk publishing / unpublishing.
+
+<img width="1176" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/7d0d5879-03e9-471d-8a65-2f12e809e15d">
+
+^new field added to controls, 'Release Grading', with unpublish and publish all buttons added in the category (in that order)
+
+<img width="455" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/755ba6c6-2286-4647-8aa4-5fb356865b67">
+
+^example prompt when 'publish all' button is clicked - checks are done in the backend to prevent publishing of non-graded work
+
+### isAutoPublished
+
+To avoid the inconvenience of publishing for trivial autograded assessments like Paths, a new backend field, 'isAutoPublished', has been added to each type of assessment, controllable within the admin panel. This field permits the autograder to publish on behalf of the avenger one it has fully graded the work. This field can only be set to true for assessments that are not manually graded (frontend and backend guards are present to prevent manually graded assessments from being auto-published, and vice-versa).
+
+<img width="755" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/e1b6e691-9ffb-4d1d-9bf3-479187443449">
+
+^new toggle, "is Auto-published", has been introduced.
+
+### Revamp derived frontend field
+
+With the introduction of publishing for submissions, multiple backend fields can now be revamped and combined into a single comprehensive 'progress' state - you would have observed this in the screenshots above as the single column, 'progress', for the grading submissions table.
+
+This new field is calculated as such:
+
+| isManuallyGraded |     status    | is fully graded? | is grading published? |    progress   |
+|:------------------:|:-------------:|:----------------:|:-------------:|:-------------:|
+| false            | ?             | ?                | ?             | autograded    |
+| true             | attempting    | ?                | ?             | attempting    |
+| true             | attempted     | ?                | ?             | attempted     |
+| true             | submitted     | false               | ?             | submitted     |
+| true             | submitted     | true             | false            | graded        |
+| true             | submitted     | true              | true           | published     |
+
+Multiple backend parameters are considered and combined into a single field, allowing avengers to easily track and filter the submissions they need to grade under a single column.
+
+![image](https://github.com/source-academy/frontend/assets/110712708/cd4c2ab3-9fe2-4f4c-991f-7406d2d8e650)
+
+^old control flow - credit to PR description in #2522
+
+<img width="1610" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/ffce2bab-fe29-4039-b664-1e7e18d707e5">
+
+^old appearance of grading table - notice that 2 columns are used to track each assessment.
+
+### Remove avenger need to track autograded work
+
+
+![newAvengerWorkflow](https://github.com/source-academy/frontend/assets/110712708/a45b8541-7cc7-4a06-8b73-3a1105eb2c19)
+
+^new control flow for avengers.
+
+All submissions which are part of autograded work has been marked as 'autograded'. Under our current changes, we expect 2 scenarios, both of which do not require the TA to be involved.
+
+- Autograded, autopublished assessments (e.g. Paths):  They should not be unsubmitted or published by the TA. It is unfair since the marking scheme will be automatically revealed - besides, it should be too trivial to be cared about.
+- Autograded, manually published work (e.g. practical exams): They are too serious and should not be able to be unsubmitted or published by the avenger. Only the admins should be able to publish autograding all at once using Ground Control.
+
+Hence, our default filter will hide autograded work and disable actions for autograded work. Avengers will only be able to look through submissions and adjust XP if absolutely needed (see the lack of grading actions available for autograded work above).
+
+###  Notification message change
+
+<img width="999" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/3f6acb77-b77d-4cba-a922-84e96a399301">
+
+^Old notifications show "autograded" notification even when not yet published.
+
+<img width="1245" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/966dbac3-b146-403c-85dd-fbdc46b95347">
+
+^New notifications do not show any notification until published.
+
 
 ### Miscellaneous (code quality improvements, bugfixes):
 - https://github.com/source-academy/backend/pull/1088
