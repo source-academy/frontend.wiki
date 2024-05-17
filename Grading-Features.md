@@ -139,7 +139,6 @@ Miscellaneous (code quality improvements, bugfixes):
 - https://github.com/source-academy/backend/pull/1072
 - https://github.com/source-academy/backend/pull/1070 (blocked)
 - https://github.com/source-academy/frontend/pull/2825
-- #2825
 ---
 
 [//]: # (These are reference links used in the body of this note and get stripped out when the markdown processor does its job. There is no need to format nicely because it shouldn't be seen.)
