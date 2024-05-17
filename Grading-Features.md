@@ -1,4 +1,7 @@
-# 2019 CP3108A: Team GRADING (cadet-frontend)
+# Table of Contents
+- [link text](#2019 CP3108A: Team GRADING (cadet-frontend))
+
+## 2019 CP3108A: Team GRADING (cadet-frontend)
 
 The project is a combination of multiple features, distributed across the client (**cadet-frontend**), server (**cadet**) and autograder (**grader**) repositories.
 
