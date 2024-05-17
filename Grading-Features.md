@@ -118,8 +118,8 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 ## Implemented features
 
 ### Include assessment with answers in submission:
-- https://github.com/source-academy/backend/pull/1059
-- This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under https://github.com/source-academy/frontend/pull/2783
+- [Backend PR 1059](https://github.com/source-academy/backend/pull/1059)
+- This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under [Frontend PR 2783](https://github.com/source-academy/frontend/pull/2783)
 
 ### Pagination from frontend to backend:
 - https://github.com/source-academy/frontend/pull/2787
@@ -133,7 +133,7 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 ### Publishing of grading feature, streamlining of grading workflows, auto-publishing:
 - https://github.com/source-academy/frontend/pull/2856
 - https://github.com/source-academy/backend/pull/965
-- Features were made in older libraries (tanstack + tremor), but were migrated to aggrid + blueprint by the Grading UI/UX team under
+- Features were made in older libraries (tanstack + tremor), but were migrated to aggrid + blueprint by the Grading UI/UX team under https://github.com/source-academy/frontend/pull/2893
 
 ### Miscellaneous (code quality improvements, bugfixes):
 - https://github.com/source-academy/backend/pull/1088
