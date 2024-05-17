@@ -130,7 +130,7 @@ Previously, due to changes under [Frontend PR 2437](https://github.com/source-ac
 
 This feature reverts some of the damage of the PR - it shifts work of filtering from the frontend back to the backend. The revert of the libraries used to reduce dependencies have been pursued by the Grading UI/UX team under [Frontend PR 2893](https://github.com/source-academy/frontend/pull/2893).
 
-With locally-tested benchmarking, this change managed to cut loading times by about 13x (from ~30s to ~2s), and load sizes by 4100x (from 4MB to 4kB) for loading the first page.
+With locally-tested benchmarking, this change managed to cut loading times by about 13x (from ~30s to ~2s), and load sizes by 4100x (from the order of megabytes to kilobytes) for loading the first page.
 
 ### Implementation features and decisions:
 - Limit number of entries requested by the backend by using OFFSET and LIMIT, which is calculated by the table state within the frontend (page number, number of entries per page)
