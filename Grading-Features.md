@@ -136,6 +136,7 @@ With locally-tested benchmarking, this change managed to cut loading times by ab
 - Limit number of entries requested by the backend by using OFFSET and LIMIT, which is calculated by the table state within the frontend (page number, number of entries per page)
 - The previous frontend feature, which showed the grading summaries for each avenger, was removed. This is because the pagination change from the frontend to the backend broke this feature as it did not retrieve all submissions. However, we discussed that this feature was unlikely to be useful to avengers as the main use case would be to ensure that all submissions were graded - something that could have been done using the "ungraded" filter.
 <img width="1486" alt="image" src="https://github.com/source-academy/frontend/assets/110712708/02646e03-09f8-473b-81aa-b03e6d1ed149">
+
 - Other frontend feature enhancements:
     - additional dropdown option to allow the user to set the number of entries per page that they see.
     - Introduces 2 additional page control buttons "<<" and ">>" that set the page to the minimum and maximum respectively.
