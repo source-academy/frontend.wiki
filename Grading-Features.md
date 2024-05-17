@@ -121,6 +121,12 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 - [Backend PR 1059: Include assessment with answers in submission](https://github.com/source-academy/backend/pull/1059)
 - This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under [Frontend PR 2783: Grading: Viewable Assessment Briefings](https://github.com/source-academy/frontend/pull/2783)
 
+Previously, due to changes under ..., pagination was done by the client. All submissions had to be loaded first before the frontend table shows 10 entries at a time - a waste of time later into the course as the submissions table increased to several hundred thousand entries.
+
+This feature thus shifts work of filtering from the frontend to the backend.
+
+Implementation features and decisions:
+
 ### Pagination from frontend to backend:
 - [Frontend PR 2787: Transfer pagination work from frontend to backend](https://github.com/source-academy/frontend/pull/2787)
 - [Backend PR 1065: Migrate filtering to the Backend](https://github.com/source-academy/backend/pull/1065)
