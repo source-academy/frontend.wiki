@@ -123,7 +123,6 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 ### Implementation features and decisions:
 
 ## 2: Pagination from frontend to backend
-### Relevant PRs:
 - [Frontend PR 2787: Transfer pagination work from frontend to backend](https://github.com/source-academy/frontend/pull/2787)
 - [Backend PR 1065: Migrate filtering to the Backend](https://github.com/source-academy/backend/pull/1065)
 
@@ -132,7 +131,12 @@ Previously, due to changes under ..., pagination was done by the client. All sub
 This feature thus shifts work of filtering from the frontend to the backend.
 
 ### Implementation features and decisions:
+- Limit number of entries requested by the backend by using OFFSET and LIMIT, which is calculated by the table state within the frontend (page number, number of entries per page)
+- 
+- SQL queries in the backend for grading now use Ecto, a query builder library, instead of raw SQL because (...)
 
+### Issues:
+- It breaks the export grading CSV function, which can only export off the limited backend queries it gets. However, we deemed that this was a minor regression as the previous export CSV function did not fit a useable standardized format.
 
 ### Auto-seeding feature:
 - [Backend PR 1067: Improve seeding feature for grading related tables](https://github.com/source-academy/backend/pull/1067)
