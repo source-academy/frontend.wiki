@@ -126,9 +126,9 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 - [Frontend PR 2787: Transfer pagination work from frontend to backend](https://github.com/source-academy/frontend/pull/2787)
 - [Backend PR 1065: Migrate filtering to the Backend](https://github.com/source-academy/backend/pull/1065)
 
-Previously, due to changes under [Frontend PR 2437](https://github.com/source-academy/frontend/pull/2437), pagination was done by the client. All submissions had to be loaded first before the frontend table shows 10 entries at a time - a waste of time later into the course as the submissions table increased to several hundred thousand entries. This change also introduced major dependencies as they used the tanstack and tremor libraries that were not used elsewhere in the frontend.
+Previously, due to changes under [Frontend PR 2437](https://github.com/source-academy/frontend/pull/2437), pagination was done by the client. All submissions had to be loaded first before the frontend table shows 10 entries at a time - a waste of time later into the course as the submissions table increased to several hundred thousand entries. This change unfortunately also introduced major dependencies as they used the tanstack and tremor libraries that were not used elsewhere in the frontend.
 
-This feature thus shifts work of filtering from the frontend back to the backend.
+This feature reverts some of the damage of the PR - it shifts work of filtering from the frontend back to the backend. The revert of the libraries used to reduce dependencies have been pursued by the Grading UI/UX team under [Frontend PR 2893](https://github.com/source-academy/frontend/pull/2893).
 
 With locally-tested benchmarking, this change managed to cut loading times by about 13x (from ~30s to ~2s), and load sizes by 4100x (from 4MB to 4kB) for loading the first page.
 
