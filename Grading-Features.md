@@ -146,7 +146,7 @@ With locally-tested benchmarking, this change managed to cut loading times by ab
 
 ### Backend Implementation
 - Uses Ecto and the main function is `submissions_by_grader_for_index`.
-- Helper functions are called e.g. `build_assessment_filter `, think of it as many if statements. Depending on the query parameters, different filters are added accordingly. 
+- Builder functions (helpers) are used to separate the filters by tables, e.g. `build_submission_filter` creates filters for the submission table. The format can be thought of as if statements and if `{desired_key, desired_value}` are present in the query parameter, we will add the following SQL query. 
 
 ### Issues:
 - It breaks the export grading CSV function, which can only export off the limited backend queries it gets. However, we deemed that this was a minor regression as the previous export CSV function did not fit a useable standardized format. If interested, this issue is described under https://github.com/source-academy/frontend/issues/2814
@@ -156,6 +156,7 @@ With locally-tested benchmarking, this change managed to cut loading times by ab
 
 ### Implementation features and reasoning:
 - To allow for easier testing the impact of pagination and to have a variety of dummy data available, the seeding was changed from hardcoded to a scalable seed. This allows us to easily customise the amount of data to be seeded.
+- By default, the database is populated with 10 students and 5 assessments. Each student will have a submission to the corresponding submission.
 - In `priv/repo/seeds.exs` there are variables `number_of_students`, `number_of_assessments` and `number_of_questions`. These can be changed to the desired amount. 
 
 ## 4: Publishing of grading feature, streamlining of grading workflows, auto-publishing, admin bulk publishing
