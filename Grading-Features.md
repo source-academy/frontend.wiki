@@ -121,10 +121,12 @@ Rationale: Implement server-side pagination for the `/grading` endpoint (retriev
 - This pull request was done to enable viewable assessment briefings, done by the Grading UI/UX team under [Frontend PR 2783: Grading: Viewable Assessment Briefings](https://github.com/source-academy/frontend/pull/2783)
 
 ### Implementation features and reasoning:
+- This backend change was to allow for assessment briefing to be included while grading. 
 
 ## 2: Pagination from frontend to backend
 - [Frontend PR 2787: Transfer pagination work from frontend to backend](https://github.com/source-academy/frontend/pull/2787)
 - [Backend PR 1065: Migrate filtering to the Backend](https://github.com/source-academy/backend/pull/1065)
+- [Backend PR 1088: Implement tests for Backend Filtering] https://github.com/source-academy/backend/pull/1088
 
 Previously, due to changes under [Frontend PR 2437](https://github.com/source-academy/frontend/pull/2437), pagination was done by the client. All submissions had to be loaded first before the frontend table shows 10 entries at a time - a waste of time later into the course as the submissions table increased to several hundred thousand entries. This change unfortunately also introduced major dependencies as they used the tanstack and tremor libraries that were not used elsewhere in the frontend.
 
@@ -141,7 +143,10 @@ With locally-tested benchmarking, this change managed to cut loading times by ab
 - Other frontend feature enhancements:
     - additional dropdown option to allow the user to set the number of entries per page that they see.
     - Introduces 2 additional page control buttons "<<" and ">>" that set the page to the minimum and maximum respectively.
-- SQL queries in the backend for grading now use Ecto, a query builder library, instead of raw SQL because ...
+
+### Backend Implementation
+- Uses Ecto and the main function is `submissions_by_grader_for_index`.
+- Helper functions are called e.g. `build_assessment_filter `, think of it as many if statements. Depending on the query parameters, different filters are added accordingly. 
 
 ### Issues:
 - It breaks the export grading CSV function, which can only export off the limited backend queries it gets. However, we deemed that this was a minor regression as the previous export CSV function did not fit a useable standardized format. If interested, this issue is described under https://github.com/source-academy/frontend/issues/2814
@@ -150,6 +155,8 @@ With locally-tested benchmarking, this change managed to cut loading times by ab
 - [Backend PR 1067: Improve seeding feature for grading related tables](https://github.com/source-academy/backend/pull/1067)
 
 ### Implementation features and reasoning:
+- To allow for easier testing the impact of pagination and to have a variety of dummy data available, the seeding was changed from hardcoded to a scalable seed. This allows us to easily customise the amount of data to be seeded.
+- In `priv/repo/seeds.exs` there are variables `number_of_students`, `number_of_assessments` and `number_of_questions`. These can be changed to the desired amount. 
 
 ## 4: Publishing of grading feature, streamlining of grading workflows, auto-publishing, admin bulk publishing
 - [Frontend PR 2856: Implement isGradingPublished (plus related features)](https://github.com/source-academy/frontend/pull/2856)
@@ -250,7 +257,6 @@ Hence, our default filter will hide autograded work and disable actions for auto
 
 
 ### Miscellaneous (code quality improvements, bugfixes):
-- https://github.com/source-academy/backend/pull/1088
 - https://github.com/source-academy/backend/pull/1072
 - https://github.com/source-academy/backend/pull/1070 (blocked)
 - https://github.com/source-academy/frontend/pull/2825
