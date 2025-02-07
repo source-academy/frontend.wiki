@@ -32,7 +32,7 @@ All the source code of the game engine can be found in `src/features/game` and `
 
 All the development of the game engine follows **two** main constraints:
 
-- Story writers **do not need**, at any time, required to set up their own local Source Academy i.e. story writing experience must be doable without touching the game engine itself.
+- Story writers **do not need**, at any time, to set up their own local Source Academy i.e. story writing experience must be doable without touching the game engine itself.
 - Exercise good software principles; primarily extensibility and maintainability. This is an open source project; hence all modifications should be done while keeping these in mind.
 
 ### Word of Caution
