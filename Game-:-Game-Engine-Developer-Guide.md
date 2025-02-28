@@ -100,7 +100,7 @@ Achievements here refer to both the achievements and goals, depending on the cur
 
 We use an AWS S3 server to store and fetch assets from. Meanwhile, game progression is stored and fetched from backend. The game progression is stored based on the account information.
 
-Assets at AWS S3 server is fetched based on the link to the asset.
+Assets in the AWS S3 server are fetched based on the link to the asset. If you encounter 404 (Not Found) errors for assets at https://source-academy-assets.s3-ap-southeast-1.amazonaws.com/courses-dev/2/..., set REACT_APP_USE_EMPTY_ASSET_PREFIX to TRUE to use the root assets instead.
 
 ---
 
