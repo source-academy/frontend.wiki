@@ -1,6 +1,10 @@
 ## Overview
 
-TODO: Add control and stash information.
+Control (first in last out) is used to store the commands waiting to be evaluated in the program and stores specific instructions to better help the evaluation. When the current command finish its evaluation, control pops the next command to be evaluated.
+
+Stash is used to store the current result of the evaluation or stores the operands waiting to be combined(arguments etc). The stash can perform some functions(like binary functions) and store the result.
+
+Together control and stash help the animation and flow of evaluation more clear, and make it easier to understand the complex program involving change environments or complex references.
 
 This tool generates drawings of the control, stash and environment models of a program at a particular point in its execution. The model aims to follow as closely as possible the structure [defined in the official module textbook](https://source-academy.github.io/sicp/chapters/3.2.html).
 
@@ -52,6 +56,8 @@ For a more comprehensive test, a manual visual inspection may still be required.
 
 The CSE Machine additionally supports animations when the control and stash are enabled. The animations aim to help users observe dynamic data flow by offering a visual representation of how data is processed and transferred, resulting in a better comprehension of complex code execution. Currently, animations are played only upon pressing the next button (moving forward by 1 step).
 
+Support garbage collecting animation, fading the unreachable elements during animation to illustrate a more precise image of evaluation environment.
+
 The CSE Machine currently supports animations for the following expressions/instructions:
 * Array access
 * Array assignment
@@ -67,6 +73,7 @@ The CSE Machine currently supports animations for the following expressions/inst
 * Lookup (identifier)
 * Pop
 * Unary operation
+* Spread
 
 ### Technical Details
 
