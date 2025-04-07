@@ -56,7 +56,7 @@ For a more comprehensive test, a manual visual inspection may still be required.
 
 The CSE Machine additionally supports animations when the control and stash are enabled. The animations aim to help users observe dynamic data flow by offering a visual representation of how data is processed and transferred, resulting in a better comprehension of complex code execution. Currently, animations are played only upon pressing the next button (moving forward by 1 step).
 
-Support garbage collecting animation, fading the unreachable elements during animation to illustrate a more precise image of evaluation environment.
+Support liveness animation, fading the unreachable elements during animation to illustrate a more precise image of evaluation environment.
 
 The CSE Machine currently supports animations for the following expressions/instructions:
 * Array access
