@@ -11,11 +11,5 @@ If this variable is not set, it will default to `placeholder-name`.
 Set `REACT_APP_STORIES_BACKEND_URL` to the URL of the stories backend. \
 This field is optional - the stories backend is not necessary for the hosting and viewing of blogs, only for the aggregation of blogs.
 
-# Main Features
-## Add new code block (We have removed the original version, which needs to add a new code block via `Markdown`)
-1. Each code block is either in `Markdown` or `Source`.
-2. Select `env` and the version of `Source`
-3. Enter the code and click `Save`.
-
 # Implementation and Documentation
 TBA
