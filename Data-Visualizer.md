@@ -165,12 +165,11 @@ The following sections explain specific fields that appear in various files, spe
 Keeps a copy of all inputs to ensure that when another view mode is chosen, all the instances of draw_data are redrawn.
 
 ### `depth`, `nodeCount`, `longestNodePos` (in `dataVisualizer.tsx`)
-The input data is initially iterated through once to get the nodePos and the maximum depth of the tree. Since our graph is left-aligned, `nodePos` keeps track of the box's position from the left for its level.This is done through `dataVisualizer.get_depth`.
-When the input data is being converted from `Data[]` to nodes (`Tree.constructTree`), the 2nd last value (the last value is `colorIndex` as explained below) is popped and inserted into the `nodePos` field of node, which is then accessed later to space out the nodes.
+The input data is initially iterated through once to get the maximum depth of the tree. This is done through traversing the input array. Whenever the first element of the array is another nested array, the recursion increases the depth by 1. When `get_depth` reaches the end of the recursion, the final depth of that branch is compared to the maximum depth of the tree and the maximum depth is updated accordingly.
 
-The depth is calculated through traversing the input array. Whenever the first element of the array is another nested array, the recursion increases the depth by 1. When `get_depth` reaches the end of the recursion, the final depth of that branch is compared to the maximum depth of the tree and the maximum depth is updated accordingly.
+For the General Tree mode, as the graph is left-aligned, `nodeCount` keeps track of a new node's position from the left, for each level of the tree. This is done through `dataVisualizer.get_depth()`. During each iteration of analysing the input data, the current count of nodes at that level is pushed into the end of the array representing the current node (`structures`). When this input data is converted from `Data[]` into nodes (`Tree.constructTree`), the 2nd last value of the array is popped and inserted into the `nodePos` field of the node, which is then accessed subsequently to space out the nodes. (The last value of the array is `colorIndex` as explained later.)
  
-`nodeCount` is used to keep track of the current number of boxes in each level. During each iteration, the current count of boxes at that level is pushed into the end of the array representing the current box (`structures`). The `nodeCount` at that depth is then incremented. The `longestNodePos` is also updated if needed to keep track of the maximum number of boxes in a level for the graph, so as to render the width of the image correctly.
+Meanwhile, in `dataVisualizer.get_depth()`, the `longestNodePos` is also updated if necessary to keep track of the maximum number of nodes in any level for the tree, so as to appropriately generate sufficient width of the visual canvas.
 
 ### `leftCOUNTER`, `rightCOUNTER`, `downCOUNTER`  (in `OriginalTreeDrawer.tsx`)
 For the Binary Tree mode, it is necessary to identify how far the tree stretches left / right away from the centre (the root node), in order to generate sufficient space to show the tree in the visualizer itself. 
@@ -226,15 +225,22 @@ All boxes are rendered in black color, hence all colorIndex passed into `createD
 ### Binary Tree and General Tree mode
 Only the root node is black color. For other nodes, the `colorIndex` of the leftmost node increases by one each level. Within a level, the `colorIndex` increases by 1 for the next node on the right. This creates an effect where the colors for each level is offset by 1, reducing the chance of color collisions.
 
-<img width="736" height="285" alt="Screenshot 2026-03-25 155155" src="https://github.com/user-attachments/assets/f8b3994b-c468-4480-a563-f9edaf9c8a2a" />
+Example of tree coloring for a simple B-Tree:
+<img width="1328" height="294" alt="8" src="https://github.com/user-attachments/assets/b3dd173d-66ff-48cb-b20f-0f1bbf0e19e9" />
 
 #### `nodeColor`
-The above is achieved during the first traversal of the tree in `DataVisualizer.get_depth`. `nodeColor` is used to keep track of the previous color to assigned to a node at that level. When it reaches a new level that is not explored yet (ie. `this.nodeColor[depth]==undefined`), it sets the starting color index to the depth it is on. If it is on a new node, it will also add 1 to `nodeColor` at that depth. This is then pushed to the end of the array representing that box (`structures`). That value will then be recorded in the instance field of a `node` similar to `nodePos` above.
+The above is achieved during the first traversal of the tree in `DataVisualizer.get_depth`. `nodeColor` is used to keep track of the previous color to assigned to a node at that level. When it reaches a new level that is not explored yet (ie. `this.nodeColor[depth] == undefined`), it sets the starting color index to the depth it is on. If it is on a new node, it will also add 1 to `nodeColor` at that depth. This is then pushed to the end of the array representing that box (`structures`). That value will then be recorded in the instance field of a `node` similar to `nodePos` above.
 
 To reserve black color for only the root node, `nodeColor[0]` is set to -1 to ensure that all nodes at level 0 is black.
+
 ## Tree verification
 ### Binary Tree mode
 The input data would be checked to ensure that it is a binary tree using `isBinaryTree()`. This is done by recursively checking if every node is made up of 3 boxes. If the given input is not a binary tree and the binary tree mode is selected, an error would be shown.
 
 ### General Tree mode
 The input array would be iterated through to ensure that the length of nested arrays, checking if their size exceed 2. This is because trees are list, and lists are stored as pairs, hence the size of the input array and nested arrays should be less than 2.
+
+# Further Improvements
+- Converting this Data Visualizer into a Source Academy module could be considered, after all, the tree modes rely on valid inputs that follow the existing `binary_tree` module.
+- How trees are rendered in the General Tree mode could be further studied, to potentially implement a variable spacing algorithm that allows the root node to be centralised and the appropriate amount of space to be generated between adjacent nodes in tree, such that nodes in lower levels further down the tree still no not overlap. (currently is left-aligned to allow for a fixed, compact layout that is easy to follow)
+- Creating a Stepper for the tree modes could be implemented, that allows a learner to "step through" the nodes of the tree, highlighted them in order based on a specific DFS tree traversal: In-order, Pre-order or Post-order.
