@@ -165,11 +165,12 @@ The following sections explain specific fields that appear in various files, spe
 Keeps a copy of all inputs to ensure that when another view mode is chosen, all the instances of draw_data are redrawn.
 
 ### `depth`, `nodeCount`, `longestNodePos` (in `dataVisualizer.tsx`)
-The input data is initially iterated through once to get the nodePos and the maximum depth of the tree. `nodePos` represents the position of the box within the node, and will be stored as a field in `BaseTreeNode.ts`. 
+The input data is initially iterated through once to get the nodePos and the maximum depth of the tree. Since our graph is left-aligned, `nodePos` keeps track of the box's position from the left for its level.This is done through `dataVisualizer.get_depth`.
+When the input data is being converted from `Data[]` to nodes (`Tree.constructTree`), the 2nd last value (the last value is `colorIndex` as explained below) is popped and inserted into the `nodePos` field of node, which is then accessed later to space out the nodes.
 
 The depth is calculated through traversing the input array. Whenever the first element of the array is another nested array, the recursion increases the depth by 1. When `get_depth` reaches the end of the recursion, the final depth of that branch is compared to the maximum depth of the tree and the maximum depth is updated accordingly.
-
-nodeCount is an array that is used to keep track the largest node (ie. the node with the most number of boxes) for each level. Currently, it is used for spacing purposes to ensure that there the spacing between nodes account for the worst case scenario whereby all nodes have the size of the largest node. This field may be changed in the future as we explore more space efficient ways to space out the nodes.
+ 
+`nodeCount` is used to keep track of the current number of boxes in each level. During each iteration, the current count of boxes at that level is pushed into the end of the array representing the current box (`structures`). The `nodeCount` at that depth is then incremented. The `longestNodePos` is also updated if needed to keep track of the maximum number of boxes in a level for the graph, so as to render the width of the image correctly.
 
 ### `leftCOUNTER`, `rightCOUNTER`, `downCOUNTER`  (in `OriginalTreeDrawer.tsx`)
 For the Binary Tree mode, it is necessary to identify how far the tree stretches left / right away from the centre (the root node), in order to generate sufficient space to show the tree in the visualizer itself. 
@@ -217,20 +218,20 @@ EY2 = 2 * (Math.pow(2, EY1 - 1) - 1) + 1;
 ```
 
 ## Coloring
-All boxes belonging to the same node would be the same color. The coloring mechanism uses two key variables: `TreeDrawer.colorCounter` and `colorIndex`.
+Under `ArrayTreeNode.tsx`, there exists a class field which consists of an array of colors. The color that is rendered is determined by the colorIndex parameter that is passed into createDrawable, which will find the appropriate color by using `this.Colors[colorIndex % this.Colors.length]`. The colorIndex of -1 is specially used to represent black color.
 
-- `TreeDrawer.colorCounter` is a static counter that starts at 0 for each new tree drawing (reset in `Tree.draw()`). It increments each time a new node is encountered during the recursive drawing process, ensuring each unique node in the tree gets a distinct color index.
+### Original view
+All boxes are rendered in black color, hence all colorIndex passed into `createDrawable` is -1.
 
-- `colorIndex` is a parameter passed to the `createDrawable` method of each `ArrayTreeNode`. It determines the actual color by indexing into a predefined array of colors: `this.Colors[colorIndex % this.Colors.length]`, where `this.Colors` is an array of 9 colors defined in `ArrayTreeNode.tsx`.
+### Binary Tree and General Tree mode
+Only the root node is black color. For other nodes, the `colorIndex` of the leftmost node increases by one each level. Within a level, the `colorIndex` increases by 1 for the next node on the right. This creates an effect where the colors for each level is offset by 1, reducing the chance of color collisions.
 
-In binary tree mode:
-- When drawing a new branch (left or right child), `colorCounter` increments, assigning a new `colorIndex` to the child node.
-- Boxes within the same node (e.g., the three boxes representing a binary tree node) share the same `colorIndex`, thus the same color, hence `colorIndex` is set to `parentIndex`.
+<img width="736" height="285" alt="Screenshot 2026-03-25 155155" src="https://github.com/user-attachments/assets/f8b3994b-c468-4480-a563-f9edaf9c8a2a" />
 
-In general tree mode, similar logic applies, with `colorCounter` incrementing for each new child subtree.
+#### `nodeColor`
+The above is achieved during the first traversal of the tree in `DataVisualizer.get_depth`. `nodeColor` is used to keep track of the previous color to assigned to a node at that level. When it reaches a new level that is not explored yet (ie. `this.nodeColor[depth]==undefined`), it sets the starting color index to the depth it is on. If it is on a new node, it will also add 1 to `nodeColor` at that depth. This is then pushed to the end of the array representing that box (`structures`). That value will then be recorded in the instance field of a `node` similar to `nodePos` above.
 
-In original mode, `colorIndex` is set to 0, resulting in all boxes being black.
-
+To reserve black color for only the root node, `nodeColor[0]` is set to -1 to ensure that all nodes at level 0 is black.
 ## Tree verification
 ### Binary Tree mode
 The input data would be checked to ensure that it is a binary tree using `isBinaryTree()`. This is done by recursively checking if every node is made up of 3 boxes. If the given input is not a binary tree and the binary tree mode is selected, an error would be shown.
