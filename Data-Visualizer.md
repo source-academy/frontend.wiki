@@ -220,7 +220,7 @@ EY2 = 2 * (Math.pow(2, EY1 - 1) - 1) + 1;
 Under `ArrayTreeNode.tsx`, there exists a class field which consists of an array of colors. The color that is rendered is determined by the colorIndex parameter that is passed into createDrawable, which will find the appropriate color by using `this.Colors[colorIndex % this.Colors.length]`. The colorIndex of -1 is specially used to represent black color.
 
 ### Original view
-All boxes are rendered in black color, hence all colorIndex passed into `createDrawable` is -1.
+All the boxes are by rendered in black color, hence all of the colorIndex passed into `createDrawable` is -1.
 
 ### Binary Tree and General Tree mode
 Only the root node is black color. For other nodes, the `colorIndex` of the leftmost node increases by one each level. Within a level, the `colorIndex` increases by 1 for the next node on the right. This creates an effect where the colors for each level is offset by 1, reducing the chance of color collisions.
@@ -228,10 +228,10 @@ Only the root node is black color. For other nodes, the `colorIndex` of the left
 Example of tree coloring for a simple B-Tree:
 <img width="1328" height="294" alt="8" src="https://github.com/user-attachments/assets/b3dd173d-66ff-48cb-b20f-0f1bbf0e19e9" />
 
-#### `nodeColor`
-The above is achieved during the first traversal of the tree in `DataVisualizer.get_depth`. `nodeColor` is used to keep track of the previous color to assigned to a node at that level. When it reaches a new level that is not explored yet (ie. `this.nodeColor[depth] == undefined`), it sets the starting color index to the depth it is on. If it is on a new node, it will also add 1 to `nodeColor` at that depth. This is then pushed to the end of the array representing that box (`structures`). That value will then be recorded in the instance field of a `node` similar to `nodePos` above.
+### `nodeColor` (in `dataVisualizer.tsx`)
+This coloring logic is achieved through the first traversal of the tree in `DataVisualizer.get_depth()`. `nodeColor` is used to keep track of the previous color to assigned to a node at that level. When it reaches a new level that is not explored yet (ie. `this.nodeColor[depth] == undefined`), it sets the starting color index to the depth it is on. If it is on a new node, it will also add 1 to `nodeColor` at that depth. This is then pushed to the end of the array representing that box (`structures`). That value will then be recorded in the instance field of a `node` similar to `nodePos` above.
 
-To reserve black color for only the root node, `nodeColor[0]` is set to -1 to ensure that all nodes at level 0 is black.
+To reserve the black color for only the root node, `nodeColor[0]` is set to -1 to ensure that all nodes at level 0 is black.
 
 ## Tree verification
 ### Binary Tree mode
