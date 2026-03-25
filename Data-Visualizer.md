@@ -226,7 +226,7 @@ All the boxes are by rendered in black color, hence all of the colorIndex passed
 Only the root node is black color. For other nodes, the `colorIndex` of the leftmost node increases by one each level. Within a level, the `colorIndex` increases by 1 for the next node on the right. This creates an effect where the colors for each level is offset by 1, reducing the chance of color collisions.
 
 Example of tree coloring for a simple B-Tree:
-<img width="1328" height="294" alt="8" src="https://github.com/user-attachments/assets/b3dd173d-66ff-48cb-b20f-0f1bbf0e19e9" />
+<img width="1328" height="293" alt="8" src="https://github.com/user-attachments/assets/2b86881e-8060-43bc-bd9f-275c8bc36b02" />
 
 ### `nodeColor` (in `dataVisualizer.tsx`)
 This coloring logic is achieved through the first traversal of the tree in `DataVisualizer.get_depth()`. `nodeColor` is used to keep track of the previous color to assigned to a node at that level. When it reaches a new level that is not explored yet (ie. `this.nodeColor[depth] == undefined`), it sets the starting color index to the depth it is on. If it is on a new node, it will also add 1 to `nodeColor` at that depth. This is then pushed to the end of the array representing that box (`structures`). That value will then be recorded in the instance field of a `node` similar to `nodePos` above.
