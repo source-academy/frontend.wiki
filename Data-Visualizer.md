@@ -240,7 +240,7 @@ The input data would be checked to ensure that it is a binary tree using `isBina
 ### General Tree mode
 The input array would be iterated through to ensure that the length of nested arrays, checking if their size exceed 2. This is because trees are list, and lists are stored as pairs, hence the size of the input array and nested arrays should be less than 2.
 
-# Further Improvements
+# Further improvements
 - Converting this Data Visualizer into a Source Academy module could be considered, after all, the tree modes rely on valid inputs that follow the existing `binary_tree` module.
 - How trees are rendered in the General Tree mode could be further studied, to potentially implement a variable spacing algorithm that allows the root node to be centralised and the appropriate amount of space to be generated between adjacent nodes in tree, such that nodes in lower levels further down the tree still no not overlap. (currently is left-aligned to allow for a fixed, compact layout that is easy to follow)
 - Creating a Stepper for the tree modes could be implemented, that allows a learner to "step through" the nodes of the tree, highlighted them in order based on a specific DFS tree traversal: In-order, Pre-order or Post-order.
