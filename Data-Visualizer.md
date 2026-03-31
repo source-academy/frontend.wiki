@@ -87,7 +87,7 @@ What happens in a single "run" of the code in Source Academy is:
 3. As the program runs, the side content React component receives the growing array of `Step`s. By the end of all the `draw_data` calls, it holds the full array, where each `Step` corresponds to one `draw_data` call made during the run.
 
 # View modes
-There are 3 view modes available, the Original mode, the Binary Tree mode and the General Tree mode.
+There are 3 view modes available, the Original mode, the Binary Tree mode and the General Tree mode. The code for the checkboxes for each mode is written in `SideContentDataVisualizer.tsx`. The react checkbox component is purely for status only, but is not set to disabled to reduce confusion. The mode is changed using `onMouseUp` to ensure that any change in mode will change the rendered image instantly.
 
 ## Original mode
 This is the default view mode which shows only the box and pointer diagrams without any additional spacing, formatting or colour.
