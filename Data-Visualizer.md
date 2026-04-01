@@ -216,6 +216,25 @@ Thus, to calculate how much offset is required before generating the tree, it is
 EY2 = 2 * (Math.pow(2, EY1 - 1) - 1) + 1;
 ```
 
+### `node.children`, `originIndex` (in `GeneralTreeDrawer.tsx`)
+After the input data has been converted into nodes, they are accessed through recursive calls of  `draw_Node()`, which make use of the fields packaged within each node to determine its position to be rendered. 
+
+For example, the following images show a particular node with value "4", and its corresponding ArrayTreeNode.
+<img width="177" height="95" alt="9" src="https://github.com/user-attachments/assets/6db870b6-4f6f-4eab-94da-9c874a82f38e" />
+<img width="817" height="244" alt="10" src="https://github.com/user-attachments/assets/ac97974e-e66e-45e1-ba3a-d7eb2c04e4d6" />
+
+Each node only has 2 children, with index 0 and 1. By making use of this fact, we are able to determine when the current node either has (1) a pointer to another node in its head, or (2) a pointer to another node in its tail. Depending on these cases, the subsequent node will be rendered on the next level or on the same level as the current node, respectively, making use of the appropriately calculated `originIndex` as reference for its left margin.
+
+Example usage:
+```js
+if (node.children![1] instanceof ArrayTreeNode) {
+  if (node.children![1].children![0] instanceof ArrayTreeNode) {
+    originIndex = node.children![1].children![0].nodePos;
+    originX = 0 + this.leftMargin + (Config.NWidth + Config.BoxWidth) * originIndex;
+  }
+}
+```
+
 ## Coloring
 Under `ArrayTreeNode.tsx`, there exists a class field which consists of an array of colors. The color that is rendered is determined by the colorIndex parameter that is passed into createDrawable, which will find the appropriate color by using `this.Colors[colorIndex % this.Colors.length]`. The colorIndex of -1 is specially used to represent black color.
 
