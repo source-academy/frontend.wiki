@@ -223,7 +223,7 @@ For example, the following images show a particular node with value "4", and its
 <img width="177" height="95" alt="9" src="https://github.com/user-attachments/assets/6db870b6-4f6f-4eab-94da-9c874a82f38e" />
 <img width="817" height="244" alt="10" src="https://github.com/user-attachments/assets/ac97974e-e66e-45e1-ba3a-d7eb2c04e4d6" />
 
-Each node only has 2 children, with index 0 and 1. By making use of this fact, we are able to determine whether the current node either has (1) a pointer to another node in its head, or (2) a pointer to another node in its tail. Depending on these cases, the subsequent node will be rendered on the next level or on the same level as the current node, respectively. The left margin created (since the General Tree mode is left-aligned) makes use of the appropriately calculated `originIndex` as reference, which itself uses the `nodePos` saved within each node (previously explained above).
+Each node only has 2 children, with index 0 and 1, which refer to the head and tail of each node. By making use of this fact, we are able to determine whether the current node either has (1) a pointer to another node in its head, or (2) a pointer to another node in its tail. Depending on these cases, the subsequent node will be rendered on the next level or on the same level as the current node, respectively. The left margin created (since the General Tree mode is left-aligned) makes use of the appropriately calculated `originIndex` as reference, which itself uses the `nodePos` saved within each node.
 
 Example usage:
 ```js
