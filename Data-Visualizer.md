@@ -164,7 +164,7 @@ The following sections explain specific fields that appear in various files, spe
 ### `dataRecords` (in `dataVisualizer.tsx`)
 Keeps a copy of all inputs to ensure that when another view mode is chosen, all the instances of draw_data are redrawn.
 
-### `TreeDepth`, `nodeCount`, `longestNodePos` (in `dataVisualizer.tsx`)
+### `TreeDepth`, `nodeCount`, `nodePos`, `longestNodePos` (in `dataVisualizer.tsx`)
 The input data is initially iterated through once to get the maximum depth of the tree. This is done through traversing the input array. Whenever the first element of the array or any subarrays is another nested array, the recursion increases the depth by 1. When `dataVisualizer.get_depth()` reaches the end of its recursion, the final depth found is compared to the maximum depth of the tree so far and the maximum depth, saved as `TreeDepth`, is updated accordingly.
 
 For the General Tree mode, as the graph is left-aligned, `nodeCount` keeps track of a new node's position from the left, for each level of the tree. This is done through `dataVisualizer.get_depth()`. During each iteration of analysing the input data, the current count of nodes at that level is pushed into the end of the array representing the current node (`structures`). When this input data is converted from `Data[]` into nodes (`Tree.constructTree`), the 2nd last value of the array is popped and inserted into the `nodePos` field of the node, which is then accessed subsequently to space out the nodes. (The last value of the array is `colorIndex` as explained later.)
@@ -223,7 +223,7 @@ For example, the following images show a particular node with value "4", and its
 <img width="177" height="95" alt="9" src="https://github.com/user-attachments/assets/6db870b6-4f6f-4eab-94da-9c874a82f38e" />
 <img width="817" height="244" alt="10" src="https://github.com/user-attachments/assets/ac97974e-e66e-45e1-ba3a-d7eb2c04e4d6" />
 
-Each node only has 2 children, with index 0 and 1. By making use of this fact, we are able to determine when the current node either has (1) a pointer to another node in its head, or (2) a pointer to another node in its tail. Depending on these cases, the subsequent node will be rendered on the next level or on the same level as the current node, respectively, making use of the appropriately calculated `originIndex` as reference for its left margin.
+Each node only has 2 children, with index 0 and 1. By making use of this fact, we are able to determine whether the current node either has (1) a pointer to another node in its head, or (2) a pointer to another node in its tail. Depending on these cases, the subsequent node will be rendered on the next level or on the same level as the current node, respectively. The left margin created (since the General Tree mode is left-aligned) makes use of the appropriately calculated `originIndex` as reference, which itself uses the `nodePos` saved within each node (previously explained above).
 
 Example usage:
 ```js
