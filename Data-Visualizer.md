@@ -161,6 +161,9 @@ For the tree view modes, drawing the data involves deliberate calculations to be
 
 The following sections explain specific fields that appear in various files, specially created for the purpose of tree generation in the tree view modes.
 
+### `structures`
+`structures` is an Array of data that is passed into the dataVisualizer as a parameter. If `structures` represent a pair, `structures` would have length 2, with `structures[0]` representing the value of the head, while `structures[1]` represent the tail. 
+
 ### `dataRecords` (in `dataVisualizer.tsx`)
 Keeps a copy of all inputs to ensure that when another view mode is chosen, all the instances of draw_data are redrawn.
 
