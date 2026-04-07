@@ -96,7 +96,8 @@ This is the default view mode which shows only the box and pointer diagrams with
 draw_data(list(1, list(2, null, null), list(3, null, null)));
 ```
 
-<img width="342" height="531" alt="5" src="https://github.com/user-attachments/assets/8243962e-0e19-4cbf-88ce-dbf99e1bf4af" />
+<img width="340" height="528" alt="posterA" src="https://github.com/user-attachments/assets/e2137c72-6744-4a8f-904f-4221dc612eb1" />
+
 
 ## Binary Tree mode
 This is the binary tree view mode which shows the binary tree representation of a valid binary tree input, as per the following definition of a binary tree, and using the structure of a 3-tuple input as written in Source Academy's binary_tree module.
@@ -115,7 +116,8 @@ For example, consider the following data visualisation.
 draw_data(list(1, list(2, null, null), list(3, null, null)));
 ```
 
-<img width="980" height="440" alt="6" src="https://github.com/user-attachments/assets/c6993678-a168-4be8-8718-8cfb90bcc5f4" />
+<img width="976" height="436" alt="posterB" src="https://github.com/user-attachments/assets/2b5c6a20-5ec5-4523-b2f3-55b4c0bb4e1a" />
+
 
 The tree has a <span style="color:black">**root node**</span> with a value of 1, and it also has a left subtree and a right subtree. The <span style="color:red">**left subtree**</span> has a parent node with value 2, while the <span style="color:orange">**right subtree**</span> has a parent node with value 3.
 
@@ -128,7 +130,8 @@ For example, consider the following data visualisation.
 draw_data(list(1, list(2), list(3), list(4)));
 ```
 
-<img width="777" height="259" alt="7" src="https://github.com/user-attachments/assets/94fce37c-f23a-499f-8595-3af6c352a381" />
+<img width="775" height="256" alt="posterC" src="https://github.com/user-attachments/assets/00d5daf9-41b5-45d8-9afd-5be0903d808c" />
+
 
 This is equivalent to a ternary tree, whose root node has a value of 1, with 3 child nodes with values 2, 3 and 4.
 
