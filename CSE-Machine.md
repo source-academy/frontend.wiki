@@ -10,6 +10,8 @@ This tool generates drawings of the control, stash and environment models of a p
 
 <img width="512" src="https://github.com/source-academy/frontend/assets/13569982/5852bfb0-8097-4d3a-a703-c326ed5e4245">
 
+> // TODO: Update photo
+
 To run the CSE Machine, click on the "CSE Machine" tab and run the program to view the models.
 
 Data structures such as arrays and pairs are visualised using box-and-pointer notation.
@@ -17,12 +19,33 @@ The box for a pair has two parts, the left containing the head and the right con
 The box for an array comprises multiple parts, each representing the corresponding index in the array.
 
 We followed certain heuristics when creating the diagram:
-- Frames assigned an (x, y)-coordinate with the y-coordinate being its depth from the global frame, and the x-coordinate representing the order of creation of each frame, where x-coordinate of newer frames ≥ x-coordinate of older frames.
+- Frames are assigned an (x, y)-coordinate.
+  - y-coordinate corresponds to the frame's depth from the global frame.
+  - x-coordinate represents the order of creation of each frame.
+    - x-coordinate of newer frames ≥ x-coordinate of older frames.
+    - x-coordinate of frames created at a new depth will start from 0 (left-aligned), regardless of its enclosing frame's x-coordinate. 
 - Function objects and arrays are placed to the right of its enclosing environment frame.
   - Function objects and arrays are drawn next to the environment they are created in.
   - Function objects can be hovered over to view the tooltips containing its parameters and function body.
   - Arrays can be hovered over to view the indexes of each array unit.
   - In print mode, all function tooltips and array indexes are shown, with function tooltips being shortened to fit inside the reduced vertical space.
+- The placement of frames, function objects, and arrays are predetermined using the final CSE diagram of the current program.
+  - Frames, function objects, and arrays remain stationary at their respective positions.
+  - Frames, function objects, and arrays never visually overlap.
+
+## Toggles
+
+- Control and Stash: Display the Control and Stash.
+
+- Truncate Control: Truncate the commands stored within Control once it reach a certain length.
+
+- Alignment: Display an alternate, tree-like visualisation of the CSE models.
+
+- Clear Dead Frames: // TODO
+
+- Print: // TODO
+
+- Save: // TODO
 
 ## Technical Details
 
@@ -34,13 +57,17 @@ We make use of Typescript and try to follow OOP concepts with JS ES6 classes. Dr
 
 For a rough outline, we have a `Layout` class that encapsulates the canvas and calculations. The [`Layout`](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/CseMachineLayout.tsx) contains an array of [`Level`](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/components/Level.tsx)s, which in turns contain an array of [`Frame`](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/components/Frame.tsx)s.
 
-Each `Frame` is assigned an (x, y) coordinate, sharing the same y-coordinate as its `Level`, with later `Frame`s having larger x-coordinates. If the x-coordinate of a `Frame` is smaller than the x-coordinate of its parent `Frame`, then its x-coordinate is increased to align with its parent `Frame`.
+Each `Frame` is assigned an (x, y)-coordinate, sharing the same y-coordinate as its `Level`, with later `Frame`s having larger x-coordinates. The x-coordinate of a `Frame` is set to the left-most x-coordinate available if it is the first `Frame` of its `Level`, regardless of its parent `Frame`'s x-coordinate. To assign (x, y)-coordinates to each `Frame`, their final (x, y)-coordinates are first computed through an initial run of the program using `buildCache` to populate a table of coordinates, then the final coordinates are assigned to every `Frame` through `applyFixedPosition` within the `Layout` class.
 
 A `Frame` has [`Binding`](https://github.com/source-academy/frontend/blob/master/src/features/envVisualizer/components/Binding.tsx)s, which consists of a key (string) and the associated data. The data can be of any type: functions, arrays, pairs, etc. Hence, we have [wrapper classes](https://github.com/source-academy/frontend/blob/master/src/features/cseMachine/components/values) for each of these types, encapsulating the logic for dimension calculations and drawing for that specific type.
 
 Some of these [`Binding`]s could also be dummy bindings, which have keys that are numeric strings. They represent the objects that are in the environment heap but are not included inside the environment head. This ensures that objects will always get drawn next to the environment frames they are created in, whether it is through actual bindings or dummy bindings.
 
 After the objects are initialised and the dimensions/coordinates are calculated, `Layout.draw()` is invoked, which in turns triggers a cascade of `draw()` invocations in all the nested children, similar to how objects are initialised. Most arrows from any object or frame would be created and handled within the object’s draw method, with the only exception being the frame-to-frame arrows which can be created in the initialisation step. The frames and layers are drawn from top to bottom, left to right.
+
+Alignment: Once toggled on, horizontal offsets calculated from the `LayoutCache`'s `largestWidth` is added to each x-coordinate before assigning them to every frame and bindings via `applyFixedPositions`. As a result, the CSE diagram shifts from the default left-aligned visualisation to a center-aligned one.
+
+Clear Dead Frames: // TODO
 
 Exporting: The last JS Slang Context is stored, and toggling printable mode will reuse the current Context and redraw the entire diagram with different colours and the truncated tooltip being used for function objects. Clicking on save will obtain the image data url of the entire Konva stage, and save it as multiple images of width ≤ 25000px.
 
