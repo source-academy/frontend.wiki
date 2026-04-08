@@ -270,6 +270,7 @@ This leads to us to group information based on which location it is stored at, h
 | name           | the proper English name of the location e.g. 'Dining Hall'                          |
 | asset key      | the asset key for the background image of the location                              |
 | modes          | the game modes that are available in the location                                   |
+| back           | the location that the player can press a button to return to                        |
 | talk topics    | the dialogue id of topics that players can talk about in Talk menu of that location |
 | objects        | the object id of objects rendered in the location                                   |
 | bounding boxes | the id of the bounding boxes (invisible rectangles) in that location                |
@@ -293,7 +294,10 @@ Various modes that users can engage with within the game. Modes encapsulate ways
 
 ❕ This is where extensibility of the game comes from.
 
-> Due to UI restriction, a location should hold at most 4 modes at any one time. Else, the UI will get cluttered.
+ 
+❕❕❕Now the game modes are not showcased explicitly, different modes should be changed by adding actions that can be toggled in "Explore" Mode. (the show_topics() is an example for this)(From AY25/26)
+
+> Due to UI restriction, a location should hold at most 4 modes at any one time. Else, the UI will get cluttered.(outdated)
 
 #### Explore
 
@@ -305,21 +309,11 @@ Explore mode make use of `Activatables`, which can refer to either Objects (mana
 
 On interact, any effect of the `Activatables` will be triggered e.g glowing effect.
 
-Upon exiting the mode, Explore mode disables these functionalities and reset the cursor back to normal. This is because interaction with objects are limited to the Explore Mode, and should not be triggered when user are in other modes.
+Upon exiting the mode, Explore mode disables these functionalities and reset the cursor back to normal. This is because interaction with objects are limited to the Explore Mode, and should not be triggered when user are in other modes.(outdated)
+
+Explore mode is the default game mode for the game.
 
 All interacted objects are kept track by [StateManager](#state-manager).
-
-#### Menu
-
-![image](https://user-images.githubusercontent.com/50617144/88507106-3d9c6280-d00e-11ea-85fa-74a4ef18cdd2.png)
-
-Users are able to choose from selection of modes available to the location. The possible modes are fetched from [State Manager](#state-manager). Interaction with any of the mode button will essentially trigger a phase transition to the new mode.
-
-#### Move
-
-![image](https://user-images.githubusercontent.com/50617144/88507124-4ab95180-d00e-11ea-94ae-f9012df0cb1d.png)
-
-Users are able to choose to navigate to other locations by selecting the options given. The possible navigation are fetched from [State Manager](#state-manager) and used for preview. Upon hovering of any of the location button, this mode automatically sets a preview of the location on the left side. This mode shows the location `name` instead of its `id`.
 
 #### Sequence
 
@@ -1142,6 +1136,26 @@ The two manager acts as single source of truth (SSOT) within the game engine.
 As the user state is independent of the checkpoint object and only need to be loaded in once, we load it within the `Entry` scene into the User State Manager. Meanwhile, State Manager is only loaded once checkpoint object is loaded.
 
 NOTE: In implementation, State Manager stores the GameMap directly and mutate it as checkpoint story progresses. This is because GameMap already provides the functionality needed to mutate its properties, and we do not want to replicate the functionality at the State Manager. However, having State Manager storing the GameMap causes many explanation to be difficult to get across. Hence for the sake of simplicity, the explanation within this guide will treat the GameMap and State Manager to be separate.
+
+### Tooltip Manager
+
+#### Manager Type: Layer Renderer
+
+#### Description
+
+The tooltip manager creates and manages a tooltip object for showing the next location which is added to the gameManager scene as soon as create() is called. 
+
+#### Methods
+
+|UI Methods               |Description                             |Usage                             |
+| :-----------------------| :--------------------------------------| :--------------------------------|
+|`addTooltip`             |render and add the tooltip to the scene |only used under create()          |
+
+|Game Loop Methods        |Description                                              |Usage                                     |
+| :-----------------------| :-------------------------------------------------------| :----------------------------------------|
+|`displayTooltip`         |display tooltip at certain location with certain message |used when on hover in Explore Mode        |
+|`hideTooltip`            |hide the tooltip                                         |used when cursor is moved away            |
+|`moveTooltip`            |move the location of tooltip                             |used when cursor is moving within objects |
 
 # Parser
 
